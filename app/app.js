@@ -20,13 +20,13 @@ const CONFIG = {
   PRODUCTO_DIETA: "dieta_anti_insulina",   // clave del OTO 1 La Dieta Anti-Insulina (OTO y downsell desbloquean lo mismo)
   PRODUCTO_NOCHE: "secreto_noche",         // clave del OTO 2 El Secreto de la Noche (OTO y downsell desbloquean lo mismo)
   NOCHE_URL: "https://el-truco-de-la-insulina.impultienda.ar/checkout?p=701f6829-7fe2-458d-bd0e-0ff273fed398",   // checkout de El Secreto de la Noche dentro de la app (2026-10-01)
-  NOCHE_PRECIO: "$ 17.997",
-  NOCHE_ANCLA: "$ 29.990",
+  NOCHE_PRECIO: "US$ 39,90",
+  NOCHE_ANCLA: "US$ 79,90",
   DIAS_PLAN: 21,
 
   // --- Club Premium (upsell dentro de la app; página #/club) ---
   CLUB_URL: "https://el-truco-de-la-insulina.impultienda.ar/checkout?p=1d608b15-6b5b-486e-9218-b813743a5428",   // checkout de la Doctora en la tienda del Truco (cambiado 2026-10-03; antes tereset). Vacío = el botón avisa que todavía no está disponible
-  CLUB_PRECIO: "$ 27.997",                 // precio del Club (OTO 2 "La Doctora del Truco en tu WhatsApp") decidido el 2026-09-17; antes $ 11.299
+  CLUB_PRECIO: "US$ 64,90",                // precio del Club (OTO 2 "La Doctora del Truco en tu WhatsApp") decidido el 2026-09-17; antes $ 11.299
   CLUB_VSL_URL: "vsl-club.html?v=2",       // VSL del Club: reproductor VTurb, vive en vsl-club.html (cargado el 2026-09-29). También acepta embed de Panda/YouTube o .mp4. Vacío = recuadro "video pendiente"
   CLUB_VSL_VERTICAL: true,                 // el VSL del OTO 2 se graba en 9:16 (decidido 2026-09-17)
   WHATSAPP: "",                            // número de la Dra. para miembros del Club, ej. "5491122334455" (sin +). Vacío = el botón avisa
@@ -44,8 +44,8 @@ const CONFIG = {
     sub: "Comé de todo, sin picos",
     lead: "21 días de almuerzos y cenas que no despiertan la insulina. Sin dejar la milanesa ni las pastas.",
     incluye: ["Los 21 días de almuerzos y cenas (42 comidas argentinas)", "La regla del orden del plato", "La lista de compras semanal + 15 intercambios", "La carta de emergencia + 7 platos en 10 minutos"],
-    precio: "$ 26.997",                    // precio dentro de la app (decidido 2026-09-16)
-    cta: "Quiero la Dieta por $ 26.997",
+    precio: "US$ 59,90",                 // precio dentro de la app (decidido 2026-09-16)
+    cta: "Quiero la Dieta por US$ 59,90",
     url: "https://el-truco-de-la-insulina.impultienda.ar/checkout?p=ce54af34-fed6-408f-9e1a-c95c6a931a6f",
     aparece_desde_apertura: 3,             // se abre sola a partir de la 3ª vez que entra a la Jornada
     veces_max: 3,                          // como máximo 3 veces
