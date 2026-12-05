@@ -6,7 +6,7 @@
    la app de Ayuno Reset: la app consulta una planilla de Google vía Apps Script.
    ===================================================================== */
 
-/* ---------- CONFIG: lo que podés tocar sin leer el resto ---------- */
+/* ---------- CONFIG: lo que puedes tocar sin leer el resto ---------- */
 const CONFIG = {
   MARCA: "Club del Truco de la Insulina",
   PROGRAMA: "El Truco de la Insulina",
@@ -41,9 +41,9 @@ const CONFIG = {
     icono: "Utensils",
     titulo: "La Dieta Anti-Insulina",
     nombre: "La Dieta Anti-Insulina",
-    sub: "Comé de todo, sin picos",
-    lead: "21 días de almuerzos y cenas que no despiertan la insulina. Sin dejar la milanesa ni las pastas.",
-    incluye: ["Los 21 días de almuerzos y cenas (42 comidas argentinas)", "La regla del orden del plato", "La lista de compras semanal + 15 intercambios", "La carta de emergencia + 7 platos en 10 minutos"],
+    sub: "Come de todo, sin picos",
+    lead: "21 días de almuerzos y cenas que no despiertan la insulina. Sin dejar las comidas de siempre ni las pastas.",
+    incluye: ["Los 21 días de almuerzos y cenas (42 comidas de todos los días)", "La regla del orden del plato", "La lista de compras semanal + 15 intercambios", "La carta de emergencia + 7 platos en 10 minutos"],
     precio: "US$ 59,90",                 // precio dentro de la app (decidido 2026-09-16)
     cta: "Quiero la Dieta por US$ 59,90",
     url: "https://el-truco-de-la-insulina.impultienda.ar/checkout?p=ce54af34-fed6-408f-9e1a-c95c6a931a6f",
@@ -187,7 +187,7 @@ function viewAcceso() {
       </div>
       <div class="login-card">
         <h2>Bienvenida 💛</h2>
-        <p class="lead">Entrá con el correo que usaste al comprar. Sin contraseñas: tu correo es tu acceso.</p>
+        <p class="lead">Entra con el correo que usaste al comprar. Sin contraseñas: tu correo es tu acceso.</p>
         <form id="f-acceso" style="margin-top:1.25rem" onsubmit="accBuscar(event)">
           <div class="field-row">${ic("Mail")}<input class="input-bare" id="f-email" type="email" inputmode="email" autocomplete="email" placeholder="Tu correo de compra" value="${esc(acc.email)}" required></div>
           ${acc.estado === "error" ? `<div class="notice">${esc(acc.msg)}</div>` : ""}
@@ -195,7 +195,7 @@ function viewAcceso() {
           <button class="btn gold lg full" type="submit" style="margin-top:1.25rem" ${acc.cargando ? "disabled" : ""}>${acc.cargando ? ic("LoaderCircle", "spin") + "Buscando tu compra…" : "Entrar " + ic("ArrowRight")}</button>
           ${acc.cargando ? `<p id="acc-espera" class="login-help" style="margin-top:.75rem">Esto tarda unos segundos. No cierres ni actualices la página.</p>` : ""}
         </form>
-        <p class="login-help">${acc.estado === "error" ? `¿Compraste con otro correo? Probá con ese. Si no lo encontrás, escribinos y te lo activamos.` : `¿Recién compraste? Puede tardar unos minutos en activarse.`}</p>
+        <p class="login-help">${acc.estado === "error" ? `¿Compraste con otro correo? Prueba con ese. Si no lo encuentras, escríbenos y te lo activamos.` : `¿Recién compraste? Puede tardar unos minutos en activarse.`}</p>
       </div>
     </div>
   </div>`);
@@ -206,7 +206,7 @@ window.accBuscar = async (ev) => {
   ev?.preventDefault();
   if (acc.cargando) return;                                       // ya hay una búsqueda en curso
   const email = ($("#f-email")?.value || "").trim().toLowerCase();
-  if (!email.includes("@")) { toast("Escribí tu correo primero.", "info"); return; }
+  if (!email.includes("@")) { toast("Escribe tu correo primero.", "info"); return; }
   acc.email = email;
   const entrar = (msg, tipo) => { acc = { email: "", estado: "form", msg: "", cargando: false }; toast(msg, tipo); if (location.hash === "#/") router(); else location.hash = "#/"; };
   if (!accesoActivo()) { guardarCuenta(email, [CONFIG.PRODUCTO_BASE], false); entrar("Modo de prueba: acceso abierto 💛", "gold"); return; }
@@ -219,8 +219,8 @@ window.accBuscar = async (ev) => {
       guardarCuenta(email, r.productos, true, r.fecha);
       entrar("¡Encontramos tu compra! Bienvenida 💛"); return;
     }
-    acc.estado = "error"; acc.msg = "No encontramos una compra con ese correo. Revisá que sea el mismo que usaste al pagar.";
-  } catch (e) { clearTimeout(aviso); acc.cargando = false; acc.estado = "error"; acc.msg = "Está tardando más de lo normal. Tocá “Entrar” de nuevo: tu correo ya quedó escrito."; }
+    acc.estado = "error"; acc.msg = "No encontramos una compra con ese correo. Revisa que sea el mismo que usaste al pagar.";
+  } catch (e) { clearTimeout(aviso); acc.cargando = false; acc.estado = "error"; acc.msg = "Está tardando más de lo normal. Toca “Entrar” de nuevo: tu correo ya quedó escrito."; }
   viewAcceso();
 };
 window.accActualizar = async () => {
@@ -231,7 +231,7 @@ window.accActualizar = async () => {
     const r = await consultarAcceso(c.email);
     if (r.ok && r.encontrado) { const antes = (c.productos || []).join(); guardarCuenta(c.email, r.productos, true, r.fecha); toast(antes !== r.productos.join() ? "¡Listo! Se actualizaron tus accesos 💛" : "Tus compras están al día."); router(); }
     else toast("Todavía no aparece ninguna compra con ese correo.", "info");
-  } catch (e) { toast("No pudimos conectarnos. Intentá de nuevo.", "info"); }
+  } catch (e) { toast("No pudimos conectarnos. Intenta de nuevo.", "info"); }
 };
 window.accSalir = () => { delete state.cuenta; delete state.pruebaPremium; delete state.pruebaDieta; delete state.pruebaNoche; save(); acc = { email: "", estado: "form", msg: "", cargando: false }; go("#/"); };
 
@@ -248,11 +248,11 @@ const REGALOS = [
   { titulo: "20 Licuados Adelgazantes", desc: "Licuados prácticos para el día a día", archivo: "regalos/20-licuados-adelgazantes.pdf" },
   { titulo: "20 Recetas Detox", desc: "Para deshinchar y limpiar", archivo: "regalos/20-recetas-detox.pdf" },
   { titulo: "40 Postres", desc: "Que aceleran el metabolismo", archivo: "regalos/40-postres-metabolismo.pdf" },
-  { titulo: "Tips para Acelerar", desc: "Acelerá tu resultado", archivo: "regalos/tips-para-acelerar.pdf" }
+  { titulo: "Tips para Acelerar", desc: "Acelera tu resultado", archivo: "regalos/tips-para-acelerar.pdf" }
 ];
-const PROTOCOLOS = ["Mañana", "Noche", "Fiesta", "Viaje", "Visitas", "Fiaca y cansancio", "Vianda", "Fin de semana", "Síndrome premenstrual y ciclo", "Estrés y ansiedad"]
+const PROTOCOLOS = ["Mañana", "Noche", "Fiesta", "Viaje", "Visitas", "Pereza y cansancio", "Comida para llevar", "Fin de semana", "Síndrome premenstrual y ciclo", "Estrés y ansiedad"]
   .map((t, i) => ({ titulo: t, archivo: `materiales/protocolos/protocolo-${pad2(i + 1)}.html` }));
-const RECETAS = ["Agua de Berenjena con Limón", "Smoothie de Zanahoria y Jengibre", "Smoothie de Banana Verde y Canela", "Jugo de Remolacha y Naranja", "Jugo de Sandía y Menta", "Agua de Pepino y Menta", "Jugo de Ananá y Cúrcuma", "Jugo de Uva Negra y Canela", "Jugo de Frutilla y Chía", "Limonada de Jengibre y Menta", "Licuado de Papaya y Lino", "Licuado de Remolacha y Manzana", "Smoothie de Maracuyá y Avena", "Jugo de Zanahoria y Naranja"]
+const RECETAS = ["Agua de Berenjena con Limón", "Smoothie de Zanahoria y Jengibre", "Smoothie de Banana Verde y Canela", "Jugo de Remolacha y Naranja", "Jugo de Sandía y Menta", "Agua de Pepino y Menta", "Jugo de Piña y Cúrcuma", "Jugo de Uva Negra y Canela", "Jugo de Fresa y Chía", "Limonada de Jengibre y Menta", "Licuado de Papaya y Linaza", "Licuado de Remolacha y Manzana", "Smoothie de Maracuyá y Avena", "Jugo de Zanahoria y Naranja"]
   .map((t, i) => ({ titulo: t, archivo: `materiales/recetas/receta-${pad2(i + 1)}.html` }));
 const RITUALES = ["Activar la circulación", "Deshinchar", "Aliviar dolores", "Estimular el intestino", "Bajar de peso"]
   .map((t, i) => ({ titulo: t, archivo: `materiales/rituales/ritual-${pad2(i + 1)}.html` }));
@@ -264,8 +264,8 @@ const DIETA = {
   materiales: [
     { titulo: "La regla del orden del plato", sub: "El truco de 10 segundos", icono: "Utensils", archivo: "dieta/regla.html" },
     { titulo: "Lista de compras semanal", sub: "3 semanas + 15 intercambios", icono: "FileText", archivo: "dieta/compras.html" },
-    { titulo: "Carta de emergencia", sub: "Pizzería, parrilla, rotisería, delivery", icono: "Umbrella", archivo: "dieta/emergencia.html" },
-    { titulo: "7 platos en 10 minutos", sub: "Para los días que llegás muerta", icono: "Sparkles", archivo: "dieta/rapidos.html" }
+    { titulo: "Carta de emergencia", sub: "Pizzería, parrilla, rosticería, delivery", icono: "Umbrella", archivo: "dieta/emergencia.html" },
+    { titulo: "7 platos en 10 minutos", sub: "Para los días que llegas muerta", icono: "Sparkles", archivo: "dieta/rapidos.html" }
   ]
 };
 const tieneDieta = () => tiene(CONFIG.PRODUCTO_DIETA);
@@ -332,19 +332,19 @@ function respuestaDoctora(txt) {
   const t = (txt || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const dia = diaActual();
   const R = [
-    [/dulce|antojo|chocolate|postre|azucar|golosina/, "Los antojos de dulce son la insulina pidiendo azúcar rápida 🍫 Probá esto: tomá tu mezcla del Truco, esperá 15 minutos y comé algo con proteína (un huevo, queso o un puñado de frutos secos). Si igual querés dulce, elegí uno de los 40 postres de Mis regalos: están pensados para no disparar el pico. ¡Vos podés! 💛"],
-    [/hinchad|inflamad|panza dura|gases|digest|retencion|retengo/, "La hinchazón suele bajar en los primeros días si sos constante 💧 Hoy: tomá la mezcla en ayunas, sumá 2 litros de agua, evitá harinas blancas y gaseosas, y probá el ritual de \"Deshinchar\" que está en Materiales. Si a la noche te sentís pesada, la infusión de la noche ayuda mucho."],
-    [/cumple|fiesta|asado|salida|restaurant|evento|casamiento|reunion/, "¡A disfrutar sin culpa! 🎉 Tres claves: 1) tomá la mezcla antes de salir, 2) empezá siempre por la ensalada o la carne, y dejá el pan y el postre para el final, 3) al otro día volvé a la rutina normal sin compensar. En Materiales tenés el protocolo \"Fiesta\" con todo el paso a paso."],
-    [/no baje|no bajo|estancad|no adelgaz|igual peso|mismo peso|no funciona/, "Es muy común estancarse unos días, el cuerpo se acomoda antes de volver a soltar 💪 Revisemos: ¿estás tomando la mezcla todos los días a la misma hora? ¿Dormís al menos 7 horas? ¿Estás respetando el orden del plato (verdura → proteína → hidratos)? Medí tu cintura además del peso: muchas veces baja la medida antes que la balanza."],
-    [/que (truco|mezcla|tomo)|cual tomo|receta|preparo|licuado|ingrediente/, "Para hoy (día " + dia + ") te recomiendo la mezcla base del Truco en ayunas y una de las recetas de Materiales → Recetas a media tarde 🥤 Si te aburriste de la misma, rotá entre el agua de pepino y menta, el jugo de ananá y cúrcuma o el licuado de papaya y lino."],
-    [/hambre|ansiedad|ansiosa|picoteo|como mucho/, "Cuando hay mucha hambre casi siempre falta proteína o sueño 😊 Sumá proteína en cada comida, tomá agua antes de comer y no te saltees el almuerzo. Si la ansiedad aparece a la noche, el protocolo \"Estrés y ansiedad\" de Materiales te va a ayudar."],
-    [/dormir|sueno|insomnio|cansad|energia|fiaca/, "El descanso es clave para que la insulina baje 🌙 Intentá cenar 2 horas antes de acostarte, apagar pantallas 20 minutos antes y tomar una infusión tranquila. Si te sentís sin energía de día, mirá el protocolo \"Fiaca y cansancio\" en Materiales."],
-    [/medic|pastilla|diabet|presion|embaraz|lactanc|tiroides|enfermedad/, "Eso lo tenés que consultar sí o sí con tu médico de cabecera 🩺 Yo te acompaño con la rutina y los hábitos, pero no reemplazo una consulta médica, y nunca dejes ni cambies una medicación sin que te lo indique tu médico."],
-    [/hola|buen dia|buenas|como estas/, "¡Hola! 💛 Qué lindo leerte. Hoy estás en el día " + dia + " de 21. Contame cómo venís: ¿cómo te sentiste con la mezcla y con las comidas de ayer?"],
-    [/gracias|genial|buenisimo|perfecto|joya/, "¡De nada! 💛 Seguí así, que vas muy bien. Acá estoy cuando me necesites."]
+    [/dulce|antojo|chocolate|postre|azucar|golosina/, "Los antojos de dulce son la insulina pidiendo azúcar rápida 🍫 Prueba esto: toma tu mezcla del Truco, espera 15 minutos y come algo con proteína (un huevo, queso o un puñado de frutos secos). Si igual quieres dulce, elige uno de los 40 postres de Mis regalos: están pensados para no disparar el pico. ¡Tú puedes! 💛"],
+    [/hinchad|inflamad|panza dura|gases|digest|retencion|retengo/, "La hinchazón suele bajar en los primeros días si eres constante 💧 Hoy: toma la mezcla en ayunas, suma 2 litros de agua, evita harinas blancas y refrescos, y prueba el ritual de \"Deshinchar\" que está en Materiales. Si a la noche te sientes pesada, la infusión de la noche ayuda mucho."],
+    [/cumple|fiesta|asado|salida|restaurant|evento|casamiento|reunion/, "¡A disfrutar sin culpa! 🎉 Tres claves: 1) toma la mezcla antes de salir, 2) empieza siempre por la ensalada o la carne, y deja el pan y el postre para el final, 3) al otro día vuelve a la rutina normal sin compensar. En Materiales tienes el protocolo \"Fiesta\" con todo el paso a paso."],
+    [/no baje|no bajo|estancad|no adelgaz|igual peso|mismo peso|no funciona/, "Es muy común estancarse unos días, el cuerpo se acomoda antes de volver a soltar 💪 Revisemos: ¿estás tomando la mezcla todos los días a la misma hora? ¿Duermes al menos 7 horas? ¿Estás respetando el orden del plato (verdura → proteína → hidratos)? Mide tu cintura además del peso: muchas veces baja la medida antes que la balanza."],
+    [/que (truco|mezcla|tomo)|cual tomo|receta|preparo|licuado|ingrediente/, "Para hoy (día " + dia + ") te recomiendo la mezcla base del Truco en ayunas y una de las recetas de Materiales → Recetas a media tarde 🥤 Si te aburriste de la misma, rota entre el agua de pepino y menta, el jugo de piña y cúrcuma o el licuado de papaya y linaza."],
+    [/hambre|ansiedad|ansiosa|picoteo|como mucho/, "Cuando hay mucha hambre casi siempre falta proteína o sueño 😊 Suma proteína en cada comida, toma agua antes de comer y no te saltees el almuerzo. Si la ansiedad aparece a la noche, el protocolo \"Estrés y ansiedad\" de Materiales te va a ayudar."],
+    [/dormir|sueno|insomnio|cansad|energia|fiaca|pereza/, "El descanso es clave para que la insulina baje 🌙 Intenta cenar 2 horas antes de acostarte, apagar pantallas 20 minutos antes y tomar una infusión tranquila. Si te sientes sin energía de día, mira el protocolo \"Pereza y cansancio\" en Materiales."],
+    [/medic|pastilla|diabet|presion|embaraz|lactanc|tiroides|enfermedad/, "Eso lo tienes que consultar sí o sí con tu médico de cabecera 🩺 Yo te acompaño con la rutina y los hábitos, pero no reemplazo una consulta médica, y nunca dejes ni cambies una medicación sin que te lo indique tu médico."],
+    [/hola|buen dia|buenas|como estas/, "¡Hola! 💛 Qué lindo leerte. Hoy estás en el día " + dia + " de 21. Cuéntame cómo vienes: ¿cómo te sentiste con la mezcla y con las comidas de ayer?"],
+    [/gracias|genial|buenisimo|perfecto|joya/, "¡De nada! 💛 Sigue así, que vas muy bien. Aquí estoy cuando me necesites."]
   ];
   for (const [re, r] of R) if (re.test(t)) return r;
-  return "Te leo 💛 Para ayudarte mejor contame un poquito más: ¿en qué día de la rutina estás y qué te está costando más (antojos, hambre, hinchazón, organizarte con las comidas)? Mientras tanto, recordá: mezcla en ayunas, orden del plato y 2 litros de agua. ¡Un día a la vez!";
+  return "Te leo 💛 Para ayudarte mejor cuéntame un poquito más: ¿en qué día de la rutina estás y qué te está costando más (antojos, hambre, hinchazón, organizarte con las comidas)? Mientras tanto, recuerda: mezcla en ayunas, orden del plato y 2 litros de agua. ¡Un día a la vez!";
 }
 /* ---------- Chat con la Doctora del Truco (aspecto de WhatsApp, responde con IA) ---------- */
 const CHAT_MAX = 120;                       // mensajes que se guardan en el teléfono
@@ -355,7 +355,7 @@ function chatMensajes() {
   if (!Array.isArray(state.chatDoctora) || !state.chatDoctora.length) {
     const nombre = ((state.cuenta && state.cuenta.email) || "").split("@")[0].split(/[._\-+\d]/)[0];
     const n = nombre ? nombre.charAt(0).toUpperCase() + nombre.slice(1) : "";
-    state.chatDoctora = [{ rol: "doctora", texto: `Hola${n ? " " + n : ""} 💛 Soy la Doctora del Truco, la asistente de Claudia. Estoy acá las 24 horas para acompañarte en tus 21 días.\n\nContame, ¿en qué día de la rutina estás y en qué te ayudo hoy?`, t: Date.now(), bienvenida: true }];
+    state.chatDoctora = [{ rol: "doctora", texto: `Hola${n ? " " + n : ""} 💛 Soy la Doctora del Truco, la asistente de Claudia. Estoy aquí las 24 horas para acompañarte en tus 21 días.\n\nCuéntame, ¿en qué día de la rutina estás y en qué te ayudo hoy?`, t: Date.now(), bienvenida: true }];
     save();
   }
   return state.chatDoctora;
@@ -408,7 +408,7 @@ window.chatEnviar = async (ev) => {
   let resp;
   await new Promise(r => setTimeout(r, 1400 + Math.random() * 1200));
   resp = { rol: "doctora", texto: respuestaDoctora(texto, historial), t: Date.now() };
-  if (!resp) { resp = { rol: "doctora", texto: "Se me cortó la conexión 😕 Volvé a mandarme tu mensaje en un minuto.", t: Date.now(), error: true }; if (input && !input.value) input.value = texto; }
+  if (!resp) { resp = { rol: "doctora", texto: "Se me cortó la conexión 😕 Vuelve a mandarme tu mensaje en un minuto.", t: Date.now(), error: true }; if (input && !input.value) input.value = texto; }
   msgs.push(resp); state.chatDoctora = msgs.slice(-CHAT_MAX); save();
   typing.hidden = true; const e = $("#wa-estado"); if (e) e.textContent = "en línea";
   typing.insertAdjacentHTML("beforebegin", burbuja(resp)); chatAbajo();
@@ -445,9 +445,9 @@ function viewHome() {
   const cuerpo = premium
     ? `<div class="premium-home">
         <div class="crown">${ic("Crown")}</div>
-        <p class="pre">Formás parte del</p>
+        <p class="pre">Formas parte del</p>
         <h1>Club Premium</h1>
-        <p>Y tenés acceso a la <b>${esc(CONFIG.DRA)} en tu WhatsApp</b>.</p>
+        <p>Y tienes acceso a la <b>${esc(CONFIG.DRA)} en tu WhatsApp</b>.</p>
         <button class="btn-club" onclick="go('#/jornada')">${ic("Crown", "", 1.8)}<span>Acceder a mi club</span>${ic("ChevronRight", "", 2.2)}</button>
       </div>
       <div style="margin-top:1.25rem">${dietaCard()}${nocheCard()}</div>`
@@ -456,10 +456,10 @@ function viewHome() {
       ${dietaCard()}${nocheCard()}
       <button class="gold-card" onclick="go('#/club')">
         <span class="wa">${WA("")}</span>
-        <span class="pre">Tené a la</span>
+        <span class="pre">Ten a la</span>
         <span class="big">${esc(CONFIG.DRA)} en tu WhatsApp</span>
         <span class="divider"><i></i><span>✦</span><i></i></span>
-        <span class="txt">${esc(CONFIG.PROGRAMA)} te muestra el camino; la ${esc(CONFIG.DRA)} lo recorre con vos por WhatsApp.</span>
+        <span class="txt">${esc(CONFIG.PROGRAMA)} te muestra el camino; la ${esc(CONFIG.DRA)} lo recorre contigo por WhatsApp.</span>
         <span class="go">${ic("ChevronRight")}</span>
       </button>`;
   render(`<div class="screen home">
@@ -502,7 +502,7 @@ window.abrirDia = d => abrirHtml(`dias/dia-${pad2(d)}${esPremium() ? "-premium" 
 /* Oferta interna (aparece sola algunas veces, como en la app original) */
 
 /* Atribución de las compras hechas desde la app (igual que Noctra): el quiz guarda en este navegador
-   los UTMs del anuncio (localStorage "truco_attr_ls", 30 días) y acá se los pasamos al checkout.
+   los UTMs del anuncio (localStorage "truco_attr_ls", 30 días) y aquí se los pasamos al checkout.
    Si no hay datos guardados, la venta queda marcada como utm_source=app para verla agrupada en UTMify. */
 const ATTR_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "utm_adset", "utm_id", "fbclid", "gclid", "ttclid", "msclkid"];
 function conAtrib(url) {
@@ -531,7 +531,7 @@ function bumpAutomatico() {
 }
 window.abrirBump = () => {
   const B = CONFIG.BUMP;
-  abrirHoja(`<div class="bump-hero"><span class="ic">${ic(B.icono || "Salad")}</span><p class="pre">Oferta exclusiva para vos</p><h2>${esc(B.nombre)}</h2><p>${esc(B.lead)}</p></div>
+  abrirHoja(`<div class="bump-hero"><span class="ic">${ic(B.icono || "Salad")}</span><p class="pre">Oferta exclusiva para ti</p><h2>${esc(B.nombre)}</h2><p>${esc(B.lead)}</p></div>
     <div class="bump-list">${B.incluye.map(i => `<div class="row">${ic("Check")}<p>${esc(i)}</p></div>`).join("")}</div>
     <div class="bump-price"><p class="l">Pago único</p><p class="p">${esc(B.precio)}</p></div>
     <button class="btn gold lg full" style="margin-top:1rem" onclick="irBump()">${esc(B.cta || ("Quiero " + B.nombre + " por " + B.precio))}</button>
@@ -576,7 +576,7 @@ const NOCHE = window.NOCHE || { audios: [], infusiones: [], focos: [], semanas: 
 const tieneNoche = () => tiene(CONFIG.PRODUCTO_NOCHE);
 const nocheCard = () => tieneNoche()
   ? `<button class="access-card noche" onclick="go('#/noche')"><span class="ic">${LUNA}</span><span class="mid"><span class="t">${esc(NOCHE.nombre)}</span><span class="s">Esta noche · Noche ${diaActual()} de 21</span></span>${ic("ChevronRight", "chev")}</button>`
-  : CONFIG.NOCHE_URL ? `<button class="access-card locked noche-lock" onclick="go('#/noche')"><span class="ic">${ic("Lock")}</span><span class="mid"><span class="t">${esc(NOCHE.nombre)}</span><span class="s">Dormí mejor y desinflamate · ${esc(CONFIG.NOCHE_PRECIO)}</span></span>${ic("ChevronRight", "chev")}</button>` : "";
+  : CONFIG.NOCHE_URL ? `<button class="access-card locked noche-lock" onclick="go('#/noche')"><span class="ic">${ic("Lock")}</span><span class="mid"><span class="t">${esc(NOCHE.nombre)}</span><span class="s">Duerme mejor y desinflámate · ${esc(CONFIG.NOCHE_PRECIO)}</span></span>${ic("ChevronRight", "chev")}</button>` : "";
 const LUNA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>`;
 const DIAS_SEMANA = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
 function fechaNoche(n) { const ini = state.cuenta?.inicio ? new Date(state.cuenta.inicio) : new Date(); const d = new Date(ini.getTime()); d.setDate(d.getDate() + n - 1); return d; }
@@ -600,7 +600,7 @@ function viewNoche(sub) {
   const mods = [
     ["ritual", "Clock", "El Ritual de los 20 Minutos", "Los 5 pasos antes de acostarte"],
     ["infusiones", "Coffee", "Las 7 Infusiones de la Noche", "Una para cada día de la semana"],
-    ["audios", "Headphones", "Los 7 Audios para Dormir", "Poné play, cerrá los ojos"],
+    ["audios", "Headphones", "Los 7 Audios para Dormir", "Pon play, cierra los ojos"],
     ["cena", "Utensils", "La Cena que te Deja Dormir", "Qué cenar y a qué hora"],
     ["plan", "CalendarDays", "El Plan de 21 Noches", "Una noche por cada día de tu jornada"]
   ];
@@ -622,34 +622,34 @@ function viewNoche(sub) {
 function nocheLanding() {
   document.title = NOCHE.nombre;
   const mods = [
-    ["ritual", "El Ritual de los 20 Minutos", "Lo que hacés antes de acostarte, paso a paso, para apagar el cortisol. Sin aparatos, sin gastar nada. Y una versión de 10 minutos para las noches en que llegás muerta."],
-    ["infusiones", "Las 7 Infusiones de la Noche", "Una para cada día de la semana: tilo, manzanilla con cedrón, melisa, pasionaria… Todo de dietética, nada caro."],
+    ["ritual", "El Ritual de los 20 Minutos", "Lo que haces antes de acostarte, paso a paso, para apagar el cortisol. Sin aparatos, sin gastar nada. Y una versión de 10 minutos para las noches en que llegas muerta."],
+    ["infusiones", "Las 7 Infusiones de la Noche", "Una para cada día de la semana: tilo, manzanilla con cedrón, melisa, pasionaria… Todo de tienda naturista, nada caro."],
     ["audios", "Los Audios para Dormir", "Audios cortos con la voz de Claudia para escuchar en la cama y cortar la cabeza a mil."],
-    ["cena", "La Cena que te Deja Dormir", "Qué cenar y a qué hora para que la digestión no te despierte a las 3 de la mañana. Y qué hacer si igual te despertás."],
+    ["cena", "La Cena que te Deja Dormir", "Qué cenar y a qué hora para que la digestión no te despierte a las 3 de la mañana. Y qué hacer si igual te despiertas."],
     ["plan", "El Plan de 21 Noches", "Una noche por cada día de tu jornada, para que el sueño acompañe al licuado de principio a fin."]
   ];
   render(`<div class="screen noche-screen">
     ${nocheTop(NOCHE.nombre, "go('#/')")}
     <div class="noche-body nl">
       <p class="nl-kicker">Solo para quienes ya empezaron El Truco de la Insulina</p>
-      <h1 class="nl-h1">Hacés todo bien de día… <span>y lo perdés de noche</span></h1>
-      <p class="nl-lead">Si te levantás hinchada aunque hayas comido bien, si te despertás a las 3 de la mañana con la cabeza a mil o si a la tarde te comerías todo lo que encontrás, el problema no es lo que comés. <b>Es cómo dormís.</b></p>
+      <h1 class="nl-h1">Haces todo bien de día… <span>y lo pierdes de noche</span></h1>
+      <p class="nl-lead">Si te levantas hinchada aunque hayas comido bien, si te despiertas a las 3 de la mañana con la cabeza a mil o si a la tarde te comerías todo lo que encuentras, el problema no es lo que comes. <b>Es cómo duermes.</b></p>
       <div class="nl-img"><img src="assets/noche/portada.jpg" alt="El Secreto de la Noche en la app"></div>
 
-      <h2 class="nl-h2">Lo que pasa mientras dormís</h2>
-      <p class="nl-p">Durante el día el licuado le baja la insulina a tu cuerpo. Pero cuando dormís mal, tu cuerpo larga <b>cortisol</b>. Y el cortisol le ordena al hígado que tire azúcar a la sangre.</p>
-      <p class="nl-p">Resultado: te levantás con <b>la insulina alta antes de comer un solo bocado</b>. Es como destapar el desagüe de día y volver a taparlo de noche. Todos los días.</p>
-      <div class="nl-dato"><b>Cerca de un 20 %</b><span>es lo que puede bajar tu sensibilidad a la insulina después de <b>una sola noche</b> de sueño corto. Imaginate años de dormir mal.</span></div>
+      <h2 class="nl-h2">Lo que pasa mientras duermes</h2>
+      <p class="nl-p">Durante el día el licuado le baja la insulina a tu cuerpo. Pero cuando duermes mal, tu cuerpo larga <b>cortisol</b>. Y el cortisol le ordena al hígado que tire azúcar a la sangre.</p>
+      <p class="nl-p">Resultado: te levantas con <b>la insulina alta antes de comer un solo bocado</b>. Es como destapar el desagüe de día y volver a taparlo de noche. Todos los días.</p>
+      <div class="nl-dato"><b>Cerca de un 20 %</b><span>es lo que puede bajar tu sensibilidad a la insulina después de <b>una sola noche</b> de sueño corto. Imagínate años de dormir mal.</span></div>
       <div class="nl-msgs">
         <div class="nl-msg">“Clau, hago todo bien y me levanto hinchada igual.”</div>
         <div class="nl-msg">“Duermo seis horas y me despierto más cansada que cuando me acosté.”</div>
       </div>
       <p class="nl-big">No es la edad. No es falta de voluntad. <span>Es cortisol.</span></p>
-      <p class="nl-p">Y se arregla sin pastillas y sin dormir diez horas: apagando el cortisol en los <b>últimos 20 minutos del día</b>. Cuando el cortisol baja, tu cuerpo entra en modo reparación: la insulina baja, usa la grasa guardada como energía y te despertás <b>más liviana</b>.</p>
+      <p class="nl-p">Y se arregla sin pastillas y sin dormir diez horas: apagando el cortisol en los <b>últimos 20 minutos del día</b>. Cuando el cortisol baja, tu cuerpo entra en modo reparación: la insulina baja, usa la grasa guardada como energía y te despiertas <b>más liviana</b>.</p>
 
-      <h2 class="nl-h2">Qué tenés adentro</h2>
+      <h2 class="nl-h2">Qué tienes adentro</h2>
       ${mods.map((m, i) => `<div class="nl-mod"><img src="assets/noche/${m[0]}.jpg" alt=""><div class="mid"><p class="n">${i + 1}</p><p class="t">${esc(m[1])}</p><p class="d">${esc(m[2])}</p></div></div>`).join("")}
-      <p class="nl-p" style="text-align:center">Todo adentro de esta app, <b>al lado de tu jornada</b>. Lo activás hoy y esta misma noche hacés el primer ritual.</p>
+      <p class="nl-p" style="text-align:center">Todo adentro de esta app, <b>al lado de tu jornada</b>. Lo activas hoy y esta misma noche haces el primer ritual.</p>
 
       <div class="nl-precio">
         <p class="pre">¿Cuánto vale despertarte deshinchada y con la insulina baja antes del desayuno?</p>
@@ -658,9 +658,9 @@ function nocheLanding() {
         <p class="precio">${esc(CONFIG.NOCHE_PRECIO)}</p>
         <p class="once">Pago único · sin cuotas ni suscripción · tuyo para siempre</p>
       </div>
-      <div class="nl-gar">${ic("ShieldCheck")}<div><p class="t">Garantía de 30 días</p><p class="d">Si no dormís mejor y no te despertás más liviana, nos escribís y te devolvemos cada peso. Sin preguntas.</p></div></div>
-      <ul class="nl-bullets">${["Acceso al instante, en esta misma app", "Entrás con el mismo correo de siempre", "Sin aparatos, sin pastillas, ingredientes de dietética"].map(b => `<li>${ic("Check")} ${esc(b)}</li>`).join("")}</ul>
-      <p class="nl-final">Podés seguir haciendo todo bien de día y perdiéndolo de noche… o hacer que <b>tu cuerpo trabaje para vos también mientras dormís</b>.</p>
+      <div class="nl-gar">${ic("ShieldCheck")}<div><p class="t">Garantía de 30 días</p><p class="d">Si no duermes mejor y no te despiertas más liviana, nos escribes y te devolvemos cada peso. Sin preguntas.</p></div></div>
+      <ul class="nl-bullets">${["Acceso al instante, en esta misma app", "Entras con el mismo correo de siempre", "Sin aparatos, sin pastillas, ingredientes de tienda naturista"].map(b => `<li>${ic("Check")} ${esc(b)}</li>`).join("")}</ul>
+      <p class="nl-final">Puedes seguir haciendo todo bien de día y perdiéndolo de noche… o hacer que <b>tu cuerpo trabaje para ti también mientras duermes</b>.</p>
       <p class="nl-ya">¿Ya lo compraste? <button onclick="accActualizar()">Actualizar mis compras</button></p>
     </div>
     <div class="cta-bar"><button class="cta-gold" onclick="comprarNoche()">${LUNA}<span>AGREGAR EL SECRETO DE LA NOCHE A MI PLAN · ${esc(CONFIG.NOCHE_PRECIO)}</span></button></div>
@@ -685,7 +685,7 @@ function nocheInfusiones() {
   const hoy = DIAS_SEMANA[new Date().getDay()];
   render(`<div class="screen noche-screen">${nocheTop("Las 7 Infusiones de la Noche")}
     <div class="noche-body">
-      <p class="lead-noche">Una para cada día de la semana. Todo se consigue en dietética o en el súper. Tomala tibia, sin azúcar, 30 minutos antes de acostarte.</p>
+      <p class="lead-noche">Una para cada día de la semana. Todo se consigue en la tienda naturista o en el súper. Tómala tibia, sin azúcar, 30 minutos antes de acostarte.</p>
       ${NOCHE.infusiones.map(x => `<div class="infu ${x.dia === hoy ? "hoy" : ""}">
         <div class="head"><span class="emo">${x.emoji}</span><div><p class="dia">${esc(x.dia)}${x.dia === hoy ? ` <b>HOY</b>` : ""}</p><p class="n">${esc(x.nombre)}</p></div></div>
         <p class="para">${esc(x.para)}</p>
@@ -703,11 +703,11 @@ function nocheAudios() {
   const src = n => `audios/noche/audio-${pad2(n)}.mp3`;
   render(`<div class="screen noche-screen">${nocheTop("Los 7 Audios para Dormir")}
     <div class="noche-body">
-      <p class="lead-noche">Audios cortos con la voz de Claudia para cortar la cabeza a mil. Acostate, apagá la luz, poné play y cerrá los ojos. Si te dormís en el medio, funcionó.</p>
+      <p class="lead-noche">Audios cortos con la voz de Claudia para cortar la cabeza a mil. Acuéstate, apaga la luz, pon play y cierra los ojos. Si te duermes en el medio, funcionó.</p>
       ${NOCHE.audios.map(a => `<div class="audio-card ${audioAbierto === a.n ? "on" : ""}" id="au-${a.n}">
         <div class="head"><span class="num">${a.n}</span><div class="mid"><p class="t">${esc(a.titulo)}</p><p class="s">${esc(a.para)}</p></div></div>
         <audio controls preload="none" src="${src(a.n)}" data-n="${a.n}"></audio>
-        <p class="sin-audio" hidden>El audio estará disponible muy pronto. Mientras tanto, podés leer el texto despacio.</p>
+        <p class="sin-audio" hidden>El audio estará disponible muy pronto. Mientras tanto, puedes leer el texto despacio.</p>
         <button class="ver-guion" onclick="verGuion(${a.n})">Ver el texto del audio</button>
         <div class="guion" id="gu-${a.n}" hidden>${esc(a.guion).replace(/\n/g, "<br>")}</div>
       </div>`).join("")}
@@ -739,7 +739,7 @@ function noche21() {
   const fila = (s) => Array.from({ length: 7 }, (_, i) => s * 7 + i + 1).map(n => `<button class="moon-day ${h[n] ? "done" : ""} ${n === hoy ? "today" : ""} ${n > hoy ? "futura" : ""}" onclick="detalleNoche(${n})"><span>${n}</span>${n === hoy ? "<i>HOY</i>" : ""}</button>`).join("");
   render(`<div class="screen noche-screen">${nocheTop("El Plan de 21 Noches")}
     <div class="noche-body">
-      <p class="lead-noche">Una noche por cada día de tu jornada, para que el sueño acompañe al licuado de principio a fin. Tocá una noche para ver qué te toca.</p>
+      <p class="lead-noche">Una noche por cada día de tu jornada, para que el sueño acompañe al licuado de principio a fin. Toca una noche para ver qué te toca.</p>
       <div class="progress" style="margin:.5rem 0 1.25rem"><div class="track"><i class="fill" style="width:${Math.round(cuantas / 21 * 100)}%"></i></div><span class="n">${cuantas} de 21</span></div>
       ${[0, 1, 2].map(s => `<p class="sec-eyebrow">${esc(NOCHE.semanas[s])}</p><div class="moon-row">${fila(s)}</div>`).join("")}
       <div id="det-noche"></div>
@@ -759,7 +759,7 @@ let ui = { matAbierto: false, grupos: {} };
 function viewRegalos() {
   const premium = esPremium();
   const grupo = (id, label, icono, lista) => `<div class="group ${ui.grupos[id] ? "open" : ""}">
-      <button class="group-head" onclick="toggleGrupo('${id}')"><span class="ic">${ic(icono)}</span><span class="mid"><span class="t">${esc(label)}</span><span class="s">${lista.length} materiales · tocá para ver</span></span>${ic("ChevronDown", "chev")}</button>
+      <button class="group-head" onclick="toggleGrupo('${id}')"><span class="ic">${ic(icono)}</span><span class="mid"><span class="t">${esc(label)}</span><span class="s">${lista.length} materiales · toca para ver</span></span>${ic("ChevronDown", "chev")}</button>
       ${ui.grupos[id] ? `<div class="group-body">${lista.map(m => `<button class="mat-item" onclick="abrirHtml('${m.archivo}', '${esc(m.titulo).replace(/'/g, "\\'")}')"><span class="dot">${ic("ChevronRight")}</span><span class="t truncate">${esc(m.titulo)}</span>${ic("Download", "end")}</button>`).join("")}</div>` : ""}
     </div>`;
   render(`<div class="screen">
@@ -769,7 +769,7 @@ function viewRegalos() {
       <p class="sec-eyebrow">Para descargar</p>
       <div class="stack">${REGALOS.map(r => `<a class="gift-card" href="${r.archivo}" target="_blank" rel="noopener"><span class="ic">${ic("FileText")}</span><span class="mid"><span class="t">${esc(r.titulo)}</span><span class="s">${esc(r.desc)}</span></span><span class="end">${ic("Download")}</span></a>`).join("")}</div>
       ${premium ? `
-      <button class="club-mat ${ui.matAbierto ? "open" : ""}" onclick="toggleMat()"><span class="ic">${ic("FolderOpen")}</span><span class="mid"><span class="t">${ic("Sparkles")} Materiales exclusivos del Club</span><span class="s">${ui.matAbierto ? "Tocá para cerrar" : "Tocá acá para ver"}</span></span>${ic("ChevronDown", "chev")}</button>
+      <button class="club-mat ${ui.matAbierto ? "open" : ""}" onclick="toggleMat()"><span class="ic">${ic("FolderOpen")}</span><span class="mid"><span class="t">${ic("Sparkles")} Materiales exclusivos del Club</span><span class="s">${ui.matAbierto ? "Toca para cerrar" : "Toca aquí para ver"}</span></span>${ic("ChevronDown", "chev")}</button>
       ${ui.matAbierto ? `<div class="stack" style="margin-top:.75rem">
         ${grupo("prot", "Protocolos para imprevistos", "Umbrella", PROTOCOLOS)}
         ${grupo("rec", "Recetas exclusivas Poderosas", "GlassWater", RECETAS)}
@@ -787,19 +787,19 @@ function viewClub() {
   const video = !v ? `<div class="placeholder">${ic("Play")}<span>Video de presentación<br>(pendiente de cargar)</span></div>`
     : esMp4 ? `<video src="${esc(v)}" playsinline controls></video>` : `<iframe src="${esc(v)}" title="Video" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
   const feats = [
-    { icon: ic("Gauge"), t: "Protocolos para imprevistos", s: "Fiesta, viaje, esos días del mes, fiaca: listos para usar." },
+    { icon: ic("Gauge"), t: "Protocolos para imprevistos", s: "Fiesta, viaje, esos días del mes, pereza: listos para usar." },
     { icon: WA(""), t: `${CONFIG.DRA} personal en WhatsApp`, s: "Acompañamiento cercano, nunca sola." },
-    { icon: ic("Scale"), t: "Mi evolución", s: "Foto, peso y cómo te sentís, día a día." }
+    { icon: ic("Scale"), t: "Mi evolución", s: "Foto, peso y cómo te sientes, día a día." }
   ];
   render(`<div class="screen">
     ${topbarSimple(CONFIG.DRA)}
     <div class="club-body">
-      <div class="club-hero"><div class="wa">${WA("")}</div><h1>${esc(CONFIG.DRA)} en WhatsApp</h1><p>${esc(CONFIG.PROGRAMA)} te muestra el camino; la ${esc(CONFIG.DRA)} lo recorre con vos por WhatsApp.</p></div>
+      <div class="club-hero"><div class="wa">${WA("")}</div><h1>${esc(CONFIG.DRA)} en WhatsApp</h1><p>${esc(CONFIG.PROGRAMA)} te muestra el camino; la ${esc(CONFIG.DRA)} lo recorre contigo por WhatsApp.</p></div>
       <div class="video-card"><div class="ratio ${CONFIG.CLUB_VSL_VERTICAL ? "vertical" : ""}">${video}</div></div>
-      <p class="video-note">${ic("Play")} Mirá el video antes de decidir</p>
+      <p class="video-note">${ic("Play")} Mira el video antes de decidir</p>
       <div class="features">${feats.map(f => `<div class="feature"><span class="ic">${f.icon}</span><div><p class="t">${esc(f.t)}</p><p class="s">${esc(f.s)}</p></div></div>`).join("")}</div>
       <div class="price-card"><p class="pre">Acceso completo</p><p class="price">${esc(CONFIG.CLUB_PRECIO)}</p><p class="once">pago único</p><p class="desc">${esc(CONFIG.DRA)} durante los 21 días + protocolos y materiales para siempre.</p><p class="gar">${ic("ShieldCheck")} Garantía incondicional de 7 días</p></div>
-      <ul class="bullets">${["Acceso inmediato después del pago", "Sin mensualidad, sin sorpresas", "Entrás con el mismo correo"].map(b => `<li>${ic("Check")} ${esc(b)}</li>`).join("")}</ul>
+      <ul class="bullets">${["Acceso inmediato después del pago", "Sin mensualidad, sin sorpresas", "Entras con el mismo correo"].map(b => `<li>${ic("Check")} ${esc(b)}</li>`).join("")}</ul>
     </div>
     <div class="cta-bar"><button class="cta-gold" onclick="irClub()">${WA("wa")}<span>Quiero tener a la ${esc(CONFIG.DRA)} en mi WhatsApp</span></button></div>
   </div>`);
@@ -813,7 +813,7 @@ window.irClub = () => {
 /* ---------- MI CUENTA ---------- */
 function viewPerfil() {
   const c = state.cuenta || {}; const premium = esPremium();
-  const nombre = (c.email || "Vos").split("@")[0];
+  const nombre = (c.email || "Tú").split("@")[0];
   render(`<div class="screen">
     ${topbarSimple("Mi cuenta")}
     <div class="perfil-body">
@@ -821,10 +821,10 @@ function viewPerfil() {
       <div class="list-card">
         ${tieneDieta() ? `<button class="list-row" onclick="go('#/dieta')">${ic("Utensils", "lead")}<span class="t">${esc(DIETA.nombre)}<small>Tus 21 días de almuerzos y cenas</small></span>${ic("ChevronRight", "chev")}</button>` : ""}
         ${mostrarInstalar() ? `<button class="list-row" onclick="instalarApp()">${ic("Download", "lead")}<span class="t">Descargar la app en mi celular<small>Te queda el ícono junto a tus apps</small></span>${ic("ChevronRight", "chev")}</button>` : ""}
-        <button class="list-row" onclick="accActualizar()">${ic("RefreshCw", "lead")}<span class="t">Actualizar mis compras<small>Si compraste el Club o la Dieta Anti-Insulina, tocá acá</small></span>${ic("ChevronRight", "chev")}</button>
+        <button class="list-row" onclick="accActualizar()">${ic("RefreshCw", "lead")}<span class="t">Actualizar mis compras<small>Si compraste el Club o la Dieta Anti-Insulina, toca aquí</small></span>${ic("ChevronRight", "chev")}</button>
         ${!premium ? `<button class="list-row" onclick="go('#/club')">${ic("Crown", "lead")}<span class="t">Conocer el Club Premium</span>${ic("ChevronRight", "chev")}</button>` : ""}
       </div>
-      ${c.verificado === false && accesoActivo() ? `<div class="notice">Tu correo todavía no está verificado. Si ya compraste, tocá “Actualizar mis compras”.</div>` : ""}
+      ${c.verificado === false && accesoActivo() ? `<div class="notice">Tu correo todavía no está verificado. Si ya compraste, toca “Actualizar mis compras”.</div>` : ""}
       ${!accesoActivo() ? `<div class="test-box"><p class="t">${ic("FlaskConical")} Modo de prueba — ver como…</p><div class="grid">
         <button class="opt ${!premium ? "on-verde" : ""}" onclick="pruebaPlan(false)">Acceso estándar</button>
         <button class="opt ${premium ? "on-gold" : ""}" onclick="pruebaPlan(true)">Premium</button>
@@ -834,16 +834,16 @@ function viewPerfil() {
     </div>
   </div>`);
 }
-window.pruebaNoche = () => { state.pruebaNoche = !state.pruebaNoche; save(); toast(state.pruebaNoche ? "Ahora tenés El Secreto de la Noche 🌙" : "Ahora no tenés El Secreto de la Noche"); viewPerfil(); };
-window.pruebaDieta = () => { state.pruebaDieta = !state.pruebaDieta; save(); toast(state.pruebaDieta ? "Ahora tenés La Dieta Anti-Insulina 🍽️" : "Ahora no tenés la Dieta"); viewPerfil(); };
-window.pruebaPlan = (premium) => { state.pruebaPremium = premium; save(); toast(premium ? "Ahora sos Miembro del Club 💛" : "Ahora estás en el acceso estándar"); viewPerfil(); };
+window.pruebaNoche = () => { state.pruebaNoche = !state.pruebaNoche; save(); toast(state.pruebaNoche ? "Ahora tienes El Secreto de la Noche 🌙" : "Ahora no tienes El Secreto de la Noche"); viewPerfil(); };
+window.pruebaDieta = () => { state.pruebaDieta = !state.pruebaDieta; save(); toast(state.pruebaDieta ? "Ahora tienes La Dieta Anti-Insulina 🍽️" : "Ahora no tienes la Dieta"); viewPerfil(); };
+window.pruebaPlan = (premium) => { state.pruebaPremium = premium; save(); toast(premium ? "Ahora eres Miembro del Club 💛" : "Ahora estás en el acceso estándar"); viewPerfil(); };
 
 /* ---------- Instalar la app en el celular (ícono en la pantalla de inicio) ---------- */
 // Android/Chrome: botón propio con el aviso nativo (beforeinstallprompt). iPhone: Apple no lo permite, mostramos los 3 pasos de Safari.
 // Dentro de Instagram/Facebook/TikTok/etc. no se puede instalar: avisamos y damos el link para abrirlo en el navegador.
 let avisoInstalar = null;
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); avisoInstalar = e; if (location.hash === "" || location.hash === "#/") { if (state.cuenta) viewHome(); } });
-window.addEventListener("appinstalled", () => { state.instalada = true; save(); avisoInstalar = null; toast("¡Listo! Ya tenés la app en tu celular 💛"); if (state.cuenta && (location.hash === "" || location.hash === "#/")) viewHome(); });
+window.addEventListener("appinstalled", () => { state.instalada = true; save(); avisoInstalar = null; toast("¡Listo! Ya tienes la app en tu celular 💛"); if (state.cuenta && (location.hash === "" || location.hash === "#/")) viewHome(); });
 const UA = navigator.userAgent || "";
 const enApp = () => window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
 const esIOS = () => !/Android/i.test(UA) && (/iPhone|iPad|iPod/i.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
@@ -867,7 +867,7 @@ function cardInstalar() {
   if (state.instalarOculto && Date.now() - state.instalarOculto < 3 * 864e5) return "";   // "Ahora no": vuelve a aparecer a los 3 días
   return `<div class="install-card">
     <div class="ic">${ic("Download", "", 2)}</div>
-    <div class="mid"><p class="t">Descargá la app en tu celular</p><p class="s">Te queda el ícono junto a tus otras apps y entrás directo, sin buscar el link.</p></div>
+    <div class="mid"><p class="t">Descarga la app en tu celular</p><p class="s">Te queda el ícono junto a tus otras apps y entras directo, sin buscar el link.</p></div>
     <div class="acciones"><button class="btn gold sm" onclick="instalarApp()">📲 Descargar</button><button class="btn ghost sm" onclick="ocultarInstalar()">Ahora no</button></div>
   </div>`;
 }
@@ -880,12 +880,12 @@ window.instalarApp = async () => {
   if (interno) {
     const chrome = esAndroid() ? `<a class="btn gold lg full" href="intent://${location.host}${location.pathname}${state.cuenta?.email ? "?e=" + encodeURIComponent(state.cuenta.email) : ""}#Intent;scheme=https;package=com.android.chrome;end">Abrir en Chrome</a>` : "";
     abrirHoja(`<div class="install-sheet">
-      <p class="lead">Estás viendo la app dentro de <b>${esc(interno)}</b>, y desde ahí no se puede descargar. Abrila en ${esIOS() ? "<b>Safari</b>" : "<b>Chrome</b>"}:</p>
+      <p class="lead">Estás viendo la app dentro de <b>${esc(interno)}</b>, y desde ahí no se puede descargar. Ábrela en ${esIOS() ? "<b>Safari</b>" : "<b>Chrome</b>"}:</p>
       ${chrome}
-      ${paso(1, SVG_MENU, `Tocá los <b>tres puntitos</b> (arriba o abajo, a la derecha).`)}
-      ${paso(2, "", `Elegí <b>“Abrir en el navegador”</b>${esIOS() ? " o <b>“Abrir en Safari”</b>" : " o <b>“Abrir en Chrome”</b>"}.`)}
-      ${paso(3, "", `Ahí tocá de nuevo <b>📲 Descargar la app</b>.`)}
-      <p class="o">¿No aparece esa opción? Copiá el link y pegalo en ${esIOS() ? "Safari" : "Chrome"}:</p>
+      ${paso(1, SVG_MENU, `Toca los <b>tres puntitos</b> (arriba o abajo, a la derecha).`)}
+      ${paso(2, "", `Elige <b>“Abrir en el navegador”</b>${esIOS() ? " o <b>“Abrir en Safari”</b>" : " o <b>“Abrir en Chrome”</b>"}.`)}
+      ${paso(3, "", `Ahí toca de nuevo <b>📲 Descargar la app</b>.`)}
+      <p class="o">¿No aparece esa opción? Copia el link y pégalo en ${esIOS() ? "Safari" : "Chrome"}:</p>
       <button class="btn outline lg full" onclick="copiarLinkApp('${esc(link)}')">${ic("FileText")} Copiar el link de la app</button>
     </div>`, "Descargar la app");
     return;
@@ -893,7 +893,7 @@ window.instalarApp = async () => {
   if (avisoInstalar) {                                   // Android/Chrome: aviso nativo
     avisoInstalar.prompt();
     const r = await avisoInstalar.userChoice.catch(() => null); avisoInstalar = null;
-    if (r && r.outcome === "accepted") { state.instalada = true; save(); toast("¡Listo! Buscá el ícono “Club del Truco de la Insulina” en tu celular 💛"); viewHome(); }
+    if (r && r.outcome === "accepted") { state.instalada = true; save(); toast("¡Listo! Busca el ícono “Club del Truco de la Insulina” en tu celular 💛"); viewHome(); }
     return;
   }
   if (esIOS()) {
@@ -901,28 +901,28 @@ window.instalarApp = async () => {
     if (state.cuenta?.email) history.replaceState(history.state, "", location.pathname + "?e=" + encodeURIComponent(state.cuenta.email) + location.hash);
     const safari = !/CriOS|FxiOS|EdgiOS|OPiOS/i.test(UA);
     abrirHoja(`<div class="install-sheet">
-      ${safari ? "" : `<p class="lead">En iPhone conviene hacerlo desde <b>Safari</b>. Si no te aparece la opción, copiá el link y abrilo en Safari.</p>`}
-      ${paso(1, SVG_COMPARTIR, `Tocá el botón <b>Compartir</b> (el cuadrado con la flecha hacia arriba), abajo en el medio de la pantalla.`)}
-      ${paso(2, SVG_AGREGAR, `Deslizá hacia abajo y tocá <b>“Agregar a inicio”</b>.`)}
-      ${paso(3, "", `Arriba a la derecha tocá <b>“Agregar”</b>. ¡Listo! Te aparece el ícono <b>Club del Truco de la Insulina</b> junto a tus apps.`)}
+      ${safari ? "" : `<p class="lead">En iPhone conviene hacerlo desde <b>Safari</b>. Si no te aparece la opción, copia el link y ábrelo en Safari.</p>`}
+      ${paso(1, SVG_COMPARTIR, `Toca el botón <b>Compartir</b> (el cuadrado con la flecha hacia arriba), abajo en el medio de la pantalla.`)}
+      ${paso(2, SVG_AGREGAR, `Desliza hacia abajo y toca <b>“Agregar a inicio”</b>.`)}
+      ${paso(3, "", `Arriba a la derecha toca <b>“Agregar”</b>. ¡Listo! Te aparece el ícono <b>Club del Truco de la Insulina</b> junto a tus apps.`)}
       <img class="install-icono" src="icons/icon-192.png" alt="Ícono Club del Truco de la Insulina">
       <button class="btn soft lg full" onclick="marcarInstalada()">Ya la agregué ✓</button>
       ${safari ? "" : `<button class="btn outline lg full" style="margin-top:.5rem" onclick="copiarLinkApp('${esc(link)}')">${ic("FileText")} Copiar el link</button>`}
-    </div>`, "Descargá la app");
+    </div>`, "Descarga la app");
     return;
   }
   abrirHoja(`<div class="install-sheet">
-    ${paso(1, SVG_MENU, `Tocá los <b>tres puntitos</b> arriba a la derecha de Chrome.`)}
-    ${paso(2, SVG_AGREGAR, `Elegí <b>“Instalar app”</b> o <b>“Agregar a la pantalla principal”</b>.`)}
-    ${paso(3, "", `Confirmá con <b>“Instalar”</b>. Te queda el ícono <b>Club del Truco de la Insulina</b> junto a tus apps.`)}
+    ${paso(1, SVG_MENU, `Toca los <b>tres puntitos</b> arriba a la derecha de Chrome.`)}
+    ${paso(2, SVG_AGREGAR, `Elige <b>“Instalar app”</b> o <b>“Agregar a la pantalla principal”</b>.`)}
+    ${paso(3, "", `Confirma con <b>“Instalar”</b>. Te queda el ícono <b>Club del Truco de la Insulina</b> junto a tus apps.`)}
     <img class="install-icono" src="icons/icon-192.png" alt="Ícono Club del Truco de la Insulina">
     <button class="btn soft lg full" onclick="marcarInstalada()">Ya la instalé ✓</button>
-  </div>`, "Descargá la app");
+  </div>`, "Descarga la app");
 };
-window.marcarInstalada = () => { state.instalada = true; save(); cerrarHoja(); toast("¡Genial! Desde ahora entrá por el ícono 💛"); viewHome(); };
+window.marcarInstalada = () => { state.instalada = true; save(); cerrarHoja(); toast("¡Genial! Desde ahora entra por el ícono 💛"); viewHome(); };
 window.copiarLinkApp = async (link) => {
-  try { await navigator.clipboard.writeText(link); toast("Link copiado. Pegalo en el navegador 💛"); }
-  catch (e) { prompt("Copiá este link y pegalo en el navegador:", link); }
+  try { await navigator.clipboard.writeText(link); toast("Link copiado. Pégalo en el navegador 💛"); }
+  catch (e) { prompt("Copia este link y pégalo en el navegador:", link); }
 };
 
 /* ---------- Router ---------- */

@@ -168,7 +168,7 @@
         Compartir mi evolución
       </button>
 
-      <div class="list-head"><b>Día a día</b><small>Tocá para registrar o editar</small></div>
+      <div class="list-head"><b>Día a día</b><small>Toca para registrar o editar</small></div>
       <div id="dayList"></div>
     </div>
 
@@ -176,7 +176,7 @@
     <div class="modal-overlay" id="evoModal" hidden>
       <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="evoTitle">
         <h2 id="evoTitle">Registrar día</h2>
-        <p class="modal-sub">Completá lo que quieras y tocá guardar.</p>
+        <p class="modal-sub">Completa lo que quieras y toca guardar.</p>
 
         <div class="field">
           <span class="field-label">Peso</span>
@@ -242,7 +242,7 @@
     function renderSummary(){
       const regs = registeredDays();
       const cap = document.getElementById('sumCap'), big = document.getElementById('sumBig'), ft = document.getElementById('sumFromTo');
-      if (regs.length < 1){ cap.textContent='Empezá a registrar'; big.textContent='—'; ft.textContent='Tocá un día acá abajo'; return; }
+      if (regs.length < 1){ cap.textContent='Empieza a registrar'; big.textContent='—'; ft.textContent='Toca un día aquí abajo'; return; }
       const ini = entries[regs[0]].peso, atu = entries[regs[regs.length-1]].peso;
       const diff = +(ini - atu).toFixed(1);
       if (diff > 0){ cap.textContent='Ya eliminaste'; big.innerHTML = fmt(diff) + ' <small>kg</small>'; }
@@ -326,7 +326,7 @@
     }
     document.getElementById('shareBtn').addEventListener('click', async function(){
       refreshShareCard(); const card = document.getElementById('shareCard');
-      if (typeof html2canvas !== 'function'){ if (navigator.share) { navigator.share({ title:'Mi evolución', text:'¡Mirá mi evolución en el Club del Truco de la Insulina!' }); } return; }
+      if (typeof html2canvas !== 'function'){ if (navigator.share) { navigator.share({ title:'Mi evolución', text:'¡Mira mi evolución en el Club del Truco de la Insulina!' }); } return; }
       try{
         const canvas = await html2canvas(card, { scale:2, backgroundColor:null, logging:false });
         canvas.toBlob(async (blob) => {
