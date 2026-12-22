@@ -124,7 +124,10 @@ function toast(msg, type = "success") {
 
 /* ---------- Cuenta / acceso por correo de compra ---------- */
 const accesoActivo = () => !!CONFIG.ACCESS_URL;
+// 22/12 (Max): acceso libre, sin correo. Lo que se vende en el post-compra (principal, Dieta, Noche) queda abierto para todos.
+const ABIERTOS = [CONFIG.PRODUCTO_BASE, CONFIG.PRODUCTO_DIETA, CONFIG.PRODUCTO_NOCHE];
 function tiene(producto) {
+  if (ABIERTOS.includes(producto)) return true;
   if (!accesoActivo()) {   // modo de prueba: se simula desde Mi cuenta
     if (producto === CONFIG.PRODUCTO_BASE) return true;
     if (producto === CONFIG.PRODUCTO_DIETA) return state.pruebaDieta === true;
@@ -928,7 +931,7 @@ window.copiarLinkApp = async (link) => {
 /* ---------- Router ---------- */
 function router() {
   cerrarHtml(true); cerrarHoja(true);
-  if (!state.cuenta) { viewAcceso(); return; }                 // primero el correo de compra
+  if (!state.cuenta) guardarCuenta("", ABIERTOS, true);        // acceso libre: sin pedir correo
   const h = (location.hash || "#/").replace(/^#/, "");
   if (h === "/jornada") viewJornada();
   else if (h === "/regalos") viewRegalos();
