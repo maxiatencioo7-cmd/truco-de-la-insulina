@@ -453,10 +453,10 @@ function viewHome() {
         <p>Y tienes acceso a la <b>${esc(CONFIG.DRA)} en tu WhatsApp</b>.</p>
         <button class="btn-club" onclick="go('#/jornada')">${ic("Crown", "", 1.8)}<span>Acceder a mi club</span>${ic("ChevronRight", "", 2.2)}</button>
       </div>
-      <div style="margin-top:1.25rem">${dietaCard()}${nocheCard()}</div>`
+      <div style="margin-top:1.25rem">${dietaCard()}${nocheCard()}${extrasCards()}</div>`
     : `<p class="eyebrow">Mis accesos</p>
       <button class="access-card" onclick="go('#/jornada')"><span class="ic">${LEAF}</span><span class="mid"><span class="t">${esc(CONFIG.PROGRAMA)}</span><span class="s">Mi rutina</span></span>${ic("ChevronRight", "chev")}</button>
-      ${dietaCard()}${nocheCard()}
+      ${dietaCard()}${nocheCard()}${extrasCards()}
       <button class="gold-card" onclick="go('#/club')">
         <span class="wa">${WA("")}</span>
         <span class="pre">Ten a la</span>
@@ -580,6 +580,8 @@ const tieneNoche = () => tiene(CONFIG.PRODUCTO_NOCHE);
 const nocheCard = () => tieneNoche()
   ? `<button class="access-card noche" onclick="go('#/noche')"><span class="ic">${LUNA}</span><span class="mid"><span class="t">${esc(NOCHE.nombre)}</span><span class="s">Esta noche · Noche ${diaActual()} de 21</span></span>${ic("ChevronRight", "chev")}</button>`
   : CONFIG.NOCHE_URL ? `<button class="access-card locked noche-lock" onclick="go('#/noche')"><span class="ic">${ic("Lock")}</span><span class="mid"><span class="t">${esc(NOCHE.nombre)}</span><span class="s">Duerme mejor y desinflámate · ${esc(CONFIG.NOCHE_PRECIO)}</span></span>${ic("ChevronRight", "chev")}</button>` : "";
+// 22/12 (Max): Antojos y Licuados (upsells post-compra) también en «Mis accesos»; abren su propia página.
+const extrasCards = () => `<button class="access-card" onclick="location.href='antojos/'"><span class="ic" style="font-size:1.6rem">🍫</span><span class="mid"><span class="t">Antojos sin picos</span><span class="s">30 recetas dulces</span></span>${ic("ChevronRight", "chev")}</button><button class="access-card" onclick="location.href='licuados/'"><span class="ic" style="font-size:1.6rem">🥤</span><span class="mid"><span class="t">30 licuados nuevos</span><span class="s">Uno distinto para cada día</span></span>${ic("ChevronRight", "chev")}</button>`;
 const LUNA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>`;
 const DIAS_SEMANA = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
 function fechaNoche(n) { const ini = state.cuenta?.inicio ? new Date(state.cuenta.inicio) : new Date(); const d = new Date(ini.getTime()); d.setDate(d.getDate() + n - 1); return d; }
