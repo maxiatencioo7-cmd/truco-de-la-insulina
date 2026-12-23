@@ -1,6 +1,6 @@
 /* =====================================================================
    El Secreto de la Noche — contenido (OTO 2 de El Truco de la Insulina) · versión HÚNGARA
-   Se edita aquí. Los audios húngaros irían en audios/noche-hu/audio-01.mp3 … audio-07.mp3
+   Se edita aquí. Los audios (ya en húngaro) están en audios/noche/audio-01.mp3 … audio-07.mp3
    (si un archivo no está, la app muestra el texto para leer).
    ===================================================================== */
 window.NOCHE = {

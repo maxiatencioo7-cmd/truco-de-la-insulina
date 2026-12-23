@@ -705,7 +705,7 @@ let audioAbierto = null;
 window.abrirAudio = n => { audioAbierto = n; go("#/noche/audios"); setTimeout(() => document.getElementById("au-" + n)?.scrollIntoView({ block: "start", behavior: "smooth" }), 250); };
 window.verGuion = n => { const el = document.getElementById("gu-" + n); if (el) el.hidden = !el.hidden; };
 function nocheAudios() {
-  const src = n => `audios/noche-hu/audio-${pad2(n)}.mp3`;   // HU: carpeta propia (los mp3 de audios/noche/ están en español); si falta el archivo se muestra el texto
+  const src = n => `audios/noche/audio-${pad2(n)}.mp3`;   // HU: carpeta propia (los mp3 de audios/noche/ están en español); si falta el archivo se muestra el texto
   render(`<div class="screen noche-screen">${nocheTop("A 7 elalvást segítő hanganyag")}
     <div class="noche-body">
       <p class="lead-noche">Rövid hanganyagok Klaudia hangjával, hogy elcsendesedjen a pörgő fejed. Feküdj le, kapcsold le a villanyt, nyomd meg a lejátszást, és csukd be a szemed. Ha közben elalszol, működött.</p>
