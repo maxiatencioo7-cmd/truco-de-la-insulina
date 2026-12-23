@@ -1,0 +1,281 @@
+{
+  "lang": "pl",
+  "brand": "Japoński Fioletowy Mounjaro",
+  "brand_short": "Fioletowy Mounjaro",
+  "by": "Przepis Pana Kenjiego",
+  "nav": {"home": "Start", "recipe": "Przepis", "plan": "Plan 21 dni", "more": "Więcej"},
+  "home": {
+    "hello": "Witaj!",
+    "intro": "Masz dożywotni dostęp do przepisu na Japoński Fioletowy Mounjaro. Zacznij już dziś: jedna szklanka przed kolacją i japońska zasada 80%.",
+    "start": "ZACZNIJ DZIEŃ",
+    "continue": "KONTYNUUJ DZIEŃ",
+    "progress": "Twoje postępy",
+    "days_done": "ukończonych dni",
+    "cards": [
+      {"id": "receta", "icon": "🥤", "title": "Twój przepis na miarę", "text": "Składniki i dokładna ilość dla Twojej wagi."},
+      {"id": "plan", "icon": "📅", "title": "Plan 21 dni", "text": "Jedno proste zadanie dziennie. Odhaczasz i idziesz dalej."},
+      {"id": "variantes", "icon": "🍇", "title": "7 wersji soku", "text": "Żeby nigdy Ci się nie znudził."},
+      {"id": "reglas", "icon": "🎌", "title": "5 japońskich zasad", "text": "Hara hachi bu i nawyki z Okinawy."},
+      {"id": "compras", "icon": "🛒", "title": "Lista zakupów", "text": "Wszystko, czego potrzebujesz na tydzień, na jednej liście."},
+      {"id": "faq", "icon": "❓", "title": "Najczęstsze pytania", "text": "Piwo, godziny, wyjazdy i inne."}
+    ]
+  },
+  "recipe": {
+    "title": "Twój przepis na Japoński Fioletowy Mounjaro",
+    "weight_q": "Ile dziś ważysz?",
+    "weight_unit": "kg",
+    "calc": "ZOBACZ MOJĄ ILOŚĆ",
+    "your_dose": "Twoja szklanka",
+    "ml": "ml",
+    "dose_note": "Pij go 20–30 minut przed kolacją, codziennie.",
+    "ingredients_title": "Składniki (1 szklanka)",
+    "ingredients": [
+      "1 mały surowy burak (ok. 100 g), obrany",
+      "1 średnia marchewka",
+      "½ zielonego jabłka",
+      "Sok z ½ limonki lub cytryny",
+      "Opcjonalnie: 1 cienki plasterek imbiru",
+      "Zimna woda do Twojej ilości"
+    ],
+    "steps_title": "Przygotowanie (5 minut)",
+    "steps": [
+      "Dokładnie wszystko umyj. Obierz buraka i pokrój wszystko na kawałki.",
+      "Wrzuć wszystko do blendera z połową wody.",
+      "Blenduj 40–60 sekund, aż będzie gładkie.",
+      "Dolej resztę wody i sok z limonki. Wymieszaj.",
+      "Jeśli wolisz lżejszy, przecedź. Wypij od razu albo trzymaj pod przykryciem w lodówce do 24 godzin."
+    ],
+    "why_title": "Dlaczego to działa",
+    "why": "Błonnik i woda z soku sycą Cię przed posiłkiem, więc siadasz do kolacji mniej głodny i wstajesz od stołu najedzony w 80%, jak na Okinawie. Bez tabletek, bez siłowni i bez liczenia kalorii.",
+    "scale": [
+      {"max": 80, "ml": 200},
+      {"max": 95, "ml": 250},
+      {"max": 110, "ml": 300},
+      {"max": 999, "ml": 350}
+    ]
+  },
+  "plan": {
+    "title": "Plan 21 dni",
+    "sub": "Jedno zadanie dziennie. Kliknij dzień, żeby go zobaczyć, i odhacz, kiedy go zrobisz.",
+    "day": "Dzień",
+    "done": "✓ GOTOWE",
+    "mark": "ODHACZ JAKO ZROBIONE",
+    "back": "← Wróć",
+    "weeks": ["Tydzień 1 · Zgaś wieczorny głód", "Tydzień 2 · Jedz do 80%", "Tydzień 3 · Nawyk na całe życie"],
+    "days": [
+      {"t": "Twoja pierwsza szklanka", "d": "Przygotuj przepis i wypij go 20–30 minut przed kolacją. Potem jedz normalnie, bez wyrzutów sumienia."},
+      {"t": "Dzisiejsze zdjęcie i pomiar", "d": "Zmierz obwód w pasie na wysokości pępka i zapisz go. Zrób sobie zdjęcie z przodu i z boku. Nikomu go nie pokazuj: jest tylko dla Ciebie."},
+      {"t": "Woda po przebudzeniu", "d": "Przed kawą wypij dużą szklankę wody. Wieczorem, jak zwykle, fioletowa szklanka przed kolacją."},
+      {"t": "Mniejszy talerz", "d": "Dziś podaj kolację na talerzyku deserowym. Jedz powoli i odkładaj sztućce między kęsami."},
+      {"t": "Zamknij kuchnię", "d": "Po kolacji umyj zęby. To sygnał dla ciała, że kuchnia jest zamknięta do jutra."},
+      {"t": "Piwo bez wyrzutów sumienia", "d": "Jeśli dziś pijesz piwo, przeplataj każde szklanką wody i nie podjadaj chipsów ani orzeszków. Fioletowa szklanka zostaje przed posiłkiem."},
+      {"t": "Podsumowanie tygodnia", "d": "Zmierz znowu obwód w pasie. Zapisz, jak spałeś i jak bardzo byłeś głodny wieczorami w tym tygodniu."},
+      {"t": "Hara hachi bu", "d": "Dziś przy kolacji przestań, kiedy czujesz, że mógłbyś zjeść jeszcze trochę. To Twoje 80%."},
+      {"t": "Nowa wersja", "d": "Spróbuj jednej z 7 wersji soku. Wybierz tę, która najbardziej Ci smakuje, na ten tydzień."},
+      {"t": "10 minut spaceru", "d": "Po kolacji idź na 10-minutowy spacer. Bez siłowni: wystarczy runda wokół bloku."},
+      {"t": "Chleb z umiarem", "d": "Dziś zjedz do kolacji połowę chleba, który zwykle jesz. Reszta talerza bez zmian."},
+      {"t": "Najpierw białko", "d": "Przy kolacji zacznij od mięsa, jajek albo ryby i warzyw. Chleb i ziemniaki na koniec."},
+      {"t": "Słodkie po obiedzie", "d": "Jeśli masz ochotę na coś słodkiego, zjedz to po obiedzie, nie wieczorem."},
+      {"t": "Podsumowanie tygodnia", "d": "Zmierz obwód w pasie i porównaj z dniem 2. Spójrz na zdjęcie. Jak leżą spodnie?"},
+      {"t": "Wcześniejsza kolacja", "d": "Spróbuj zjeść kolację co najmniej 2 godziny przed snem. Fioletowa szklanka, jak zawsze, przed nią."},
+      {"t": "Śpij 7 godzin", "d": "Dziś odłóż telefon 30 minut przed snem. Dobry sen zmniejsza głód następnego dnia."},
+      {"t": "Spokojny weekend", "d": "Grill albo wyjście: fioletowa szklanka przed, jedna porcja i woda między piwami."},
+      {"t": "Przygotuj na dwa dni", "d": "Zrób podwójną porcję soku i połowę trzymaj pod przykryciem w lodówce na jutro."},
+      {"t": "Idź 15 minut", "d": "Wydłuż spacer po kolacji do 15 minut."},
+      {"t": "Twój plan na całe życie", "d": "Wybierz 3 ulubione nawyki z tych 21 dni. One zostaną z Tobą."},
+      {"t": "Udało się!", "d": "Zmierz obwód w pasie i zrób zdjęcie końcowe. Porównaj z dniem 2. Dalej pij fioletową szklankę przed kolacją: teraz to Twój nawyk."}
+    ]
+  },
+  "variants": {
+    "title": "7 wersji fioletowego soku",
+    "sub": "Ta sama baza (burak + limonka + woda), inny smak. Zachowaj swoją ilość.",
+    "items": [
+      {"t": "Klasyk z Okinawy", "d": "Burak, marchewka, ½ zielonego jabłka i limonka. Przepis podstawowy."},
+      {"t": "Z imbirem", "d": "Baza + 1 plasterek imbiru. Bardziej rozgrzewający, idealny zimą."},
+      {"t": "Owoce leśne", "d": "Burak, ½ szklanki mrożonych borówek lub owoców leśnych, limonka i woda."},
+      {"t": "Czerwona kapusta", "d": "Burak, 1 liść czerwonej kapusty, ½ jabłka i limonka. Bardzo sycący."},
+      {"t": "Zielono-fioletowy", "d": "Burak, 1 łodyga selera naciowego, ½ ogórka i limonka."},
+      {"t": "Z pomarańczą", "d": "Burak, marchewka i sok z 1 pomarańczy zamiast jabłka."},
+      {"t": "Kremowy", "d": "Baza + 2 łyżki płatków owsianych. Na dni z większym głodem."}
+    ]
+  },
+  "rules": {
+    "title": "5 japońskich zasad",
+    "items": [
+      {"t": "Hara hachi bu", "d": "Wstawaj od stołu najedzony w 80%. Jeśli zastanawiasz się, czy nałożyć dokładkę, to znaczy, że już jesteś syty."},
+      {"t": "Najpierw szklanka", "d": "Fioletowy sok pije się 20–30 minut przed kolacją, codziennie."},
+      {"t": "Mały talerz, powolne jedzenie", "d": "Mały talerz i powolne jedzenie: ciało potrzebuje 20 minut, żeby dać znać, że jest syte."},
+      {"t": "Kuchnia się zamyka", "d": "Po kolacji nie chodzisz już do lodówki. Myjesz zęby i koniec."},
+      {"t": "Spacer po posiłku", "d": "10–15 minut spokojnego spaceru po kolacji."}
+    ]
+  },
+  "shopping": {
+    "title": "Lista zakupów (7 dni)",
+    "items": ["7 małych buraków", "7 marchewek", "4 zielone jabłka", "4 limonki lub cytryny", "1 kawałek imbiru (opcjonalnie)", "Mrożone borówki lub owoce leśne (opcjonalnie)", "1 mała czerwona kapusta (opcjonalnie)"],
+    "note": "Kliknij każdy produkt, żeby go skreślić z listy."
+  },
+  "faq": {
+    "title": "Najczęstsze pytania",
+    "items": [
+      {"q": "Mogę dalej pić piwo?", "a": "Tak. Chodzi o to, żebyś nie rezygnował z tego, co lubisz: przeplataj każde piwo szklanką wody i pij fioletową szklankę przed posiłkiem."},
+      {"q": "O której go pić?", "a": "20–30 minut przed kolacją, kiedy pojawia się największy głód."},
+      {"q": "Mogę go przygotować wcześniej?", "a": "Tak, wytrzyma do 24 godzin pod przykryciem w lodówce. Wstrząśnij przed wypiciem."},
+      {"q": "A jeśli nie mam blendera?", "a": "Zetrzyj buraka, marchewkę i jabłko, wymieszaj z wodą i przecedź przez gęste sitko."},
+      {"q": "Mocz albo stolec są czerwonawe", "a": "To normalne po burakach i nie jest groźne. Samo przejdzie."},
+      {"q": "Mam cukrzycę, nadciśnienie albo problemy z nerkami", "a": "Najpierw zapytaj lekarza. Jeśli miałeś kamienie nerkowe, zapytaj go o buraki."}
+    ]
+  },
+  "disclaimer": "Ten poradnik ma charakter informacyjny i nie zastępuje porady lekarskiej. Jeśli masz jakąś chorobę lub bierzesz leki, porozmawiaj z lekarzem, zanim zmienisz sposób odżywiania. Wyniki różnią się w zależności od osoby.",
+  "prostata": {
+    "brand": "Spokojna Prostata",
+    "title": "Japońska herbata na prostatę · 14 dni",
+    "intro": "Twój bonus: ciepła popołudniowa herbata i 5 prostych nawyków, żeby rzadziej wstawać w nocy do łazienki.",
+    "locked": "Ta sekcja należy do dodatku «Spokojna Prostata».",
+    "recipe_title": "Herbata (1 kubek)",
+    "recipe": ["1 łyżeczka japońskiej zielonej herbaty (sencha)", "1 łyżeczka łuskanych pestek dyni, lekko rozgniecionych", "1 cienki plasterek imbiru", "250 ml gorącej wody (nie wrzątku, 80 °C)"],
+    "steps": ["Wszystko włóż do kubka.", "Zalej wodą i przykryj na 4 minuty.", "Przecedź i pij ciepłą po południu (nie wieczorem)."],
+    "habits_title": "5 nawyków, żeby spać bez przerw",
+    "habits": ["Większość wody wypij przed 18:00.", "Po 19:00 bez kawy i bez czarnej herbaty.", "Piwo lub alkohol tylko do kolacji, nie po niej.", "Przed snem idź do łazienki dwa razy, w odstępie kilku minut.", "Chodź 10 minut dziennie: to pomaga krążeniu w okolicy miednicy."],
+    "days_title": "Twoje 14 dni",
+    "days_note": "Odhacz każdy dzień, w którym pijesz herbatę.",
+    "warn": "Jeśli masz ból, krew w moczu, gorączkę albo nagle bardzo częstą potrzebę oddawania moczu, idź do lekarza. Ten poradnik nie zastępuje wizyty u urologa."
+  },
+  "extras": {
+    "menu": {
+      "brand": "Menu Anty-Brzuch",
+      "title": "Menu Anty-Brzuch · 21 dni",
+      "intro": "Fioletowy sok załatwia wieczór. To menu załatwia resztę dnia: co jeść i w jakiej kolejności, bez głodzenia się i bez rezygnowania z polskiej kuchni.",
+      "sections": [
+        {"title": "Zasada kolejności na talerzu", "items": [
+          {"t": "1. Warzywa", "d": "Zawsze zaczynaj od surówki albo warzyw: wypełniają żołądek i spowalniają resztę posiłku."},
+          {"t": "2. Białko", "d": "Potem mięso, ryba, jajka albo twaróg. Trzymają Cię sytym do następnego posiłku."},
+          {"t": "3. Reszta", "d": "Chleb, ziemniaki albo kasza na koniec i w małej ilości: garść, nie talerz."}
+        ]},
+        {"title": "Tydzień 1 · obiady", "items": [
+          {"t": "Poniedziałek", "d": "Pierś z kurczaka z cytryną z patelni + surówka z kapusty i marchewki."},
+          {"t": "Wtorek", "d": "Zupa jarzynowa z odrobiną śmietany + 2 jajka na twardo."},
+          {"t": "Środa", "d": "Ryba z piekarnika z warzywami (cukinia, papryka, cebula)."},
+          {"t": "Czwartek", "d": "Gulasz z pieczarek z małą porcją kaszy gryczanej."},
+          {"t": "Piątek", "d": "Duża sałatka z tuńczykiem, jajkiem, pomidorem i ogórkiem."},
+          {"t": "Sobota", "d": "Grill: 1 kiełbaska albo karkówka + dużo surówki. Chleb – jedna kromka."},
+          {"t": "Niedziela", "d": "Rosół z warzywami + mizeria."}
+        ]},
+        {"title": "Lekkie kolacje (dowolny dzień)", "items": [
+          {"t": "Omlet z warzywami", "d": "2 jajka, papryka, cebula i szpinak. Gotowe w 10 minut."},
+          {"t": "Twarożek ze szczypiorkiem", "d": "Twaróg, ogórek, szczypiorek i kromka chleba razowego."},
+          {"t": "Krem z dyni", "d": "Bez śmietany, z odrobiną oliwy."},
+          {"t": "Sałatka z fasolki szparagowej", "d": "Fasolka, czosnek, jajko na twardo i oliwa."}
+        ]},
+        {"title": "Lista zakupów na tydzień", "items": [
+          {"t": "Białko", "d": "Pierś z kurczaka, ryba (dorsz, makrela), jajka, twaróg, tuńczyk z puszki."},
+          {"t": "Warzywa", "d": "Kapusta, marchewka, pomidory, ogórki, papryka, cukinia, pieczarki, szpinak."},
+          {"t": "Inne", "d": "Cytryny, oliwa, kasza gryczana, chleb razowy, szczypiorek, koperek."}
+        ]},
+        {"title": "Tygodnie 2 i 3", "items": [
+          {"t": "Jak kontynuować", "d": "Powtarzaj menu z tygodnia 1, zmieniając białko (kurczak ↔ ryba ↔ jajka) i warzywa sezonowe. Kolejność na talerzu zostaje ta sama."},
+          {"t": "7 dań w 10 minut", "d": "Omlet, sałatka z tuńczykiem, kurczak z patelni, twaróg z warzywami, ryba z patelni, pieczarki z patelni, szybki krem z warzyw."}
+        ]}
+      ]
+    },
+    "sen": {
+      "brand": "Sen, który spala tłuszcz",
+      "title": "Sen, który spala tłuszcz",
+      "intro": "Kiedy źle śpisz, następnego dnia ciało domaga się więcej jedzenia i łatwiej je magazynuje. 5-minutowa wieczorna rutyna pomaga Ci spać głęboko.",
+      "sections": [
+        {"title": "5-minutowa rutyna", "items": [
+          {"t": "1. Przygaszone światło", "d": "Godzinę przed snem zgaś duże światła i zostaw tylko lampkę."},
+          {"t": "2. Telefon daleko", "d": "30 minut przed snem zostaw telefon w innym pokoju."},
+          {"t": "3. Ciepła herbata", "d": "Kubek rumianku albo lipy, bez cukru."},
+          {"t": "4. Oddech 4-7-8", "d": "Wdech 4 sekundy, zatrzymaj 7, wydech 8. 4 razy, w łóżku."},
+          {"t": "5. Ta sama godzina", "d": "Kładź się i wstawaj o tej samej porze, nawet w weekend."}
+        ]},
+        {"title": "Co jeść wieczorem i o której", "items": [
+          {"t": "Kolacja 2–3 godziny przed snem", "d": "Żeby żołądek nie pracował całą noc."},
+          {"t": "Białko i warzywa", "d": "Jajka, ryba albo twaróg z warzywami. Bez ciężkich smażonych potraw."},
+          {"t": "Bez kawy po 15:00", "d": "Kofeina zostaje w ciele wiele godzin i psuje głęboki sen."}
+        ]},
+        {"title": "Wieczorne herbatki", "items": [
+          {"t": "Rumianek", "d": "Uspokaja, łatwo go kupić w każdym sklepie."},
+          {"t": "Lipa", "d": "Klasyk na spokojny sen."},
+          {"t": "Melisa", "d": "Dobra na stresujące wieczory."}
+        ]}
+      ]
+    },
+    "slodycze": {
+      "brand": "Słodycze bez wyrzutów sumienia",
+      "title": "Słodycze bez wyrzutów sumienia · 30 przepisów",
+      "intro": "Ochota na słodkie to nie kwestia silnej woli. Z tymi przepisami uspokoisz ją czymś dobrym, nie psując postępów.",
+      "sections": [
+        {"title": "3 zasady ochoty na słodkie", "items": [
+          {"t": "1. Słodkie po obiedzie", "d": "Jeśli jesz coś słodkiego, niech to będzie po obiedzie, nie wieczorem."},
+          {"t": "2. Przekąska o 17:00", "d": "Mała przekąska po południu ratuje Cię przed wieczornym nalotem na spiżarnię."},
+          {"t": "3. Mała porcja, powoli", "d": "Jedz powoli, z małego talerzyka, siedząc przy stole."}
+        ]},
+        {"title": "Przepisy na 5 minut", "items": [
+          {"t": "Krem z twarożku z kakao", "d": "200 g twarogu, 1 łyżka kakao, odrobina miodu. Miksujesz i gotowe."},
+          {"t": "Jogurt z borówkami i orzechami", "d": "Jogurt grecki, garść borówek, kilka orzechów włoskich."},
+          {"t": "Pieczone jabłko z cynamonem", "d": "Jabłko z piekarnika albo mikrofalówki, z cynamonem."},
+          {"t": "Banan z kakao", "d": "Mrożone plasterki banana posypane kakao."},
+          {"t": "Szybki mus czekoladowy", "d": "Jogurt grecki + 1 łyżka kakao + 2 kostki roztopionej gorzkiej czekolady."},
+          {"t": "Placuszki owsiane", "d": "1 jajko, 1 banan, 3 łyżki płatków owsianych. Patelnia bez tłuszczu."}
+        ]},
+        {"title": "Czekolada tak, ale tak", "items": [
+          {"t": "Ile", "d": "2 kostki dziennie."},
+          {"t": "Jaka", "d": "Gorzka, minimum 70% kakao."},
+          {"t": "Kiedy", "d": "Po obiedzie, nigdy na pusty żołądek ani późnym wieczorem."}
+        ]}
+      ]
+    },
+    "soki": {
+      "brand": "30 nowych fioletowych soków",
+      "title": "30 nowych fioletowych soków",
+      "intro": "Ta sama logika japońskiego fioletowego soku, inny smak każdego dnia. Zachowaj swoją ilość z przepisu.",
+      "sections": [
+        {"title": "Tydzień 1 · owocowe", "items": [
+          {"t": "1. Burak i borówki", "d": "Burak, ½ szklanki borówek, limonka, woda."},
+          {"t": "2. Burak i jeżyny", "d": "Burak, ½ szklanki jeżyn, ½ jabłka, woda."},
+          {"t": "3. Burak i wiśnie", "d": "Burak, ½ szklanki wiśni bez pestek, cytryna, woda."},
+          {"t": "4. Burak i maliny", "d": "Burak, ½ szklanki malin, imbir, woda."},
+          {"t": "5. Burak i granat", "d": "Burak, pestki z ¼ granatu, limonka, woda."},
+          {"t": "6. Burak i śliwki", "d": "Burak, 2 śliwki, cynamon, woda."},
+          {"t": "7. Burak i ciemne winogrona", "d": "Burak, garść ciemnych winogron, cytryna, woda."}
+        ]},
+        {"title": "Tydzień 2 · zielono-fioletowe", "items": [
+          {"t": "8. Z ogórkiem", "d": "Burak, ½ ogórka, mięta, limonka."},
+          {"t": "9. Z selerem", "d": "Burak, 1 łodyga selera naciowego, zielone jabłko."},
+          {"t": "10. Ze szpinakiem", "d": "Burak, garść szpinaku, cytryna."},
+          {"t": "11. Z natką pietruszki", "d": "Burak, natka pietruszki, ½ jabłka, limonka."},
+          {"t": "12. Z kiwi", "d": "Burak, 1 kiwi, zimna woda."},
+          {"t": "13. Z czerwoną kapustą", "d": "Burak, 1 liść czerwonej kapusty, imbir."},
+          {"t": "14. Z czerwoną papryką", "d": "Burak, ½ czerwonej papryki, marchewka, cytryna."}
+        ]},
+        {"title": "Tydzień 3 · kremowe", "items": [
+          {"t": "15. Z owsianką", "d": "Baza + 2 łyżki płatków owsianych."},
+          {"t": "16. Z jogurtem", "d": "Baza + 3 łyżki jogurtu greckiego."},
+          {"t": "17. Z bananem", "d": "Burak, ½ banana, cynamon."},
+          {"t": "18. Z chia", "d": "Baza + 1 łyżeczka chia, odstawić na 10 minut."},
+          {"t": "19. Z migdałami", "d": "Baza + 5 migdałów."},
+          {"t": "20. Z kakao", "d": "Burak, ½ banana, 1 łyżeczka kakao."},
+          {"t": "21. Z siemieniem lnianym", "d": "Baza + 1 łyżeczka mielonego siemienia lnianego."}
+        ]},
+        {"title": "Tydzień 4 · specjalne", "items": [
+          {"t": "22. Zimowy", "d": "Burak, pomarańcza, imbir, cynamon."},
+          {"t": "23. Letni", "d": "Burak, arbuz, mięta."},
+          {"t": "24. Detoks", "d": "Burak, marchewka, cytryna, imbir, kurkuma."},
+          {"t": "25. Energia", "d": "Burak, jabłko, ½ łyżeczki miodu, cytryna."},
+          {"t": "26. Jesienny", "d": "Burak, gruszka, cynamon."},
+          {"t": "27. Pigwa", "d": "Burak, ¼ pigwy, cytryna, ciepła woda."},
+          {"t": "28. Rokitnik", "d": "Burak, 1 łyżka rokitnika, miód, woda."},
+          {"t": "29. Mięta i limonka", "d": "Burak, dużo mięty, limonka, lód."},
+          {"t": "30. Ulubiony Pana Kenjiego", "d": "Burak, marchewka, zielone jabłko, imbir i kropla limonki. Jego codzienny przepis."}
+        ]},
+        {"title": "Proste zamienniki", "items": [
+          {"t": "Nie masz limonki?", "d": "Użyj cytryny."},
+          {"t": "Nie masz świeżych owoców?", "d": "Mogą być mrożone."},
+          {"t": "Nie lubisz imbiru?", "d": "Pomiń go albo dodaj cynamon."}
+        ]}
+      ]
+    }
+  },
+  "ui": {"close": "Zamknij", "reset": "Zresetuj postępy", "reset_q": "Na pewno chcesz usunąć swoje postępy?"}
+}
