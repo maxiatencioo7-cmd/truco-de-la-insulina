@@ -8,10 +8,10 @@
 
 /* ---------- CONFIG: lo que puedes tocar sin leer el resto ---------- */
 const CONFIG = {
-  MARCA: "Club del Truco de la Insulina",
-  PROGRAMA: "El Truco de la Insulina",
-  DRA: "Dra. del Truco",                 // cómo se llama la guía del Club (el original: "Dra. do Segredo")
-  VERSION: "versión 1.2",
+  MARCA: "Inzulintrükk Klub",
+  PROGRAMA: "Az Inzulintrükk",
+  DRA: "Trükk Doktornő",                 // cómo se llama la guía del Club (el original: "Dra. do Segredo")
+  VERSION: "1.2-es verzió",
 
   // --- Acceso por correo de compra (ver integracion/LEEME-integracion.md) ---
   ACCESS_URL: "https://script.google.com/macros/s/AKfycbz0zsbgcORjtZs5egRx_QvSNgWDB2K1EhE4amqcOEw2V-V2gtCLo9oOcASZ_nZEfeKOZQ/exec",   // Web App de Apps Script (planilla "Compras Truco Insulina"), conectada el 2026-10-16. Vacío = modo de prueba.
@@ -19,18 +19,18 @@ const CONFIG = {
   PRODUCTO_CLUB: "club_secreto",           // clave del upsell (Club Premium) en la planilla
   PRODUCTO_DIETA: "dieta_anti_insulina",   // clave del OTO 1 La Dieta Anti-Insulina (OTO y downsell desbloquean lo mismo)
   PRODUCTO_NOCHE: "secreto_noche",         // clave del OTO 2 El Secreto de la Noche (OTO y downsell desbloquean lo mismo)
-  NOCHE_URL: "https://el-truco-de-la-insulina.impultienda.ar/checkout?p=701f6829-7fe2-458d-bd0e-0ff273fed398",   // checkout de El Secreto de la Noche dentro de la app (2026-10-01)
-  NOCHE_PRECIO: "US$ 39,90",
-  NOCHE_ANCLA: "US$ 79,90",
+  NOCHE_URL: "",   // HU: sin venta dentro de la app (antes checkout en español)   // checkout de El Secreto de la Noche dentro de la app (2026-10-01)
+  NOCHE_PRECIO: "39,90 USD",
+  NOCHE_ANCLA: "79,90 USD",
   DIAS_PLAN: 21,
 
   // --- Club Premium (upsell dentro de la app; página #/club) ---
-  CLUB_URL: "https://el-truco-de-la-insulina.impultienda.ar/checkout?p=1d608b15-6b5b-486e-9218-b813743a5428",   // checkout de la Doctora en la tienda del Truco (cambiado 2026-10-03; antes tereset). Vacío = el botón avisa que todavía no está disponible
-  CLUB_PRECIO: "US$ 64,90",                // precio del Club (OTO 2 "La Doctora del Truco en tu WhatsApp") decidido el 2026-09-17; antes $ 11.299
+  CLUB_URL: "",   // HU: sin Club Premium (vacío = entradas ocultas)   // checkout de la Doctora en la tienda del Truco (cambiado 2026-10-03; antes tereset). Vacío = el botón avisa que todavía no está disponible
+  CLUB_PRECIO: "64,90 USD",                // precio del Club (OTO 2 "La Doctora del Truco en tu WhatsApp") decidido el 2026-09-17; antes $ 11.299
   CLUB_VSL_URL: "vsl-club.html?v=2",       // VSL del Club: reproductor VTurb, vive en vsl-club.html (cargado el 2026-09-29). También acepta embed de Panda/YouTube o .mp4. Vacío = recuadro "video pendiente"
   CLUB_VSL_VERTICAL: true,                 // el VSL del OTO 2 se graba en 9:16 (decidido 2026-09-17)
   WHATSAPP: "",                            // número de la Dra. para miembros del Club, ej. "5491122334455" (sin +). Vacío = el botón avisa
-  WHATSAPP_TEXTO: "Hola Doctora, soy del Club. Te escribo por mi rutina.",
+  WHATSAPP_TEXTO: "Szia, doktornő! A Klub tagja vagyok, a rutinom miatt írok.",
   WHATSAPP_REAL: false,                    // false = el botón de la Doctora abre el chat dentro de la app (sin Meta). true = abre WhatsApp con el número de arriba
 
   // --- Oferta interna que aparece en la Jornada (como "Salada de pote" en la app brasileña): La Dieta Anti-Insulina ---
@@ -39,14 +39,14 @@ const CONFIG = {
     activo: true,
     producto: "dieta_anti_insulina",       // si la planilla devuelve esta clave, la tarjeta y la hoja desaparecen
     icono: "Utensils",
-    titulo: "La Dieta Anti-Insulina",
-    nombre: "La Dieta Anti-Insulina",
-    sub: "Come de todo, sin picos",
-    lead: "21 días de almuerzos y cenas que no despiertan la insulina. Sin dejar las comidas de siempre ni las pastas.",
-    incluye: ["Los 21 días de almuerzos y cenas (42 comidas de todos los días)", "La regla del orden del plato", "La lista de compras semanal + 15 intercambios", "La carta de emergencia + 7 platos en 10 minutos"],
-    precio: "US$ 59,90",                 // precio dentro de la app (decidido 2026-09-16)
-    cta: "Quiero la Dieta por US$ 59,90",
-    url: "https://el-truco-de-la-insulina.impultienda.ar/checkout?p=ce54af34-fed6-408f-9e1a-c95c6a931a6f",
+    titulo: "Inzulinbarát Étrend",
+    nombre: "Inzulinbarát Étrend",
+    sub: "Mindent ehetsz, cukorcsúcs nélkül",
+    lead: "21 napnyi ebéd és vacsora, ami nem ébreszti fel az inzulint. Nem kell lemondanod a megszokott ételeidről, még a tésztáról sem.",
+    incluye: ["A 21 nap ebédjei és vacsorái (42 hétköznapi étel)", "A tányérsorrend szabálya", "Heti bevásárlólista + 15 csereötlet", "Vészhelyzeti kártya + 7 étel 10 perc alatt"],
+    precio: "59,90 USD",                 // precio dentro de la app (decidido 2026-09-16)
+    cta: "Kérem az Étrendet 59,90 USD-ért",
+    url: "",   // HU: vacío = la Dieta no se vende dentro de la app
     aparece_desde_apertura: 3,             // se abre sola a partir de la 3ª vez que entra a la Jornada
     veces_max: 3,                          // como máximo 3 veces
     cada_horas: 48                         // y no más de una vez cada 48 h
@@ -110,7 +110,7 @@ const ICON = {
 const ic = (name, cls = "", sw) => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true"${sw ? ` style="stroke-width:${sw}"` : ""}>${ICON[name] || ""}</svg>`;
 const WA = cls => `<svg class="i fill ${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>`;
 const LEAF = `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><defs><linearGradient id="leafHome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8CC81"/><stop offset="1" stop-color="#C7A24C"/></linearGradient></defs><path d="M24 40 L24 16" stroke="url(#leafHome)" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="24" cy="14" rx="4.6" ry="8" fill="url(#leafHome)"/><ellipse cx="17" cy="23" rx="4" ry="7" fill="url(#leafHome)" transform="rotate(-34 17 23)"/><ellipse cx="31" cy="23" rx="4" ry="7" fill="url(#leafHome)" transform="rotate(34 31 23)"/><ellipse cx="18" cy="32" rx="3.6" ry="6" fill="url(#leafHome)" transform="rotate(-34 18 32)"/><ellipse cx="30" cy="32" rx="3.6" ry="6" fill="url(#leafHome)" transform="rotate(34 30 32)"/></svg>`;
-const wb = (size = 44) => `<span class="wb" style="width:${size}px;height:${size}px"><span style="font-size:${size * .4}px">CT</span></span>`;
+const wb = (size = 44) => `<span class="wb" style="width:${size}px;height:${size}px"><span style="font-size:${size * .4}px">TK</span></span>`;
 
 /* ---------- Toasts ---------- */
 function toast(msg, type = "success") {
@@ -186,19 +186,19 @@ function viewAcceso() {
     <div class="login-inner">
       <div class="login-hero">
         <div class="logo-card-wrap"><div class="logo-card"><img src="assets/logo.jpg" alt="${esc(CONFIG.MARCA)}" draggable="false"></div></div>
-        <p class="login-quote">No estás sola.<br>Sin presión, solo dirección.</p>
+        <p class="login-quote">Nem vagy egyedül.<br>Semmi nyomás, csak egy irány.</p>
       </div>
       <div class="login-card">
-        <h2>Bienvenida 💛</h2>
-        <p class="lead">Entra con el correo que usaste al comprar. Sin contraseñas: tu correo es tu acceso.</p>
+        <h2>Üdv itt! 💛</h2>
+        <p class="lead">Lépj be azzal az e-mail-címmel, amellyel vásároltál. Nincs jelszó: az e-mail-címed a belépőd.</p>
         <form id="f-acceso" style="margin-top:1.25rem" onsubmit="accBuscar(event)">
-          <div class="field-row">${ic("Mail")}<input class="input-bare" id="f-email" type="email" inputmode="email" autocomplete="email" placeholder="Tu correo de compra" value="${esc(acc.email)}" required></div>
+          <div class="field-row">${ic("Mail")}<input class="input-bare" id="f-email" type="email" inputmode="email" autocomplete="email" placeholder="A vásárláskor megadott e-mail-címed" value="${esc(acc.email)}" required></div>
           ${acc.estado === "error" ? `<div class="notice">${esc(acc.msg)}</div>` : ""}
           ${acc.estado === "ok" ? `<div class="notice ok">${esc(acc.msg)}</div>` : ""}
-          <button class="btn gold lg full" type="submit" style="margin-top:1.25rem" ${acc.cargando ? "disabled" : ""}>${acc.cargando ? ic("LoaderCircle", "spin") + "Buscando tu compra…" : "Entrar " + ic("ArrowRight")}</button>
-          ${acc.cargando ? `<p id="acc-espera" class="login-help" style="margin-top:.75rem">Esto tarda unos segundos. No cierres ni actualices la página.</p>` : ""}
+          <button class="btn gold lg full" type="submit" style="margin-top:1.25rem" ${acc.cargando ? "disabled" : ""}>${acc.cargando ? ic("LoaderCircle", "spin") + "Keressük a vásárlásodat…" : "Belépés " + ic("ArrowRight")}</button>
+          ${acc.cargando ? `<p id="acc-espera" class="login-help" style="margin-top:.75rem">Ez eltart néhány másodpercig. Ne zárd be és ne frissítsd az oldalt.</p>` : ""}
         </form>
-        <p class="login-help">${acc.estado === "error" ? `¿Compraste con otro correo? Prueba con ese. Si no lo encuentras, escríbenos y te lo activamos.` : `¿Recién compraste? Puede tardar unos minutos en activarse.`}</p>
+        <p class="login-help">${acc.estado === "error" ? `Más e-mail-címmel vásároltál? Próbáld meg azzal. Ha így sem megy, írj nekünk, és aktiváljuk.` : `Most vásároltál? Pár percig eltarthat, mire aktiválódik.`}</p>
       </div>
     </div>
   </div>`);
@@ -209,32 +209,32 @@ window.accBuscar = async (ev) => {
   ev?.preventDefault();
   if (acc.cargando) return;                                       // ya hay una búsqueda en curso
   const email = ($("#f-email")?.value || "").trim().toLowerCase();
-  if (!email.includes("@")) { toast("Escribe tu correo primero.", "info"); return; }
+  if (!email.includes("@")) { toast("Előbb írd be az e-mail-címedet.", "info"); return; }
   acc.email = email;
   const entrar = (msg, tipo) => { acc = { email: "", estado: "form", msg: "", cargando: false }; toast(msg, tipo); if (location.hash === "#/") router(); else location.hash = "#/"; };
-  if (!accesoActivo()) { guardarCuenta(email, [CONFIG.PRODUCTO_BASE], false); entrar("Modo de prueba: acceso abierto 💛", "gold"); return; }
+  if (!accesoActivo()) { guardarCuenta(email, [CONFIG.PRODUCTO_BASE], false); entrar("Tesztmód: nyitott hozzáférés 💛", "gold"); return; }
   acc.cargando = true; acc.estado = "form"; viewAcceso();
-  const aviso = setTimeout(() => { const el = $("#acc-espera"); if (el) el.textContent = "Ya casi: seguimos buscando tu compra. No cierres la página."; }, 7000);
+  const aviso = setTimeout(() => { const el = $("#acc-espera"); if (el) el.textContent = "Mindjárt megvan: még keressük a vásárlásodat. Ne zárd be az oldalt."; }, 7000);
   try {
     const r = await consultarAcceso(email);
     clearTimeout(aviso); acc.cargando = false;
     if (r.ok && r.encontrado && r.productos.includes(CONFIG.PRODUCTO_BASE)) {
       guardarCuenta(email, r.productos, true, r.fecha);
-      entrar("¡Encontramos tu compra! Bienvenida 💛"); return;
+      entrar("Megtaláltuk a vásárlásodat! Üdv itt 💛"); return;
     }
-    acc.estado = "error"; acc.msg = "No encontramos una compra con ese correo. Revisa que sea el mismo que usaste al pagar.";
-  } catch (e) { clearTimeout(aviso); acc.cargando = false; acc.estado = "error"; acc.msg = "Está tardando más de lo normal. Toca “Entrar” de nuevo: tu correo ya quedó escrito."; }
+    acc.estado = "error"; acc.msg = "Nem találunk vásárlást ezzel az e-mail-címmel. Nézd meg, hogy ugyanazt adtad-e meg, amivel fizettél.";
+  } catch (e) { clearTimeout(aviso); acc.cargando = false; acc.estado = "error"; acc.msg = "A szokásosnál tovább tart. Koppints újra a „Belépés” gombra: az e-mail-címed már be van írva."; }
   viewAcceso();
 };
 window.accActualizar = async () => {
   const c = state.cuenta; if (!c?.email) { accSalir(); return; }
-  if (!accesoActivo()) { toast("Modo de prueba: no hay planilla conectada.", "info"); return; }
-  toast("Consultando tus compras…", "info");
+  if (!accesoActivo()) { toast("Tesztmód: nincs csatlakoztatott táblázat.", "info"); return; }
+  toast("Lekérdezzük a vásárlásaidat…", "info");
   try {
     const r = await consultarAcceso(c.email);
-    if (r.ok && r.encontrado) { const antes = (c.productos || []).join(); guardarCuenta(c.email, r.productos, true, r.fecha); toast(antes !== r.productos.join() ? "¡Listo! Se actualizaron tus accesos 💛" : "Tus compras están al día."); router(); }
-    else toast("Todavía no aparece ninguna compra con ese correo.", "info");
-  } catch (e) { toast("No pudimos conectarnos. Intenta de nuevo.", "info"); }
+    if (r.ok && r.encontrado) { const antes = (c.productos || []).join(); guardarCuenta(c.email, r.productos, true, r.fecha); toast(antes !== r.productos.join() ? "Kész! Frissültek a hozzáféréseid 💛" : "A vásárlásaid naprakészek."); router(); }
+    else toast("Ezzel az e-mail-címmel még nem látszik vásárlás.", "info");
+  } catch (e) { toast("Nem sikerült kapcsolódni. Próbáld újra.", "info"); }
 };
 window.accSalir = () => { delete state.cuenta; delete state.pruebaPremium; delete state.pruebaDieta; delete state.pruebaNoche; save(); acc = { email: "", estado: "form", msg: "", cargando: false }; go("#/"); };
 
@@ -247,32 +247,32 @@ function diaActual() {
 
 /* ---------- Materiales ---------- */
 const REGALOS = [
-  { titulo: "Suero de la Delgadez — Tés", desc: "La receta completa de los tés", archivo: "regalos/suero-de-la-delgadez-tes.pdf" },
-  { titulo: "20 Licuados Adelgazantes", desc: "Licuados prácticos para el día a día", archivo: "regalos/20-licuados-adelgazantes.pdf" },
-  { titulo: "20 Recetas Detox", desc: "Para deshinchar y limpiar", archivo: "regalos/20-recetas-detox.pdf" },
-  { titulo: "40 Postres", desc: "Que aceleran el metabolismo", archivo: "regalos/40-postres-metabolismo.pdf" },
-  { titulo: "Tips para Acelerar", desc: "Acelera tu resultado", archivo: "regalos/tips-para-acelerar.pdf" }
+  { titulo: "Teák a könnyedségért", desc: "A teák teljes receptje", archivo: "regalos/suero-de-la-delgadez-tes.pdf" },
+  { titulo: "20 könnyed turmix", desc: "Praktikus turmixok a hétköznapokra", archivo: "regalos/20-licuados-adelgazantes.pdf" },
+  { titulo: "20 méregtelenítő recept", desc: "A puffadás csökkentésére, frissítően", archivo: "regalos/20-recetas-detox.pdf" },
+  { titulo: "40 desszert", desc: "Anyagcsere-barát édességek", archivo: "regalos/40-postres-metabolismo.pdf" },
+  { titulo: "Tippek a gyorsabb haladáshoz", desc: "Hogy könnyebben haladj", archivo: "regalos/tips-para-acelerar.pdf" }
 ];
-const PROTOCOLOS = ["Mañana", "Noche", "Fiesta", "Viaje", "Visitas", "Pereza y cansancio", "Comida para llevar", "Fin de semana", "Síndrome premenstrual y ciclo", "Estrés y ansiedad"]
+const PROTOCOLOS = ["Reggel", "Este", "Buli", "Utazás", "Vendégség", "Lustaság és fáradtság", "Elvitelre szánt étel", "Hétvége", "PMS és ciklus", "Stressz és szorongás"]
   .map((t, i) => ({ titulo: t, archivo: `materiales/protocolos/protocolo-${pad2(i + 1)}.html` }));
-const RECETAS = ["Agua de Berenjena con Limón", "Smoothie de Zanahoria y Jengibre", "Smoothie de Banana Verde y Canela", "Jugo de Remolacha y Naranja", "Jugo de Sandía y Menta", "Agua de Pepino y Menta", "Jugo de Piña y Cúrcuma", "Jugo de Uva Negra y Canela", "Jugo de Fresa y Chía", "Limonada de Jengibre y Menta", "Licuado de Papaya y Linaza", "Licuado de Remolacha y Manzana", "Smoothie de Maracuyá y Avena", "Jugo de Zanahoria y Naranja"]
+const RECETAS = ["Padlizsánvíz citrommal", "Sárgarépás-gyömbéres smoothie", "Zöldbanános-fahéjas smoothie", "Céklás-narancsos lé", "Görögdinnyés-mentás lé", "Uborkás-mentás víz", "Ananászos-kurkumás lé", "Feketeszőlős-fahéjas lé", "Epres-chiás lé", "Gyömbéres-mentás limonádé", "Papayás-lenmagos turmix", "Céklás-almás turmix", "Maracujás-zabos smoothie", "Sárgarépás-narancsos lé"]
   .map((t, i) => ({ titulo: t, archivo: `materiales/recetas/receta-${pad2(i + 1)}.html` }));
-const RITUALES = ["Activar la circulación", "Deshinchar", "Aliviar dolores", "Estimular el intestino", "Bajar de peso"]
+const RITUALES = ["A keringés serkentése", "Puffadás ellen", "A fájdalmak enyhítése", "A bélműködés serkentése", "A könnyebb testért"]
   .map((t, i) => ({ titulo: t, archivo: `materiales/rituales/ritual-${pad2(i + 1)}.html` }));
 
 /* ---------- La Dieta Anti-Insulina (OTO 1): módulo para quien la compró ---------- */
 const DIETA = {
-  nombre: "La Dieta Anti-Insulina", sub: "21 días de almuerzos y cenas",
-  semanas: { 1: "Semana 1 · Reset", 2: "Semana 2 · Activación", 3: "Semana 3 · Consolidación" },
+  nombre: "Inzulinbarát Étrend", sub: "21 nap ebéd és vacsora",
+  semanas: { 1: "1. hét · Újraindítás", 2: "2. hét · Aktiválás", 3: "3. hét · Megszilárdítás" },
   materiales: [
-    { titulo: "La regla del orden del plato", sub: "El truco de 10 segundos", icono: "Utensils", archivo: "dieta/regla.html" },
-    { titulo: "Lista de compras semanal", sub: "3 semanas + 15 intercambios", icono: "FileText", archivo: "dieta/compras.html" },
-    { titulo: "Carta de emergencia", sub: "Pizzería, parrilla, rosticería, delivery", icono: "Umbrella", archivo: "dieta/emergencia.html" },
-    { titulo: "7 platos en 10 minutos", sub: "Para los días que llegas muerta", icono: "Sparkles", archivo: "dieta/rapidos.html" }
+    { titulo: "A tányérsorrend szabálya", sub: "A 10 másodperces trükk", icono: "Utensils", archivo: "dieta/regla.html" },
+    { titulo: "Heti bevásárlólista", sub: "3 hét + 15 csereötlet", icono: "FileText", archivo: "dieta/compras.html" },
+    { titulo: "Vészhelyzeti kártya", sub: "Pizzéria, grill, büfé, házhozszállítás", icono: "Umbrella", archivo: "dieta/emergencia.html" },
+    { titulo: "7 étel 10 perc alatt", sub: "Azokra a napokra, amikor holtfáradtan érsz haza", icono: "Sparkles", archivo: "dieta/rapidos.html" }
   ]
 };
 const tieneDieta = () => tiene(CONFIG.PRODUCTO_DIETA);
-window.abrirDietaDia = d => abrirHtml(`dieta/dia-${pad2(d)}.html`, `Día ${d} · Mi plato`);
+window.abrirDietaDia = d => abrirHtml(`dieta/dia-${pad2(d)}.html`, `${d}. nap · A tányérom`);
 window.abrirDietaMat = i => { const m = DIETA.materiales[i]; abrirHtml(m.archivo, m.titulo); };
 
 /* ---------- Visor de páginas HTML (días, protocolos, recetas, rituales, evolución) ---------- */
@@ -280,7 +280,7 @@ let visor = null;
 window.abrirHtml = (src, titulo) => {
   cerrarHtml(true);
   const el = document.createElement("div"); el.className = "viewer";
-  el.innerHTML = `<header><button class="vback" onclick="cerrarHtml()" aria-label="Volver">${ic("ChevronLeft")}</button><p class="vtitle truncate">${esc(titulo)}</p><button class="vprint" onclick="imprimirHtml()" aria-label="Imprimir o guardar PDF">${ic("Printer")} Imprimir</button></header><iframe src="${esc(src)}" title="${esc(titulo)}"></iframe>`;
+  el.innerHTML = `<header><button class="vback" onclick="cerrarHtml()" aria-label="Vissza">${ic("ChevronLeft")}</button><p class="vtitle truncate">${esc(titulo)}</p><button class="vprint" onclick="imprimirHtml()" aria-label="Nyomtatás vagy mentés PDF-be">${ic("Printer")} Nyomtatás</button></header><iframe src="${esc(src)}" title="${esc(titulo)}"></iframe>`;
   document.body.appendChild(el); document.body.style.overflow = "hidden"; visor = el;
   history.pushState({ overlay: true }, "");
   const fr = el.querySelector("iframe");
@@ -290,16 +290,16 @@ window.abrirHtml = (src, titulo) => {
       // Las páginas llaman a sendPrompt('Volver' | 'Regalos' | 'Club' | 'Evolución' | 'Dra.')
       w.sendPrompt = (txt) => {
         const c = (txt || "").toLowerCase();
-        if (c.includes("volver") || c.includes("voltar")) return cerrarHtml();
-        if (c.includes("regalo") || c.includes("presente")) { cerrarHtml(); go("#/regalos"); return; }
-        if (c.includes("club") || c.includes("premium")) { cerrarHtml(); go("#/club"); return; }
-        if (c.includes("evoluci")) { cerrarHtml(); setTimeout(abrirEvolucion, 50); return; }
-        if (c.includes("dra") || c.includes("whatsapp")) { cerrarHtml(); abrirWhatsApp(); return; }
-        if (c.includes("regla")) { cerrarHtml(true); setTimeout(() => abrirDietaMat(0), 30); return; }
-        if (c.includes("compra")) { cerrarHtml(true); setTimeout(() => abrirDietaMat(1), 30); return; }
-        if (c.includes("emergencia")) { cerrarHtml(true); setTimeout(() => abrirDietaMat(2), 30); return; }
-        if (c.includes("rápido") || c.includes("rapido")) { cerrarHtml(true); setTimeout(() => abrirDietaMat(3), 30); return; }
-        if (c.includes("dieta")) { cerrarHtml(); go("#/dieta"); return; }
+        if (c.includes("volver") || c.includes("voltar") || c.includes("vissza")) return cerrarHtml();
+        if (c.includes("regalo") || c.includes("presente") || c.includes("ajándék")) { cerrarHtml(); go("#/regalos"); return; }
+        if (c.includes("club") || c.includes("premium") || c.includes("klub")) { cerrarHtml(); go("#/club"); return; }
+        if (c.includes("evoluci") || c.includes("fejlőd")) { cerrarHtml(); setTimeout(abrirEvolucion, 50); return; }
+        if (c.includes("dra") || c.includes("whatsapp") || c.includes("doktor")) { cerrarHtml(); abrirWhatsApp(); return; }
+        if (c.includes("regla") || c.includes("szabály") || c.includes("tányérsorrend")) { cerrarHtml(true); setTimeout(() => abrirDietaMat(0), 30); return; }
+        if (c.includes("compra") || c.includes("bevásárl")) { cerrarHtml(true); setTimeout(() => abrirDietaMat(1), 30); return; }
+        if (c.includes("emergencia") || c.includes("vészhelyzet")) { cerrarHtml(true); setTimeout(() => abrirDietaMat(2), 30); return; }
+        if (c.includes("rápido") || c.includes("rapido") || c.includes("10 perc")) { cerrarHtml(true); setTimeout(() => abrirDietaMat(3), 30); return; }
+        if (c.includes("dieta") || c.includes("étrend")) { cerrarHtml(); go("#/dieta"); return; }
       };
       const st = d.createElement("style");
       st.textContent = `.topbar,.backlink{display:none!important}.screen{min-height:auto!important}.body{padding-top:14px!important}
@@ -320,7 +320,7 @@ window.imprimirHtml = () => {
   try { fr.contentDocument?.querySelectorAll(".acc").forEach(a => a.classList.add("open")); w.focus(); w.print(); } catch (e) { window.print(); }
 };
 window.addEventListener("popstate", () => { if (visor) cerrarHtml(true); if (hoja) cerrarHoja(true); });
-window.abrirEvolucion = () => abrirHtml("evolucion.html", "Mi evolución");
+window.abrirEvolucion = () => abrirHtml("evolucion.html", "Fejlődésem");
 // El botón de la Doctora abre el chat de la app (#/doctora). Si algún día se conecta el número de Meta,
 // poner CONFIG.WHATSAPP_REAL = true y el botón vuelve a abrir WhatsApp de verdad.
 window.abrirWhatsApp = () => {
@@ -335,35 +335,35 @@ function respuestaDoctora(txt) {
   const t = (txt || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const dia = diaActual();
   const R = [
-    [/dulce|antojo|chocolate|postre|azucar|golosina/, "Los antojos de dulce son la insulina pidiendo azúcar rápida 🍫 Prueba esto: toma tu mezcla del Truco, espera 15 minutos y come algo con proteína (un huevo, queso o un puñado de frutos secos). Si igual quieres dulce, elige uno de los 40 postres de Mis regalos: están pensados para no disparar el pico. ¡Tú puedes! 💛"],
-    [/hinchad|inflamad|panza dura|gases|digest|retencion|retengo/, "La hinchazón suele bajar en los primeros días si eres constante 💧 Hoy: toma la mezcla en ayunas, suma 2 litros de agua, evita harinas blancas y refrescos, y prueba el ritual de \"Deshinchar\" que está en Materiales. Si a la noche te sientes pesada, la infusión de la noche ayuda mucho."],
-    [/cumple|fiesta|asado|salida|restaurant|evento|casamiento|reunion/, "¡A disfrutar sin culpa! 🎉 Tres claves: 1) toma la mezcla antes de salir, 2) empieza siempre por la ensalada o la carne, y deja el pan y el postre para el final, 3) al otro día vuelve a la rutina normal sin compensar. En Materiales tienes el protocolo \"Fiesta\" con todo el paso a paso."],
-    [/no baje|no bajo|estancad|no adelgaz|igual peso|mismo peso|no funciona/, "Es muy común estancarse unos días, el cuerpo se acomoda antes de volver a soltar 💪 Revisemos: ¿estás tomando la mezcla todos los días a la misma hora? ¿Duermes al menos 7 horas? ¿Estás respetando el orden del plato (verdura → proteína → hidratos)? Mide tu cintura además del peso: muchas veces baja la medida antes que la balanza."],
-    [/que (truco|mezcla|tomo)|cual tomo|receta|preparo|licuado|ingrediente/, "Para hoy (día " + dia + ") te recomiendo la mezcla base del Truco en ayunas y una de las recetas de Materiales → Recetas a media tarde 🥤 Si te aburriste de la misma, rota entre el agua de pepino y menta, el jugo de piña y cúrcuma o el licuado de papaya y linaza."],
-    [/hambre|ansiedad|ansiosa|picoteo|como mucho/, "Cuando hay mucha hambre casi siempre falta proteína o sueño 😊 Suma proteína en cada comida, toma agua antes de comer y no te saltees el almuerzo. Si la ansiedad aparece a la noche, el protocolo \"Estrés y ansiedad\" de Materiales te va a ayudar."],
-    [/dormir|sueno|insomnio|cansad|energia|fiaca|pereza/, "El descanso es clave para que la insulina baje 🌙 Intenta cenar 2 horas antes de acostarte, apagar pantallas 20 minutos antes y tomar una infusión tranquila. Si te sientes sin energía de día, mira el protocolo \"Pereza y cansancio\" en Materiales."],
-    [/medic|pastilla|diabet|presion|embaraz|lactanc|tiroides|enfermedad/, "Eso lo tienes que consultar sí o sí con tu médico de cabecera 🩺 Yo te acompaño con la rutina y los hábitos, pero no reemplazo una consulta médica, y nunca dejes ni cambies una medicación sin que te lo indique tu médico."],
-    [/hola|buen dia|buenas|como estas/, "¡Hola! 💛 Qué lindo leerte. Hoy estás en el día " + dia + " de 21. Cuéntame cómo vienes: ¿cómo te sentiste con la mezcla y con las comidas de ayer?"],
-    [/gracias|genial|buenisimo|perfecto|joya/, "¡De nada! 💛 Sigue así, que vas muy bien. Aquí estoy cuando me necesites."]
+    [/dulce|antojo|chocolate|postre|azucar|golosina|edes|csoki|sutemeny|desszert|nassol|sovarg|cukor/, "Az édesség utáni sóvárgás valójában az inzulin, ami gyors cukrot kér 🍫 Próbáld ki ezt: idd meg az inzulintrükk-turmixot, várj 15 percet, és egyél valami fehérjéset (egy tojást, egy kis túrót vagy egy marék diót). Ha még mindig kívánod az édeset, válassz a 40 desszertből az Ajándékok között: úgy készültek, hogy ne lőjék ki a cukorcsúcsot. Menni fog! 💛"],
+    [/hinchad|inflamad|panza dura|gases|digest|retencion|retengo|puffad|felfuv|felfuj|gazos|emeszt|vizvisszatart/, "A puffadás az első napokban általában szépen csökken, ha kitartó vagy 💧 Ma: idd meg a turmixot éhgyomorra, igyál meg 2 liter vizet, kerüld a fehér lisztet és az üdítőket, és próbáld ki a „Puffadás ellen” rituálét az Anyagok között. Ha este nehéznek érzed magad, az esti tea sokat segít."],
+    [/cumple|fiesta|asado|salida|restaurant|evento|casamiento|reunion|szulinap|buli|parti|lakodalom|eskuvo|etterem|vendeg|unnep|karacsony|grill/, "Élvezd bűntudat nélkül! 🎉 Három kulcs: 1) idd meg a turmixot, mielőtt elindulsz, 2) mindig salátával vagy hússal kezdd, a kenyér és a desszert jöjjön a végén, 3) másnap térj vissza a szokásos rutinhoz, ne kompenzálj. Az Anyagok között megtalálod a „Buli” protokollt lépésről lépésre."],
+    [/no baje|no bajo|estancad|no adelgaz|igual peso|mismo peso|no funciona|nem fogy|nem megy le|ugyanannyi|megallt|nem mukodik|nem mozdul/, "Nagyon gyakori, hogy pár napig megáll a dolog: a test előbb alkalmazkodik, aztán újra enged 💪 Nézzük át: minden nap ugyanabban az időben iszod a turmixot? Alszol legalább 7 órát? Betartod a tányérsorrendet (zöldség → fehérje → szénhidrát)? A mérleg mellett a derekadat is mérd: sokszor a centi előbb mozdul, mint a mérleg."],
+    [/que (truco|mezcla|tomo)|cual tomo|receta|preparo|licuado|ingrediente|recept|turmix|mit igyak|melyik|hozzavalo/, "Mára (" + dia + ". nap) az alap inzulintrükk-turmixot ajánlom éhgyomorra, délutánra pedig egy receptet az Anyagok → Receptek közül 🥤 Ha meguntad, váltogasd az uborkás-mentás vizet, az ananászos-kurkumás levet vagy a papayás-lenmagos turmixot."],
+    [/hambre|ansiedad|ansiosa|picoteo|como mucho|ehes|eheseg|szorong|falatoz|sokat eszem|farkaseh/, "Ha nagyon éhes vagy, szinte mindig fehérje vagy alvás hiányzik 😊 Minden étkezéshez tegyél fehérjét, igyál vizet evés előtt, és ne hagyd ki az ebédet. Ha este jön rád a nassolás, az Anyagok között a „Stressz és szorongás” protokoll segít."],
+    [/dormir|sueno|insomnio|cansad|energia|fiaca|pereza|alvas|aludni|alszom|almatlan|faradt|lusta/, "A pihenés kulcsfontosságú ahhoz, hogy az inzulin lejjebb menjen 🌙 Próbálj 2 órával lefekvés előtt vacsorázni, 20 perccel előtte kapcsold ki a képernyőket, és igyál egy nyugtató teát. Ha napközben energiátlan vagy, nézd meg a „Lustaság és fáradtság” protokollt az Anyagok között."],
+    [/medic|pastilla|diabet|presion|embaraz|lactanc|tiroides|enfermedad|gyogyszer|tabletta|cukorbeteg|vernyomas|terhes|szoptat|pajzsmirigy|betegseg|orvos/, "Ezt mindenképp beszéld meg a háziorvosoddal 🩺 Én a rutinban és a szokásokban kísérlek, de nem helyettesítem az orvosi vizsgálatot. Bármilyen kezelést csak az orvosod utasítása szerint változtass."],
+    [/hola|buen dia|buenas|como estas|szia|sziasztok|hello|jo reggelt|jo napot|hogy vagy/, "Szia! 💛 De jó, hogy írsz. Ma a(z) " + dia + ". napnál tartasz a 21-ből. Mesélj, hogy vagy: hogy érezted magad tegnap a turmixszal és az étkezésekkel?"],
+    [/gracias|genial|buenisimo|perfecto|joya|koszi|koszonom|szuper|tokeletes|klassz/, "Szívesen! 💛 Csak így tovább, nagyon jól haladsz. Itt vagyok, amikor szükséged van rám."]
   ];
   for (const [re, r] of R) if (re.test(t)) return r;
-  return "Te leo 💛 Para ayudarte mejor cuéntame un poquito más: ¿en qué día de la rutina estás y qué te está costando más (antojos, hambre, hinchazón, organizarte con las comidas)? Mientras tanto, recuerda: mezcla en ayunas, orden del plato y 2 litros de agua. ¡Un día a la vez!";
+  return "Figyelek rád 💛 Hogy jobban segíthessek, mesélj egy kicsit többet: hányadik napnál tartasz, és mi esik most a legnehezebben (sóvárgás, éhség, puffadás, az étkezések megszervezése)? Addig is ne feledd: turmix éhgyomorra, tányérsorrend és 2 liter víz. Csak egy napot kell megcsinálnod egyszerre!";
 }
 /* ---------- Chat con la Doctora del Truco (aspecto de WhatsApp, responde con IA) ---------- */
 const CHAT_MAX = 120;                       // mensajes que se guardan en el teléfono
 let chatEnviando = false;
-const horaCorta = t => new Date(t).toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" });
+const horaCorta = t => new Date(t).toLocaleTimeString("hu-HU", { hour: "2-digit", minute: "2-digit" });
 const textoChat = s => esc(s).replace(/\n/g, "<br>");
 function chatMensajes() {
   if (!Array.isArray(state.chatDoctora) || !state.chatDoctora.length) {
     const nombre = ((state.cuenta && state.cuenta.email) || "").split("@")[0].split(/[._\-+\d]/)[0];
     const n = nombre ? nombre.charAt(0).toUpperCase() + nombre.slice(1) : "";
-    state.chatDoctora = [{ rol: "doctora", texto: `Hola${n ? " " + n : ""} 💛 Soy la Doctora del Truco, la asistente de Claudia. Estoy aquí las 24 horas para acompañarte en tus 21 días.\n\nCuéntame, ¿en qué día de la rutina estás y en qué te ayudo hoy?`, t: Date.now(), bienvenida: true }];
+    state.chatDoctora = [{ rol: "doctora", texto: `Szia${n ? " " + n : ""} 💛 A Trükk Doktornője vagyok, Klaudia asszisztense. Éjjel-nappal itt vagyok, hogy elkísérjelek a 21 napodon.\n\nMesélj, hányadik napnál tartasz, és miben segíthetek ma?`, t: Date.now(), bienvenida: true }];
     save();
   }
   return state.chatDoctora;
 }
-const SUGERENCIAS = ["Tengo antojo de dulce 🍫", "¿Qué Truco tomo hoy?", "Me siento hinchada", "Tengo un cumpleaños", "No bajé nada esta semana"];
+const SUGERENCIAS = ["Édességre vágyom 🍫", "Melyik turmixot igyam ma?", "Puffadtnak érzem magam", "Születésnapra megyek", "Ezen a héten nem mozdult semmi"];
 function burbuja(m) {
   const yo = m.rol === "usuaria";
   return `<div class="wa-row ${yo ? "yo" : "ella"}"><div class="wa-msg ${m.error ? "err" : ""}"><span class="txt">${textoChat(m.texto)}</span><span class="meta">${horaCorta(m.t)}${yo ? ` <svg class="ticks" viewBox="0 0 16 11"><path d="M11.07.65 4.6 7.12 1.93 4.45.5 5.88l4.1 4.1L12.5 2.07zM15.5 2.07 14.07.65 7.6 7.12l-.9-.9-1.43 1.43 2.33 2.33z" fill="currentColor"/></svg>` : ""}</span></div></div>`;
@@ -375,20 +375,20 @@ function viewDoctora() {
   const soloBienvenida = msgs.length === 1;
   render(`<div class="wa-screen">
     <header class="wa-top">
-      <button class="wa-back" onclick="go('#/')" aria-label="Volver">${ic("ChevronLeft")}</button>
+      <button class="wa-back" onclick="go('#/')" aria-label="Vissza">${ic("ChevronLeft")}</button>
       <img class="wa-av" src="assets/doctora.jpg" alt="">
-      <div class="wa-who"><p class="n">${esc(CONFIG.DRA)}</p><p class="s" id="wa-estado">en línea</p></div>
+      <div class="wa-who"><p class="n">${esc(CONFIG.DRA)}</p><p class="s" id="wa-estado">elérhető</p></div>
     </header>
     <div class="wa-body" id="wa-body">
-      <div class="wa-day"><span>HOY</span></div>
-      <div class="wa-cifrado">🔒 Los mensajes son privados. La Doctora es la asistente de Claudia, entrenada con su método. No reemplaza a tu médico.</div>
+      <div class="wa-day"><span>MA</span></div>
+      <div class="wa-cifrado">🔒 Az üzenetek privátak. A doktornő Klaudia asszisztense, az ő módszerére tanítva. Nem helyettesíti az orvosodat.</div>
       ${msgs.map(burbuja).join("")}
       <div class="wa-row ella" id="wa-typing" hidden><div class="wa-msg typing"><i></i><i></i><i></i></div></div>
     </div>
     ${soloBienvenida ? `<div class="wa-sug" id="wa-sug">${SUGERENCIAS.map(x => `<button onclick="chatSugerencia(this)">${esc(x)}</button>`).join("")}</div>` : ""}
     <form class="wa-bar" onsubmit="chatEnviar(event)">
-      <textarea id="wa-input" rows="1" placeholder="Mensaje" oninput="chatAutoAlto(this)" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&window.innerWidth>700){event.preventDefault();chatEnviar(event)}"></textarea>
-      <button class="wa-send" type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M1.1 21.8 23 12 1.1 2.2 1 9.8l15.7 2.2L1 14.2z" fill="currentColor"/></svg></button>
+      <textarea id="wa-input" rows="1" placeholder="Üzenet" oninput="chatAutoAlto(this)" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&window.innerWidth>700){event.preventDefault();chatEnviar(event)}"></textarea>
+      <button class="wa-send" type="submit" aria-label="Küldés"><svg viewBox="0 0 24 24"><path d="M1.1 21.8 23 12 1.1 2.2 1 9.8l15.7 2.2L1 14.2z" fill="currentColor"/></svg></button>
     </form>
   </div>`);
   chatAbajo();
@@ -406,14 +406,14 @@ window.chatEnviar = async (ev) => {
   const mio = { rol: "usuaria", texto, t: Date.now() };
   msgs.push(mio); save();
   const typing = $("#wa-typing"); typing.insertAdjacentHTML("beforebegin", burbuja(mio));
-  setTimeout(() => { typing.hidden = false; const e = $("#wa-estado"); if (e) e.textContent = "escribiendo…"; chatAbajo(); }, 600);
+  setTimeout(() => { typing.hidden = false; const e = $("#wa-estado"); if (e) e.textContent = "ír…"; chatAbajo(); }, 600);
   chatAbajo();
   let resp;
   await new Promise(r => setTimeout(r, 1400 + Math.random() * 1200));
   resp = { rol: "doctora", texto: respuestaDoctora(texto, historial), t: Date.now() };
-  if (!resp) { resp = { rol: "doctora", texto: "Se me cortó la conexión 😕 Vuelve a mandarme tu mensaje en un minuto.", t: Date.now(), error: true }; if (input && !input.value) input.value = texto; }
+  if (!resp) { resp = { rol: "doctora", texto: "Megszakadt a kapcsolat 😕 Küldd el újra az üzenetedet egy perc múlva.", t: Date.now(), error: true }; if (input && !input.value) input.value = texto; }
   msgs.push(resp); state.chatDoctora = msgs.slice(-CHAT_MAX); save();
-  typing.hidden = true; const e = $("#wa-estado"); if (e) e.textContent = "en línea";
+  typing.hidden = true; const e = $("#wa-estado"); if (e) e.textContent = "elérhető";
   typing.insertAdjacentHTML("beforebegin", burbuja(resp)); chatAbajo();
   chatEnviando = false;
 };
@@ -423,7 +423,7 @@ let hoja = null;
 function abrirHoja(html, titulo) {
   cerrarHoja(true);
   const el = document.createElement("div"); el.className = "sheet-wrap";
-  el.innerHTML = `<div class="sheet-bg" onclick="cerrarHoja()"></div><div class="sheet"><div class="handle"></div><div class="head">${titulo ? `<h2 class="truncate">${esc(titulo)}</h2>` : "<span></span>"}<button class="close" onclick="cerrarHoja()" aria-label="Cerrar">${ic("X")}</button></div><div class="content">${html}</div></div>`;
+  el.innerHTML = `<div class="sheet-bg" onclick="cerrarHoja()"></div><div class="sheet"><div class="handle"></div><div class="head">${titulo ? `<h2 class="truncate">${esc(titulo)}</h2>` : "<span></span>"}<button class="close" onclick="cerrarHoja()" aria-label="Bezárás">${ic("X")}</button></div><div class="content">${html}</div></div>`;
   document.body.appendChild(el); document.body.style.overflow = "hidden"; hoja = el; history.pushState({ overlay: true }, "");
 }
 window.cerrarHoja = (silencioso) => { if (!hoja) return; hoja.remove(); hoja = null; document.body.style.overflow = ""; if (!silencioso && history.state && history.state.overlay) history.back(); };
@@ -433,14 +433,14 @@ function topbarJornada() {
   const premium = esPremium();
   const derecha = premium
     ? `<button class="action" onclick="abrirWhatsApp()"><span class="ic">${WA("")}</span><span>${esc(CONFIG.DRA)}</span></button>
-       <button class="action" onclick="abrirEvolucion()"><span class="ic">${ic("Camera", "", 1.8)}</span><span>Mi evolución</span></button>
-       <button class="action" onclick="go('#/regalos')"><span class="ic">${ic("Gift", "", 1.8)}</span><span>Regalos</span></button>`
-    : `<button class="chip-gift" onclick="go('#/regalos')">${ic("Gift")}<span>Regalos</span></button>
-       <button class="chip-banner" onclick="go('#/club')">${WA("wa")}<span class="t truncate">${esc(CONFIG.DRA)} en WhatsApp</span><span class="go">${ic("ChevronRight")}</span></button>`;
-  return `<header class="topbar"><div class="row"><button class="logo-btn" onclick="go('#/')" aria-label="Volver al inicio">${wb(44)}</button>${derecha}</div></header>`;
+       <button class="action" onclick="abrirEvolucion()"><span class="ic">${ic("Camera", "", 1.8)}</span><span>Fejlődésem</span></button>
+       <button class="action" onclick="go('#/regalos')"><span class="ic">${ic("Gift", "", 1.8)}</span><span>Ajándékok</span></button>`
+    : `<button class="chip-gift" onclick="go('#/regalos')">${ic("Gift")}<span>Ajándékok</span></button>
+       ${CONFIG.CLUB_URL ? `<button class="chip-banner" onclick="go('#/club')">${WA("wa")}<span class="t truncate">${esc(CONFIG.DRA)} a WhatsAppon</span><span class="go">${ic("ChevronRight")}</span></button>` : ""}`;
+  return `<header class="topbar"><div class="row"><button class="logo-btn" onclick="go('#/')" aria-label="Vissza a kezdőlapra">${wb(44)}</button>${derecha}</div></header>`;
 }
-const topbarSimple = (titulo, back = "history.back()") => `<header class="topbar simple"><div class="row"><button class="back-btn" onclick="${back}" aria-label="Volver">${ic("ChevronLeft")}</button><h1 class="truncate">${esc(titulo)}</h1></div></header>`;
-const brand = compact => `<div class="brand ${compact ? "compact" : ""}">${wb(compact ? 52 : 74)}<p class="word">CLUB <em>DEL</em> TRUCO</p><div class="divider"><i></i><span>✦</span><i></i></div></div>`;
+const topbarSimple = (titulo, back = "history.back()") => `<header class="topbar simple"><div class="row"><button class="back-btn" onclick="${back}" aria-label="Vissza">${ic("ChevronLeft")}</button><h1 class="truncate">${esc(titulo)}</h1></div></header>`;
+const brand = compact => `<div class="brand ${compact ? "compact" : ""}">${wb(compact ? 52 : 74)}<p class="word">TRÜKK <em>·</em> KLUB</p><div class="divider"><i></i><span>✦</span><i></i></div></div>`;
 
 /* ---------- INICIO ---------- */
 function viewHome() {
@@ -448,25 +448,25 @@ function viewHome() {
   const cuerpo = premium
     ? `<div class="premium-home">
         <div class="crown">${ic("Crown")}</div>
-        <p class="pre">Formas parte del</p>
-        <h1>Club Premium</h1>
-        <p>Y tienes acceso a la <b>${esc(CONFIG.DRA)} en tu WhatsApp</b>.</p>
-        <button class="btn-club" onclick="go('#/jornada')">${ic("Crown", "", 1.8)}<span>Acceder a mi club</span>${ic("ChevronRight", "", 2.2)}</button>
+        <p class="pre">Tagja vagy a</p>
+        <h1>Prémium Klubnak</h1>
+        <p>És eléred a <b>${esc(CONFIG.DRA)}t a WhatsAppodon</b>.</p>
+        <button class="btn-club" onclick="go('#/jornada')">${ic("Crown", "", 1.8)}<span>Belépés a klubomba</span>${ic("ChevronRight", "", 2.2)}</button>
       </div>
       <div style="margin-top:1.25rem">${dietaCard()}${nocheCard()}${extrasCards()}</div>`
-    : `<p class="eyebrow">Mis accesos</p>
-      <button class="access-card" onclick="go('#/jornada')"><span class="ic">${LEAF}</span><span class="mid"><span class="t">${esc(CONFIG.PROGRAMA)}</span><span class="s">Mi rutina</span></span>${ic("ChevronRight", "chev")}</button>
+    : `<p class="eyebrow">Hozzáféréseim</p>
+      <button class="access-card" onclick="go('#/jornada')"><span class="ic">${LEAF}</span><span class="mid"><span class="t">${esc(CONFIG.PROGRAMA)}</span><span class="s">Saját rutinom</span></span>${ic("ChevronRight", "chev")}</button>
       ${dietaCard()}${nocheCard()}${extrasCards()}
-      <button class="gold-card" onclick="go('#/club')">
+      ${CONFIG.CLUB_URL ? `<button class="gold-card" onclick="go('#/club')">
         <span class="wa">${WA("")}</span>
-        <span class="pre">Ten a la</span>
-        <span class="big">${esc(CONFIG.DRA)} en tu WhatsApp</span>
+        <span class="pre">Legyen veled</span>
+        <span class="big">${esc(CONFIG.DRA)} a WhatsAppodon</span>
         <span class="divider"><i></i><span>✦</span><i></i></span>
-        <span class="txt">${esc(CONFIG.PROGRAMA)} te muestra el camino; la ${esc(CONFIG.DRA)} lo recorre contigo por WhatsApp.</span>
+        <span class="txt">${esc(CONFIG.PROGRAMA)} megmutatja az utat, a ${esc(CONFIG.DRA)} pedig végigkísér rajta a WhatsAppon.</span>
         <span class="go">${ic("ChevronRight")}</span>
-      </button>`;
+      </button>` : ""}`;
   render(`<div class="screen home">
-    <button class="settings" onclick="go('#/perfil')" aria-label="Mi cuenta">${ic("Settings")}</button>
+    <button class="settings" onclick="go('#/perfil')" aria-label="Fiókom">${ic("Settings")}</button>
     ${brand(premium)}
     ${cardInstalar()}
     ${cuerpo}
@@ -474,7 +474,7 @@ function viewHome() {
 }
 
 const dietaCard = () => tieneDieta()
-  ? `<button class="access-card dieta" onclick="go('#/dieta')"><span class="ic">${ic("Utensils")}</span><span class="mid"><span class="t">${esc(DIETA.nombre)}</span><span class="s">${esc(DIETA.sub)} · Día ${diaActual()}</span></span>${ic("ChevronRight", "chev")}</button>`
+  ? `<button class="access-card dieta" onclick="go('#/dieta')"><span class="ic">${ic("Utensils")}</span><span class="mid"><span class="t">${esc(DIETA.nombre)}</span><span class="s">${esc(DIETA.sub)} · ${diaActual()}. nap</span></span>${ic("ChevronRight", "chev")}</button>`
   : bumpVisible() ? `<button class="access-card locked" onclick="abrirBump()"><span class="ic">${ic("Lock")}</span><span class="mid"><span class="t">${esc(DIETA.nombre)}</span><span class="s">${esc(DIETA.sub)} · ${esc(CONFIG.BUMP.precio)}</span></span>${ic("ChevronRight", "chev")}</button>` : "";
 
 /* ---------- JORNADA (21 días) ---------- */
@@ -482,25 +482,25 @@ function viewJornada() {
   const premium = esPremium(); const hoy = diaActual(); const hechos = hoy - 1; const pct = Math.round(hechos / CONFIG.DIAS_PLAN * 100);
   const dias = Array.from({ length: CONFIG.DIAS_PLAN }, (_, i) => i + 1).map(d => {
     const done = d < hoy, today = d === hoy;
-    return `<button class="day ${done ? "done" : ""} ${today ? "today" : ""}" onclick="abrirDia(${d})">${today ? `<span class="hoy">Hoy</span>` : ""}<span class="l">Día</span><span class="n">${d}</span>${done ? `<span class="chk">${ic("Check")}</span>` : ""}</button>`;
+    return `<button class="day ${done ? "done" : ""} ${today ? "today" : ""}" onclick="abrirDia(${d})">${today ? `<span class="hoy">Ma</span>` : ""}<span class="l">nap</span><span class="n">${d}</span>${done ? `<span class="chk">${ic("Check")}</span>` : ""}</button>`;
   }).join("");
   const B = CONFIG.BUMP; const bump = bumpVisible() ? `<div style="margin-bottom:1.5rem"><button class="bump-card" onclick="abrirBump()"><span class="ic">${ic(B.icono || "Salad")}</span><span class="mid"><p class="t">${esc(B.titulo)}</p><p class="s">${esc(B.sub)} · ${esc(B.precio)}</p></span>${ic("ChevronRight", "chev")}</button></div>` : "";
   render(`<div class="screen">
     ${topbarJornada()}
     <div class="jornada-body">
       <div class="jornada-head">
-        <p class="pre">Tu recorrido</p>
-        <h1>21 días para tu resultado</h1>
-        <div class="progress"><div class="track"><i class="fill" style="width:${pct}%"></i></div><span class="n">${hechos} de ${CONFIG.DIAS_PLAN}</span></div>
+        <p class="pre">Az utad</p>
+        <h1>21 nap az eredményedért</h1>
+        <div class="progress"><div class="track"><i class="fill" style="width:${pct}%"></i></div><span class="n">${hechos} / ${CONFIG.DIAS_PLAN}</span></div>
       </div>
       ${bump}
-      ${tieneDieta() ? `<button class="plato-hoy" onclick="abrirDietaDia(${hoy})"><span class="ic">${ic("Utensils")}</span><span class="mid"><p class="t">Mi plato de hoy · Día ${hoy}</p><p class="s">${esc(platoDe(hoy))}</p></span>${ic("ChevronRight", "chev")}</button>` : ""}
+      ${tieneDieta() ? `<button class="plato-hoy" onclick="abrirDietaDia(${hoy})"><span class="ic">${ic("Utensils")}</span><span class="mid"><p class="t">A mai tányérom · ${hoy}. nap</p><p class="s">${esc(platoDe(hoy))}</p></span>${ic("ChevronRight", "chev")}</button>` : ""}
       <div class="days">${dias}</div>
     </div>
   </div>`);
   bumpAutomatico();
 }
-window.abrirDia = d => abrirHtml(`dias/dia-${pad2(d)}${esPremium() ? "-premium" : ""}.html`, `Día ${d}`);
+window.abrirDia = d => abrirHtml(`dias/dia-${pad2(d)}${esPremium() ? "-premium" : ""}.html`, `${d}. nap`);
 
 /* Oferta interna (aparece sola algunas veces, como en la app original) */
 
@@ -534,11 +534,11 @@ function bumpAutomatico() {
 }
 window.abrirBump = () => {
   const B = CONFIG.BUMP;
-  abrirHoja(`<div class="bump-hero"><span class="ic">${ic(B.icono || "Salad")}</span><p class="pre">Oferta exclusiva para ti</p><h2>${esc(B.nombre)}</h2><p>${esc(B.lead)}</p></div>
+  abrirHoja(`<div class="bump-hero"><span class="ic">${ic(B.icono || "Salad")}</span><p class="pre">Exkluzív ajánlat neked</p><h2>${esc(B.nombre)}</h2><p>${esc(B.lead)}</p></div>
     <div class="bump-list">${B.incluye.map(i => `<div class="row">${ic("Check")}<p>${esc(i)}</p></div>`).join("")}</div>
-    <div class="bump-price"><p class="l">Pago único</p><p class="p">${esc(B.precio)}</p></div>
-    <button class="btn gold lg full" style="margin-top:1rem" onclick="irBump()">${esc(B.cta || ("Quiero " + B.nombre + " por " + B.precio))}</button>
-    <button class="bump-no" onclick="cerrarHoja()">Ahora no</button><div style="height:.5rem"></div>`);
+    <div class="bump-price"><p class="l">Egyszeri fizetés</p><p class="p">${esc(B.precio)}</p></div>
+    <button class="btn gold lg full" style="margin-top:1rem" onclick="irBump()">${esc(B.cta || ("Kérem: " + B.nombre + " – " + B.precio))}</button>
+    <button class="bump-no" onclick="cerrarHoja()">Most nem</button><div style="height:.5rem"></div>`);
 };
 window.irBump = () => {
   state.bump = { ...(state.bump || {}), cerrada: true }; save();
@@ -548,13 +548,13 @@ window.irBump = () => {
 
 /* ---------- DIETA (#/dieta) ---------- */
 const PLATOS = window.DIETA_PLATOS || {};   // {n: "Almuerzo · Cena"} lo llena dieta-platos.js
-const platoDe = d => PLATOS[d] || "Almuerzo y cena con el orden del plato";
+const platoDe = d => PLATOS[d] || "Ebéd és vacsora a tányérsorrend szerint";
 function viewDieta() {
   if (!tieneDieta()) { go("#/"); return; }
   const hoy = diaActual(); const hechos = hoy - 1; const pct = Math.round(hechos / CONFIG.DIAS_PLAN * 100);
   const dias = Array.from({ length: CONFIG.DIAS_PLAN }, (_, i) => i + 1).map(d => {
     const done = d < hoy, today = d === hoy;
-    return `<button class="day ${done ? "done" : ""} ${today ? "today" : ""}" onclick="abrirDietaDia(${d})">${today ? `<span class="hoy">Hoy</span>` : ""}<span class="l">Día</span><span class="n">${d}</span>${done ? `<span class="chk">${ic("Check")}</span>` : ""}</button>`;
+    return `<button class="day ${done ? "done" : ""} ${today ? "today" : ""}" onclick="abrirDietaDia(${d})">${today ? `<span class="hoy">Ma</span>` : ""}<span class="l">nap</span><span class="n">${d}</span>${done ? `<span class="chk">${ic("Check")}</span>` : ""}</button>`;
   }).join("");
   const mats = DIETA.materiales.map((m, i) => `<button class="list-row" onclick="abrirDietaMat(${i})">${ic(m.icono, "lead")}<span class="t">${esc(m.titulo)}<small>${esc(m.sub)}</small></span>${ic("ChevronRight", "chev")}</button>`).join("");
   render(`<div class="screen">
@@ -562,13 +562,13 @@ function viewDieta() {
     <div class="jornada-body">
       <div class="jornada-head">
         <p class="pre">${esc(DIETA.semanas[hoy <= 7 ? 1 : hoy <= 14 ? 2 : 3])}</p>
-        <h1>Tus 21 días de almuerzos y cenas</h1>
-        <div class="progress"><div class="track"><i class="fill" style="width:${pct}%"></i></div><span class="n">${hechos} de ${CONFIG.DIAS_PLAN}</span></div>
+        <h1>21 napnyi ebéded és vacsorád</h1>
+        <div class="progress"><div class="track"><i class="fill" style="width:${pct}%"></i></div><span class="n">${hechos} / ${CONFIG.DIAS_PLAN}</span></div>
       </div>
-      <div class="regla-box"><p class="t">El orden del plato</p><div class="r"><span><b>1</b>Verdura</span><i>›</i><span><b>2</b>Proteína</span><i>›</i><span><b>3</b>Carbohidrato</span></div></div>
-      <button class="plato-hoy" onclick="abrirDietaDia(${hoy})"><span class="ic">${ic("Utensils")}</span><span class="mid"><p class="t">Mi plato de hoy · Día ${hoy}</p><p class="s">${esc(platoDe(hoy))}</p></span>${ic("ChevronRight", "chev")}</button>
+      <div class="regla-box"><p class="t">A tányérsorrend</p><div class="r"><span><b>1</b>Zöldség</span><i>›</i><span><b>2</b>Fehérje</span><i>›</i><span><b>3</b>Szénhidrát</span></div></div>
+      <button class="plato-hoy" onclick="abrirDietaDia(${hoy})"><span class="ic">${ic("Utensils")}</span><span class="mid"><p class="t">A mai tányérom · ${hoy}. nap</p><p class="s">${esc(platoDe(hoy))}</p></span>${ic("ChevronRight", "chev")}</button>
       <div class="days">${dias}</div>
-      <p class="sec-eyebrow" style="margin-top:1.5rem">Materiales</p>
+      <p class="sec-eyebrow" style="margin-top:1.5rem">Anyagok</p>
       <div class="list-card">${mats}</div>
     </div>
   </div>`);
@@ -578,19 +578,19 @@ function viewDieta() {
 const NOCHE = window.NOCHE || { audios: [], infusiones: [], focos: [], semanas: [] };
 const tieneNoche = () => tiene(CONFIG.PRODUCTO_NOCHE);
 const nocheCard = () => tieneNoche()
-  ? `<button class="access-card noche" onclick="go('#/noche')"><span class="ic">${LUNA}</span><span class="mid"><span class="t">${esc(NOCHE.nombre)}</span><span class="s">Esta noche · Noche ${diaActual()} de 21</span></span>${ic("ChevronRight", "chev")}</button>`
-  : CONFIG.NOCHE_URL ? `<button class="access-card locked noche-lock" onclick="go('#/noche')"><span class="ic">${ic("Lock")}</span><span class="mid"><span class="t">${esc(NOCHE.nombre)}</span><span class="s">Duerme mejor y desinflámate · ${esc(CONFIG.NOCHE_PRECIO)}</span></span>${ic("ChevronRight", "chev")}</button>` : "";
+  ? `<button class="access-card noche" onclick="go('#/noche')"><span class="ic">${LUNA}</span><span class="mid"><span class="t">${esc(NOCHE.nombre)}</span><span class="s">Ma este · ${diaActual()}. éjszaka a 21-ből</span></span>${ic("ChevronRight", "chev")}</button>`
+  : CONFIG.NOCHE_URL ? `<button class="access-card locked noche-lock" onclick="go('#/noche')"><span class="ic">${ic("Lock")}</span><span class="mid"><span class="t">${esc(NOCHE.nombre)}</span><span class="s">Aludj jobban, kevesebb puffadással · ${esc(CONFIG.NOCHE_PRECIO)}</span></span>${ic("ChevronRight", "chev")}</button>` : "";
 // 22/12 (Max): Antojos y Licuados (upsells post-compra) también en «Mis accesos»; abren su propia página.
-const extrasCards = () => `<button class="access-card" onclick="location.href='antojos/'"><span class="ic" style="font-size:1.6rem">🍫</span><span class="mid"><span class="t">Antojos sin picos</span><span class="s">30 recetas dulces</span></span>${ic("ChevronRight", "chev")}</button><button class="access-card" onclick="location.href='licuados/'"><span class="ic" style="font-size:1.6rem">🥤</span><span class="mid"><span class="t">30 licuados nuevos</span><span class="s">Uno distinto para cada día</span></span>${ic("ChevronRight", "chev")}</button>`;
+const extrasCards = () => `<button class="access-card" onclick="location.href='antojos/'"><span class="ic" style="font-size:1.6rem">🍫</span><span class="mid"><span class="t">Édes vágyak cukorcsúcs nélkül</span><span class="s">30 édes recept</span></span>${ic("ChevronRight", "chev")}</button><button class="access-card" onclick="location.href='licuados/'"><span class="ic" style="font-size:1.6rem">🥤</span><span class="mid"><span class="t">30 új turmix</span><span class="s">Minden napra egy másik</span></span>${ic("ChevronRight", "chev")}</button>`;
 const LUNA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>`;
-const DIAS_SEMANA = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+const DIAS_SEMANA = ["Vasárnap", "Hétfő", "Kedd", "Szerda", "Csütörtök", "Péntek", "Szombat"];
 function fechaNoche(n) { const ini = state.cuenta?.inicio ? new Date(state.cuenta.inicio) : new Date(); const d = new Date(ini.getTime()); d.setDate(d.getDate() + n - 1); return d; }
 const infusionDe = n => NOCHE.infusiones.find(x => x.dia === DIAS_SEMANA[fechaNoche(n).getDay()]) || NOCHE.infusiones[0];
 const audioDe = n => NOCHE.audios[(n - 1) % NOCHE.audios.length];
 const nochesHechas = () => (state.noche && state.noche.hechas) || {};
 window.marcarNoche = n => { state.noche = state.noche || { hechas: {} }; state.noche.hechas = state.noche.hechas || {}; if (state.noche.hechas[n]) delete state.noche.hechas[n]; else state.noche.hechas[n] = true; save(); viewNoche(location.hash.slice(8)); };
 function nocheTop(titulo, atras) {
-  return `<header class="noche-top"><button class="wa-back" onclick="${atras || "go('#/noche')"}" aria-label="Volver">${ic("ChevronLeft")}</button><p class="t truncate">${esc(titulo)}</p></header>`;
+  return `<header class="noche-top"><button class="wa-back" onclick="${atras || "go('#/noche')"}" aria-label="Vissza">${ic("ChevronLeft")}</button><p class="t truncate">${esc(titulo)}</p></header>`;
 }
 function viewNoche(sub) {
   if (!tieneNoche()) { if (CONFIG.NOCHE_URL) nocheLanding(); else go("#/"); return; }
@@ -603,20 +603,20 @@ function viewNoche(sub) {
   if (parte === "plan") return noche21();
   const n = diaActual(); const inf = infusionDe(n); const au = audioDe(n); const hecha = !!nochesHechas()[n];
   const mods = [
-    ["ritual", "Clock", "El Ritual de los 20 Minutos", "Los 5 pasos antes de acostarte"],
-    ["infusiones", "Coffee", "Las 7 Infusiones de la Noche", "Una para cada día de la semana"],
-    ["audios", "Headphones", "Los 7 Audios para Dormir", "Pon play, cierra los ojos"],
-    ["cena", "Utensils", "La Cena que te Deja Dormir", "Qué cenar y a qué hora"],
-    ["plan", "CalendarDays", "El Plan de 21 Noches", "Una noche por cada día de tu jornada"]
+    ["ritual", "Clock", "A 20 perces rituálé", "Az 5 lépés lefekvés előtt"],
+    ["infusiones", "Coffee", "Az éjszaka 7 teája", "A hét minden napjára egy"],
+    ["audios", "Headphones", "A 7 elalvást segítő hanganyag", "Nyomd meg a lejátszást, csukd be a szemed"],
+    ["cena", "Utensils", "Vacsora a nyugodt alvásért", "Mit és mikor vacsorázz"],
+    ["plan", "CalendarDays", "A 21 éjszakás terv", "Minden programnapra egy éjszaka"]
   ];
   render(`<div class="screen noche-screen">
     ${nocheTop(NOCHE.nombre, "go('#/')")}
     <div class="noche-body">
-      <div class="noche-hero"><span class="moon">${LUNA}</span><p class="pre">${esc(NOCHE.semanas[n <= 7 ? 0 : n <= 14 ? 1 : 2] || "")}</p><h1>Esta noche · Noche ${n}</h1><p class="foco">${esc(NOCHE.focos[n - 1] || "")}</p></div>
+      <div class="noche-hero"><span class="moon">${LUNA}</span><p class="pre">${esc(NOCHE.semanas[n <= 7 ? 0 : n <= 14 ? 1 : 2] || "")}</p><h1>Ma este · ${n}. éjszaka</h1><p class="foco">${esc(NOCHE.focos[n - 1] || "")}</p></div>
       <div class="tonight">
-        <button class="tn-row" onclick="go('#/noche/infusiones')"><span class="emo">${inf.emoji}</span><span class="mid"><span class="l">Infusión de hoy · ${esc(inf.dia)}</span><span class="v">${esc(inf.nombre)}</span></span>${ic("ChevronRight", "chev")}</button>
-        <button class="tn-row" onclick="abrirAudio(${au.n})"><span class="emo">🎧</span><span class="mid"><span class="l">Audio de esta noche</span><span class="v">${au.n} · ${esc(au.titulo)}</span></span>${ic("ChevronRight", "chev")}</button>
-        <button class="tn-check ${hecha ? "on" : ""}" onclick="marcarNoche(${n})">${hecha ? ic("CircleCheck") + " Hice el ritual esta noche" : "Marcar: hice el ritual esta noche"}</button>
+        <button class="tn-row" onclick="go('#/noche/infusiones')"><span class="emo">${inf.emoji}</span><span class="mid"><span class="l">A mai tea · ${esc(inf.dia)}</span><span class="v">${esc(inf.nombre)}</span></span>${ic("ChevronRight", "chev")}</button>
+        <button class="tn-row" onclick="abrirAudio(${au.n})"><span class="emo">🎧</span><span class="mid"><span class="l">A ma esti hanganyag</span><span class="v">${au.n} · ${esc(au.titulo)}</span></span>${ic("ChevronRight", "chev")}</button>
+        <button class="tn-check ${hecha ? "on" : ""}" onclick="marcarNoche(${n})">${hecha ? ic("CircleCheck") + " Ma este megcsináltam a rituálét" : "Jelöld: ma este megcsináltam a rituálét"}</button>
       </div>
       <p class="intro-noche">${esc(NOCHE.intro)}</p>
       <div class="list-card">${mods.map(m => `<button class="list-row" onclick="go('#/noche/${m[0]}')">${ic(m[1], "lead")}<span class="t">${esc(m[2])}<small>${esc(m[3])}</small></span>${ic("ChevronRight", "chev")}</button>`).join("")}</div>
@@ -627,48 +627,48 @@ function viewNoche(sub) {
 function nocheLanding() {
   document.title = NOCHE.nombre;
   const mods = [
-    ["ritual", "El Ritual de los 20 Minutos", "Lo que haces antes de acostarte, paso a paso, para apagar el cortisol. Sin aparatos, sin gastar nada. Y una versión de 10 minutos para las noches en que llegas muerta."],
-    ["infusiones", "Las 7 Infusiones de la Noche", "Una para cada día de la semana: tilo, manzanilla con cedrón, melisa, pasionaria… Todo de tienda naturista, nada caro."],
-    ["audios", "Los Audios para Dormir", "Audios cortos con la voz de Claudia para escuchar en la cama y cortar la cabeza a mil."],
-    ["cena", "La Cena que te Deja Dormir", "Qué cenar y a qué hora para que la digestión no te despierte a las 3 de la mañana. Y qué hacer si igual te despiertas."],
-    ["plan", "El Plan de 21 Noches", "Una noche por cada día de tu jornada, para que el sueño acompañe al licuado de principio a fin."]
+    ["ritual", "A 20 perces rituálé", "Amit lefekvés előtt csinálsz, lépésről lépésre, hogy lekapcsold a kortizolt. Eszközök nélkül, egy forint kiadás nélkül. Plusz egy 10 perces változat azokra az estékre, amikor holtfáradt vagy."],
+    ["infusiones", "Az éjszaka 7 teája", "A hét minden napjára egy: hárs, kamilla citromfűvel, citromfű, golgotavirág… Minden kapható a bioboltban, semmi drága."],
+    ["audios", "Az elalvást segítő hanganyagok", "Rövid hanganyagok Klaudia hangjával, amiket az ágyban hallgathatsz, hogy elcsendesedjen a pörgő fejed."],
+    ["cena", "Vacsora a nyugodt alvásért", "Mit és mikor vacsorázz, hogy az emésztés ne ébresszen fel hajnali 3-kor. És mit tegyél, ha mégis felébredsz."],
+    ["plan", "A 21 éjszakás terv", "Minden programnapra egy éjszaka, hogy az alvás az elejétől a végéig együtt dolgozzon a turmixszal."]
   ];
   render(`<div class="screen noche-screen">
     ${nocheTop(NOCHE.nombre, "go('#/')")}
     <div class="noche-body nl">
-      <p class="nl-kicker">Solo para quienes ya empezaron El Truco de la Insulina</p>
-      <h1 class="nl-h1">Haces todo bien de día… <span>y lo pierdes de noche</span></h1>
-      <p class="nl-lead">Si te levantas hinchada aunque hayas comido bien, si te despiertas a las 3 de la mañana con la cabeza a mil o si a la tarde te comerías todo lo que encuentras, el problema no es lo que comes. <b>Es cómo duermes.</b></p>
-      <div class="nl-img"><img src="assets/noche/portada.jpg" alt="El Secreto de la Noche en la app"></div>
+      <p class="nl-kicker">Csak azoknak, akik már elkezdték Az Inzulintrükköt</p>
+      <h1 class="nl-h1">Napközben mindent jól csinálsz… <span>és éjjel elveszíted</span></h1>
+      <p class="nl-lead">Ha puffadtan ébredsz, pedig jól ettél, ha hajnali 3-kor pörgő fejjel felriadsz, vagy ha délután mindent megennél, ami a kezed ügyébe kerül, akkor nem azzal van a baj, amit eszel. <b>Hanem azzal, ahogy alszol.</b></p>
+      <div class="nl-img"><img src="assets/noche/portada.jpg" alt="Az Éjszaka Titka az alkalmazásban"></div>
 
-      <h2 class="nl-h2">Lo que pasa mientras duermes</h2>
-      <p class="nl-p">Durante el día el licuado le baja la insulina a tu cuerpo. Pero cuando duermes mal, tu cuerpo larga <b>cortisol</b>. Y el cortisol le ordena al hígado que tire azúcar a la sangre.</p>
-      <p class="nl-p">Resultado: te levantas con <b>la insulina alta antes de comer un solo bocado</b>. Es como destapar el desagüe de día y volver a taparlo de noche. Todos los días.</p>
-      <div class="nl-dato"><b>Cerca de un 20 %</b><span>es lo que puede bajar tu sensibilidad a la insulina después de <b>una sola noche</b> de sueño corto. Imagínate años de dormir mal.</span></div>
+      <h2 class="nl-h2">Mi történik, amíg alszol</h2>
+      <p class="nl-p">Napközben a turmix segít lejjebb vinni az inzulint. De ha rosszul alszol, a tested <b>kortizolt</b> termel. A kortizol pedig arra utasítja a májat, hogy cukrot engedjen a vérbe.</p>
+      <p class="nl-p">Az eredmény: úgy ébredsz, hogy <b>az inzulinod már magas, mielőtt egyetlen falatot ettél volna</b>. Olyan ez, mintha nappal kitisztítanád a lefolyót, éjjel pedig újra eldugítanád. Minden egyes nap.</p>
+      <div class="nl-dato"><b>Akár 20 %-kal</b><span>is csökkenhet az inzulinérzékenységed <b>egyetlen</b> rövid éjszaka után. Gondold el, mit tesz évekig tartó rossz alvás.</span></div>
       <div class="nl-msgs">
-        <div class="nl-msg">“Clau, hago todo bien y me levanto hinchada igual.”</div>
-        <div class="nl-msg">“Duermo seis horas y me despierto más cansada que cuando me acosté.”</div>
+        <div class="nl-msg">„Klau, mindent jól csinálok, és mégis puffadtan ébredek.”</div>
+        <div class="nl-msg">„Hat órát alszom, és fáradtabban kelek fel, mint ahogy lefeküdtem.”</div>
       </div>
-      <p class="nl-big">No es la edad. No es falta de voluntad. <span>Es cortisol.</span></p>
-      <p class="nl-p">Y se arregla sin pastillas y sin dormir diez horas: apagando el cortisol en los <b>últimos 20 minutos del día</b>. Cuando el cortisol baja, tu cuerpo entra en modo reparación: la insulina baja, usa la grasa guardada como energía y te despiertas <b>más liviana</b>.</p>
+      <p class="nl-big">Nem a korod. Nem az akaraterő hiánya. <span>Hanem a kortizol.</span></p>
+      <p class="nl-p">És rendbe lehet hozni anélkül, hogy tíz órát kellene aludnod: ha a <b>nap utolsó 20 percében</b> lekapcsolod a kortizolt. Amikor a kortizol lemegy, a tested regeneráló üzemmódba vált: az inzulin csökken, a tested a tartalékait használja energiának, és <b>könnyebbnek érzed magad</b> ébredéskor.</p>
 
-      <h2 class="nl-h2">Qué tienes adentro</h2>
+      <h2 class="nl-h2">Mit kapsz</h2>
       ${mods.map((m, i) => `<div class="nl-mod"><img src="assets/noche/${m[0]}.jpg" alt=""><div class="mid"><p class="n">${i + 1}</p><p class="t">${esc(m[1])}</p><p class="d">${esc(m[2])}</p></div></div>`).join("")}
-      <p class="nl-p" style="text-align:center">Todo adentro de esta app, <b>al lado de tu jornada</b>. Lo activas hoy y esta misma noche haces el primer ritual.</p>
+      <p class="nl-p" style="text-align:center">Minden ebben az alkalmazásban, <b>a programod mellett</b>. Ma aktiválod, és már ma este elvégzed az első rituálét.</p>
 
       <div class="nl-precio">
-        <p class="pre">¿Cuánto vale despertarte deshinchada y con la insulina baja antes del desayuno?</p>
-        <p class="ancla">Valor: <s>${esc(CONFIG.NOCHE_ANCLA)}</s></p>
-        <p class="hoy">Hoy, dentro de la app</p>
+        <p class="pre">Mennyit ér, hogy puffadás nélkül, alacsony inzulinnal ébredj már reggeli előtt?</p>
+        <p class="ancla">Érték: <s>${esc(CONFIG.NOCHE_ANCLA)}</s></p>
+        <p class="hoy">Ma, az alkalmazáson belül</p>
         <p class="precio">${esc(CONFIG.NOCHE_PRECIO)}</p>
-        <p class="once">Pago único · sin cuotas ni suscripción · tuyo para siempre</p>
+        <p class="once">Egyszeri fizetés · nincs részlet, nincs előfizetés · örökre a tiéd</p>
       </div>
-      <div class="nl-gar">${ic("ShieldCheck")}<div><p class="t">Garantía de 30 días</p><p class="d">Si no duermes mejor y no te despiertas más liviana, nos escribes y te devolvemos cada peso. Sin preguntas.</p></div></div>
-      <ul class="nl-bullets">${["Acceso al instante, en esta misma app", "Entras con el mismo correo de siempre", "Sin aparatos, sin pastillas, ingredientes de tienda naturista"].map(b => `<li>${ic("Check")} ${esc(b)}</li>`).join("")}</ul>
-      <p class="nl-final">Puedes seguir haciendo todo bien de día y perdiéndolo de noche… o hacer que <b>tu cuerpo trabaje para ti también mientras duermes</b>.</p>
-      <p class="nl-ya">¿Ya lo compraste? <button onclick="accActualizar()">Actualizar mis compras</button></p>
+      <div class="nl-gar">${ic("ShieldCheck")}<div><p class="t">30 napos garancia</p><p class="d">Ha nem alszol jobban, és nem ébredsz könnyebbnek, írj nekünk, és visszaadjuk a pénzed. Kérdések nélkül.</p></div></div>
+      <ul class="nl-bullets">${["Azonnali hozzáférés, ugyanebben az alkalmazásban", "Ugyanazzal az e-mail-címmel lépsz be", "Eszközök nélkül, bioboltban kapható hozzávalókkal"].map(b => `<li>${ic("Check")} ${esc(b)}</li>`).join("")}</ul>
+      <p class="nl-final">Csinálhatod továbbra is jól napközben, hogy aztán éjjel elveszítsd… vagy elérheted, hogy <b>a tested alvás közben is neked dolgozzon</b>.</p>
+      <p class="nl-ya">Már megvetted? <button onclick="accActualizar()">Vásárlásaim frissítése</button></p>
     </div>
-    <div class="cta-bar"><button class="cta-gold" onclick="comprarNoche()">${LUNA}<span>AGREGAR EL SECRETO DE LA NOCHE A MI PLAN · ${esc(CONFIG.NOCHE_PRECIO)}</span></button></div>
+    <div class="cta-bar"><button class="cta-gold" onclick="comprarNoche()">${LUNA}<span>HOZZÁADOM AZ ÉJSZAKA TITKÁT A PROGRAMOMHOZ · ${esc(CONFIG.NOCHE_PRECIO)}</span></button></div>
   </div>`);
 }
 window.comprarNoche = () => {
@@ -688,14 +688,14 @@ function nocheRitual() {
 }
 function nocheInfusiones() {
   const hoy = DIAS_SEMANA[new Date().getDay()];
-  render(`<div class="screen noche-screen">${nocheTop("Las 7 Infusiones de la Noche")}
+  render(`<div class="screen noche-screen">${nocheTop("Az éjszaka 7 teája")}
     <div class="noche-body">
-      <p class="lead-noche">Una para cada día de la semana. Todo se consigue en la tienda naturista o en el súper. Tómala tibia, sin azúcar, 30 minutos antes de acostarte.</p>
+      <p class="lead-noche">A hét minden napjára egy. Mindent megtalálsz a bioboltban vagy a szupermarketben. Langyosan, cukor nélkül idd, 30 perccel lefekvés előtt.</p>
       ${NOCHE.infusiones.map(x => `<div class="infu ${x.dia === hoy ? "hoy" : ""}">
-        <div class="head"><span class="emo">${x.emoji}</span><div><p class="dia">${esc(x.dia)}${x.dia === hoy ? ` <b>HOY</b>` : ""}</p><p class="n">${esc(x.nombre)}</p></div></div>
+        <div class="head"><span class="emo">${x.emoji}</span><div><p class="dia">${esc(x.dia)}${x.dia === hoy ? ` <b>MA</b>` : ""}</p><p class="n">${esc(x.nombre)}</p></div></div>
         <p class="para">${esc(x.para)}</p>
-        <p class="lbl">Ingredientes</p><ul>${x.ingredientes.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
-        <p class="lbl">Cómo se prepara</p><p class="d">${esc(x.prep)}</p>
+        <p class="lbl">Hozzávalók</p><ul>${x.ingredientes.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+        <p class="lbl">Elkészítés</p><p class="d">${esc(x.prep)}</p>
         <p class="warn">⚠️ ${esc(x.cuidado)}</p><p class="donde">🛒 ${esc(x.donde)}</p>
       </div>`).join("")}
     </div></div>`);
@@ -705,15 +705,15 @@ let audioAbierto = null;
 window.abrirAudio = n => { audioAbierto = n; go("#/noche/audios"); setTimeout(() => document.getElementById("au-" + n)?.scrollIntoView({ block: "start", behavior: "smooth" }), 250); };
 window.verGuion = n => { const el = document.getElementById("gu-" + n); if (el) el.hidden = !el.hidden; };
 function nocheAudios() {
-  const src = n => `audios/noche/audio-${pad2(n)}.mp3`;
-  render(`<div class="screen noche-screen">${nocheTop("Los 7 Audios para Dormir")}
+  const src = n => `audios/noche-hu/audio-${pad2(n)}.mp3`;   // HU: carpeta propia (los mp3 de audios/noche/ están en español); si falta el archivo se muestra el texto
+  render(`<div class="screen noche-screen">${nocheTop("A 7 elalvást segítő hanganyag")}
     <div class="noche-body">
-      <p class="lead-noche">Audios cortos con la voz de Claudia para cortar la cabeza a mil. Acuéstate, apaga la luz, pon play y cierra los ojos. Si te duermes en el medio, funcionó.</p>
+      <p class="lead-noche">Rövid hanganyagok Klaudia hangjával, hogy elcsendesedjen a pörgő fejed. Feküdj le, kapcsold le a villanyt, nyomd meg a lejátszást, és csukd be a szemed. Ha közben elalszol, működött.</p>
       ${NOCHE.audios.map(a => `<div class="audio-card ${audioAbierto === a.n ? "on" : ""}" id="au-${a.n}">
         <div class="head"><span class="num">${a.n}</span><div class="mid"><p class="t">${esc(a.titulo)}</p><p class="s">${esc(a.para)}</p></div></div>
         <audio controls preload="none" src="${src(a.n)}" data-n="${a.n}"></audio>
-        <p class="sin-audio" hidden>El audio estará disponible muy pronto. Mientras tanto, puedes leer el texto despacio.</p>
-        <button class="ver-guion" onclick="verGuion(${a.n})">Ver el texto del audio</button>
+        <p class="sin-audio" hidden>A hanganyag hamarosan elérhető lesz. Addig lassan, nyugodtan olvasd el a szövegét.</p>
+        <button class="ver-guion" onclick="verGuion(${a.n})">A hanganyag szövege</button>
         <div class="guion" id="gu-${a.n}" hidden>${esc(a.guion).replace(/\n/g, "<br>")}</div>
       </div>`).join("")}
     </div></div>`);
@@ -731,21 +731,21 @@ function nocheCena() {
     <div class="noche-body">
       <p class="lead-noche">${esc(C.bajada)}</p>
       <div class="cuando">${ic("Clock")} ${esc(C.horario)}</div>
-      <p class="sec-eyebrow">Los 3 errores de la cena</p>
+      <p class="sec-eyebrow">A vacsora 3 hibája</p>
       ${C.errores.map((e, i) => `<div class="paso"><span class="num rojo">${i + 1}</span><div class="mid"><p class="t">${esc(e.t)}</p><p class="d">${esc(e.d)}</p></div></div>`).join("")}
-      <div class="regla-box" style="margin:1rem 0"><p class="t">El orden del plato, también de noche</p><p class="d" style="font-size:14px;line-height:1.5;margin-top:.4rem">${esc(C.plato)}</p></div>
-      <p class="sec-eyebrow">10 cenas que ayudan a dormir</p>
+      <div class="regla-box" style="margin:1rem 0"><p class="t">A tányérsorrend este is számít</p><p class="d" style="font-size:14px;line-height:1.5;margin-top:.4rem">${esc(C.plato)}</p></div>
+      <p class="sec-eyebrow">10 vacsora, ami segít aludni</p>
       <div class="cenas">${C.platos.map((x, i) => `<div class="cena"><span class="n">${i + 1}</span><div><p class="t">${esc(x.n)}</p><p class="d">${esc(x.p)}</p></div></div>`).join("")}</div>
       <div class="corto"><p class="t">${esc(C.despertar.titulo)}</p><ol>${C.despertar.pasos.map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>
     </div></div>`);
 }
 function noche21() {
   const hoy = diaActual(); const h = nochesHechas(); const cuantas = Object.keys(h).length;
-  const fila = (s) => Array.from({ length: 7 }, (_, i) => s * 7 + i + 1).map(n => `<button class="moon-day ${h[n] ? "done" : ""} ${n === hoy ? "today" : ""} ${n > hoy ? "futura" : ""}" onclick="detalleNoche(${n})"><span>${n}</span>${n === hoy ? "<i>HOY</i>" : ""}</button>`).join("");
-  render(`<div class="screen noche-screen">${nocheTop("El Plan de 21 Noches")}
+  const fila = (s) => Array.from({ length: 7 }, (_, i) => s * 7 + i + 1).map(n => `<button class="moon-day ${h[n] ? "done" : ""} ${n === hoy ? "today" : ""} ${n > hoy ? "futura" : ""}" onclick="detalleNoche(${n})"><span>${n}</span>${n === hoy ? "<i>MA</i>" : ""}</button>`).join("");
+  render(`<div class="screen noche-screen">${nocheTop("A 21 éjszakás terv")}
     <div class="noche-body">
-      <p class="lead-noche">Una noche por cada día de tu jornada, para que el sueño acompañe al licuado de principio a fin. Toca una noche para ver qué te toca.</p>
-      <div class="progress" style="margin:.5rem 0 1.25rem"><div class="track"><i class="fill" style="width:${Math.round(cuantas / 21 * 100)}%"></i></div><span class="n">${cuantas} de 21</span></div>
+      <p class="lead-noche">Minden programnapra egy éjszaka, hogy az alvás az elejétől a végéig együtt dolgozzon a turmixszal. Koppints egy éjszakára, és megnézheted, mi a feladat.</p>
+      <div class="progress" style="margin:.5rem 0 1.25rem"><div class="track"><i class="fill" style="width:${Math.round(cuantas / 21 * 100)}%"></i></div><span class="n">${cuantas} / 21</span></div>
       ${[0, 1, 2].map(s => `<p class="sec-eyebrow">${esc(NOCHE.semanas[s])}</p><div class="moon-row">${fila(s)}</div>`).join("")}
       <div id="det-noche"></div>
     </div></div>`);
@@ -754,9 +754,9 @@ function noche21() {
 window.detalleNoche = n => {
   const el = document.getElementById("det-noche"); if (!el) return;
   const inf = infusionDe(n), au = audioDe(n), hecha = !!nochesHechas()[n];
-  el.innerHTML = `<div class="det"><p class="t">Noche ${n}${n === diaActual() ? " · Hoy" : ""}</p><p class="d">${esc(NOCHE.focos[n - 1] || "")}</p>
-    <p class="d">${inf.emoji} ${esc(inf.nombre)} &nbsp;·&nbsp; 🎧 Audio ${au.n}: ${esc(au.titulo)}</p>
-    ${n <= diaActual() ? `<button class="tn-check ${hecha ? "on" : ""}" onclick="marcarNoche(${n})">${hecha ? ic("CircleCheck") + " Hecha" : "Marcar como hecha"}</button>` : ""}</div>`;
+  el.innerHTML = `<div class="det"><p class="t">${n}. éjszaka${n === diaActual() ? " · Ma" : ""}</p><p class="d">${esc(NOCHE.focos[n - 1] || "")}</p>
+    <p class="d">${inf.emoji} ${esc(inf.nombre)} &nbsp;·&nbsp; 🎧 ${au.n}. hanganyag: ${esc(au.titulo)}</p>
+    ${n <= diaActual() ? `<button class="tn-check ${hecha ? "on" : ""}" onclick="marcarNoche(${n})">${hecha ? ic("CircleCheck") + " Kész" : "Megjelölöm késznek"}</button>` : ""}</div>`;
 };
 
 /* ---------- REGALOS ---------- */
@@ -764,21 +764,21 @@ let ui = { matAbierto: false, grupos: {} };
 function viewRegalos() {
   const premium = esPremium();
   const grupo = (id, label, icono, lista) => `<div class="group ${ui.grupos[id] ? "open" : ""}">
-      <button class="group-head" onclick="toggleGrupo('${id}')"><span class="ic">${ic(icono)}</span><span class="mid"><span class="t">${esc(label)}</span><span class="s">${lista.length} materiales · toca para ver</span></span>${ic("ChevronDown", "chev")}</button>
+      <button class="group-head" onclick="toggleGrupo('${id}')"><span class="ic">${ic(icono)}</span><span class="mid"><span class="t">${esc(label)}</span><span class="s">${lista.length} anyag · koppints a megnyitáshoz</span></span>${ic("ChevronDown", "chev")}</button>
       ${ui.grupos[id] ? `<div class="group-body">${lista.map(m => `<button class="mat-item" onclick="abrirHtml('${m.archivo}', '${esc(m.titulo).replace(/'/g, "\\'")}')"><span class="dot">${ic("ChevronRight")}</span><span class="t truncate">${esc(m.titulo)}</span>${ic("Download", "end")}</button>`).join("")}</div>` : ""}
     </div>`;
   render(`<div class="screen">
-    ${topbarSimple("Regalos")}
+    ${topbarSimple("Ajándékok")}
     <div class="regalos-body">
-      <p class="intro">Tus bonus para descargar y usar cuando quieras.</p>
-      <p class="sec-eyebrow">Para descargar</p>
+      <p class="intro">A bónuszaid: töltsd le és használd őket, amikor csak szeretnéd.</p>
+      <p class="sec-eyebrow">Letölthető</p>
       <div class="stack">${REGALOS.map(r => `<a class="gift-card" href="${r.archivo}" target="_blank" rel="noopener"><span class="ic">${ic("FileText")}</span><span class="mid"><span class="t">${esc(r.titulo)}</span><span class="s">${esc(r.desc)}</span></span><span class="end">${ic("Download")}</span></a>`).join("")}</div>
       ${premium ? `
-      <button class="club-mat ${ui.matAbierto ? "open" : ""}" onclick="toggleMat()"><span class="ic">${ic("FolderOpen")}</span><span class="mid"><span class="t">${ic("Sparkles")} Materiales exclusivos del Club</span><span class="s">${ui.matAbierto ? "Toca para cerrar" : "Toca aquí para ver"}</span></span>${ic("ChevronDown", "chev")}</button>
+      <button class="club-mat ${ui.matAbierto ? "open" : ""}" onclick="toggleMat()"><span class="ic">${ic("FolderOpen")}</span><span class="mid"><span class="t">${ic("Sparkles")} A Klub exkluzív anyagai</span><span class="s">${ui.matAbierto ? "Koppints a bezáráshoz" : "Koppints ide a megnyitáshoz"}</span></span>${ic("ChevronDown", "chev")}</button>
       ${ui.matAbierto ? `<div class="stack" style="margin-top:.75rem">
-        ${grupo("prot", "Protocolos para imprevistos", "Umbrella", PROTOCOLOS)}
-        ${grupo("rec", "Recetas exclusivas Poderosas", "GlassWater", RECETAS)}
-        ${grupo("rit", "Rituales de 7 minutos", "Flower2", RITUALES)}
+        ${grupo("prot", "Protokollok váratlan helyzetekre", "Umbrella", PROTOCOLOS)}
+        ${grupo("rec", "Exkluzív receptek", "GlassWater", RECETAS)}
+        ${grupo("rit", "7 perces rituálék", "Flower2", RITUALES)}
       </div>` : ""}` : ""}
     </div>
   </div>`);
@@ -789,28 +789,28 @@ window.toggleGrupo = id => { ui.grupos[id] = !ui.grupos[id]; viewRegalos(); };
 /* ---------- CLUB (página de oferta del upsell) ---------- */
 function viewClub() {
   const v = CONFIG.CLUB_VSL_URL; const esMp4 = /\.(mp4|webm|m4v)(\?|$)/i.test(v);
-  const video = !v ? `<div class="placeholder">${ic("Play")}<span>Video de presentación<br>(pendiente de cargar)</span></div>`
-    : esMp4 ? `<video src="${esc(v)}" playsinline controls></video>` : `<iframe src="${esc(v)}" title="Video" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  const video = !v ? `<div class="placeholder">${ic("Play")}<span>Bemutatkozó videó<br>(feltöltés alatt)</span></div>`
+    : esMp4 ? `<video src="${esc(v)}" playsinline controls></video>` : `<iframe src="${esc(v)}" title="Videó" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
   const feats = [
-    { icon: ic("Gauge"), t: "Protocolos para imprevistos", s: "Fiesta, viaje, esos días del mes, pereza: listos para usar." },
-    { icon: WA(""), t: `${CONFIG.DRA} personal en WhatsApp`, s: "Acompañamiento cercano, nunca sola." },
-    { icon: ic("Scale"), t: "Mi evolución", s: "Foto, peso y cómo te sientes, día a día." }
+    { icon: ic("Gauge"), t: "Protokollok váratlan helyzetekre", s: "Buli, utazás, a hónap nehéz napjai, lustaság: használatra készen." },
+    { icon: WA(""), t: `Személyes ${CONFIG.DRA} a WhatsAppon`, s: "Közeli támogatás, sosem vagy egyedül." },
+    { icon: ic("Scale"), t: "Fejlődésem", s: "Fotó, testsúly és a közérzeted, napról napra." }
   ];
   render(`<div class="screen">
     ${topbarSimple(CONFIG.DRA)}
     <div class="club-body">
-      <div class="club-hero"><div class="wa">${WA("")}</div><h1>${esc(CONFIG.DRA)} en WhatsApp</h1><p>${esc(CONFIG.PROGRAMA)} te muestra el camino; la ${esc(CONFIG.DRA)} lo recorre contigo por WhatsApp.</p></div>
+      <div class="club-hero"><div class="wa">${WA("")}</div><h1>${esc(CONFIG.DRA)} a WhatsAppon</h1><p>${esc(CONFIG.PROGRAMA)} megmutatja az utat, a ${esc(CONFIG.DRA)} pedig végigkísér rajta a WhatsAppon.</p></div>
       <div class="video-card"><div class="ratio ${CONFIG.CLUB_VSL_VERTICAL ? "vertical" : ""}">${video}</div></div>
-      <p class="video-note">${ic("Play")} Mira el video antes de decidir</p>
+      <p class="video-note">${ic("Play")} Nézd meg a videót, mielőtt döntesz</p>
       <div class="features">${feats.map(f => `<div class="feature"><span class="ic">${f.icon}</span><div><p class="t">${esc(f.t)}</p><p class="s">${esc(f.s)}</p></div></div>`).join("")}</div>
-      <div class="price-card"><p class="pre">Acceso completo</p><p class="price">${esc(CONFIG.CLUB_PRECIO)}</p><p class="once">pago único</p><p class="desc">${esc(CONFIG.DRA)} durante los 21 días + protocolos y materiales para siempre.</p><p class="gar">${ic("ShieldCheck")} Garantía incondicional de 7 días</p></div>
-      <ul class="bullets">${["Acceso inmediato después del pago", "Sin mensualidad, sin sorpresas", "Entras con el mismo correo"].map(b => `<li>${ic("Check")} ${esc(b)}</li>`).join("")}</ul>
+      <div class="price-card"><p class="pre">Teljes hozzáférés</p><p class="price">${esc(CONFIG.CLUB_PRECIO)}</p><p class="once">egyszeri fizetés</p><p class="desc">${esc(CONFIG.DRA)} a 21 nap alatt + protokollok és anyagok örökre.</p><p class="gar">${ic("ShieldCheck")} 7 napos feltétel nélküli garancia</p></div>
+      <ul class="bullets">${["Azonnali hozzáférés fizetés után", "Nincs havidíj, nincsenek meglepetések", "Ugyanazzal az e-mail-címmel lépsz be"].map(b => `<li>${ic("Check")} ${esc(b)}</li>`).join("")}</ul>
     </div>
-    <div class="cta-bar"><button class="cta-gold" onclick="irClub()">${WA("wa")}<span>Quiero tener a la ${esc(CONFIG.DRA)} en mi WhatsApp</span></button></div>
+    <div class="cta-bar"><button class="cta-gold" onclick="irClub()">${WA("wa")}<span>Kérem a ${esc(CONFIG.DRA)}t a WhatsAppomra</span></button></div>
   </div>`);
 }
 window.irClub = () => {
-  if (!CONFIG.CLUB_URL) { toast("El checkout del Club todavía no está configurado.", "info"); return; }
+  if (!CONFIG.CLUB_URL) { toast("A Klub fizetési oldala még nincs beállítva.", "info"); return; }
   const email = state.cuenta?.email ? (CONFIG.CLUB_URL.includes("?") ? "&" : "?") + "e=" + encodeURIComponent(state.cuenta.email) : "";
   window.open(conAtrib(CONFIG.CLUB_URL + email), "_blank", "noopener");
 };
@@ -818,37 +818,37 @@ window.irClub = () => {
 /* ---------- MI CUENTA ---------- */
 function viewPerfil() {
   const c = state.cuenta || {}; const premium = esPremium();
-  const nombre = (c.email || "Tú").split("@")[0];
+  const nombre = (c.email || "Te").split("@")[0];
   render(`<div class="screen">
-    ${topbarSimple("Mi cuenta")}
+    ${topbarSimple("Fiókom")}
     <div class="perfil-body">
-      <div class="me-card">${wb(56)}<div class="mid"><p class="name truncate">${esc(nombre)}</p><p class="mail truncate">${esc(c.email || "")}</p><span class="badge ${premium ? "gold" : "verde"}">${premium ? ic("Crown") : ""}${premium ? "Miembro del Club" : "Acceso estándar"}</span></div></div>
+      <div class="me-card">${wb(56)}<div class="mid"><p class="name truncate">${esc(nombre)}</p><p class="mail truncate">${esc(c.email || "")}</p><span class="badge ${premium ? "gold" : "verde"}">${premium ? ic("Crown") : ""}${premium ? "Klubtag" : "Alap hozzáférés"}</span></div></div>
       <div class="list-card">
-        ${tieneDieta() ? `<button class="list-row" onclick="go('#/dieta')">${ic("Utensils", "lead")}<span class="t">${esc(DIETA.nombre)}<small>Tus 21 días de almuerzos y cenas</small></span>${ic("ChevronRight", "chev")}</button>` : ""}
-        ${mostrarInstalar() ? `<button class="list-row" onclick="instalarApp()">${ic("Download", "lead")}<span class="t">Descargar la app en mi celular<small>Te queda el ícono junto a tus apps</small></span>${ic("ChevronRight", "chev")}</button>` : ""}
-        <button class="list-row" onclick="accActualizar()">${ic("RefreshCw", "lead")}<span class="t">Actualizar mis compras<small>Si compraste el Club o la Dieta Anti-Insulina, toca aquí</small></span>${ic("ChevronRight", "chev")}</button>
-        ${!premium ? `<button class="list-row" onclick="go('#/club')">${ic("Crown", "lead")}<span class="t">Conocer el Club Premium</span>${ic("ChevronRight", "chev")}</button>` : ""}
+        ${tieneDieta() ? `<button class="list-row" onclick="go('#/dieta')">${ic("Utensils", "lead")}<span class="t">${esc(DIETA.nombre)}<small>21 napnyi ebéded és vacsorád</small></span>${ic("ChevronRight", "chev")}</button>` : ""}
+        ${mostrarInstalar() ? `<button class="list-row" onclick="instalarApp()">${ic("Download", "lead")}<span class="t">Az alkalmazás letöltése a telefonomra<small>Ott lesz az ikonja a többi alkalmazásod mellett</small></span>${ic("ChevronRight", "chev")}</button>` : ""}
+        <button class="list-row" onclick="accActualizar()">${ic("RefreshCw", "lead")}<span class="t">Vásárlásaim frissítése<small>Ha újabb vásárlásod volt, koppints ide</small></span>${ic("ChevronRight", "chev")}</button>
+        ${!premium && CONFIG.CLUB_URL ? `<button class="list-row" onclick="go('#/club')">${ic("Crown", "lead")}<span class="t">A Prémium Klub megismerése</span>${ic("ChevronRight", "chev")}</button>` : ""}
       </div>
-      ${c.verificado === false && accesoActivo() ? `<div class="notice">Tu correo todavía no está verificado. Si ya compraste, toca “Actualizar mis compras”.</div>` : ""}
-      ${!accesoActivo() ? `<div class="test-box"><p class="t">${ic("FlaskConical")} Modo de prueba — ver como…</p><div class="grid">
-        <button class="opt ${!premium ? "on-verde" : ""}" onclick="pruebaPlan(false)">Acceso estándar</button>
-        <button class="opt ${premium ? "on-gold" : ""}" onclick="pruebaPlan(true)">Premium</button>
-        <button class="opt ${state.pruebaDieta ? "on-gold" : ""}" onclick="pruebaDieta()">${state.pruebaDieta ? "Con la Dieta ✓" : "Sin la Dieta"}</button><button class="opt ${state.pruebaNoche ? "on-gold" : ""}" onclick="pruebaNoche()">${state.pruebaNoche ? "Con la Noche ✓" : "Sin la Noche"}</button></div></div>` : ""}
-      <div style="margin-top:1.5rem"><button class="btn outline lg full" onclick="accSalir()">${ic("LogOut")} Salir</button></div>
+      ${c.verificado === false && accesoActivo() ? `<div class="notice">Az e-mail-címed még nincs ellenőrizve. Ha már vásároltál, koppints a „Vásárlásaim frissítése” gombra.</div>` : ""}
+      ${!accesoActivo() && CONFIG.CLUB_URL ? `<div class="test-box"><p class="t">${ic("FlaskConical")} Tesztmód – megtekintés mint…</p><div class="grid">
+        <button class="opt ${!premium ? "on-verde" : ""}" onclick="pruebaPlan(false)">Alap hozzáférés</button>
+        <button class="opt ${premium ? "on-gold" : ""}" onclick="pruebaPlan(true)">Prémium</button>
+        <button class="opt ${state.pruebaDieta ? "on-gold" : ""}" onclick="pruebaDieta()">${state.pruebaDieta ? "Étrenddel ✓" : "Étrend nélkül"}</button><button class="opt ${state.pruebaNoche ? "on-gold" : ""}" onclick="pruebaNoche()">${state.pruebaNoche ? "Éjszakával ✓" : "Éjszaka nélkül"}</button></div></div>` : ""}
+      <div style="margin-top:1.5rem"><button class="btn outline lg full" onclick="accSalir()">${ic("LogOut")} Kilépés</button></div>
       <p class="version">${esc(CONFIG.MARCA)} · ${esc(CONFIG.VERSION)}</p>
     </div>
   </div>`);
 }
-window.pruebaNoche = () => { state.pruebaNoche = !state.pruebaNoche; save(); toast(state.pruebaNoche ? "Ahora tienes El Secreto de la Noche 🌙" : "Ahora no tienes El Secreto de la Noche"); viewPerfil(); };
-window.pruebaDieta = () => { state.pruebaDieta = !state.pruebaDieta; save(); toast(state.pruebaDieta ? "Ahora tienes La Dieta Anti-Insulina 🍽️" : "Ahora no tienes la Dieta"); viewPerfil(); };
-window.pruebaPlan = (premium) => { state.pruebaPremium = premium; save(); toast(premium ? "Ahora eres Miembro del Club 💛" : "Ahora estás en el acceso estándar"); viewPerfil(); };
+window.pruebaNoche = () => { state.pruebaNoche = !state.pruebaNoche; save(); toast(state.pruebaNoche ? "Most már megvan Az Éjszaka Titka 🌙" : "Most nincs meg Az Éjszaka Titka"); viewPerfil(); };
+window.pruebaDieta = () => { state.pruebaDieta = !state.pruebaDieta; save(); toast(state.pruebaDieta ? "Most már megvan az Inzulinbarát Étrend 🍽️" : "Most nincs meg az Étrend"); viewPerfil(); };
+window.pruebaPlan = (premium) => { state.pruebaPremium = premium; save(); toast(premium ? "Most már Klubtag vagy 💛" : "Most alap hozzáférésed van"); viewPerfil(); };
 
 /* ---------- Instalar la app en el celular (ícono en la pantalla de inicio) ---------- */
 // Android/Chrome: botón propio con el aviso nativo (beforeinstallprompt). iPhone: Apple no lo permite, mostramos los 3 pasos de Safari.
 // Dentro de Instagram/Facebook/TikTok/etc. no se puede instalar: avisamos y damos el link para abrirlo en el navegador.
 let avisoInstalar = null;
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); avisoInstalar = e; if (location.hash === "" || location.hash === "#/") { if (state.cuenta) viewHome(); } });
-window.addEventListener("appinstalled", () => { state.instalada = true; save(); avisoInstalar = null; toast("¡Listo! Ya tienes la app en tu celular 💛"); if (state.cuenta && (location.hash === "" || location.hash === "#/")) viewHome(); });
+window.addEventListener("appinstalled", () => { state.instalada = true; save(); avisoInstalar = null; toast("Kész! Már ott az alkalmazás a telefonodon 💛"); if (state.cuenta && (location.hash === "" || location.hash === "#/")) viewHome(); });
 const UA = navigator.userAgent || "";
 const enApp = () => window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
 const esIOS = () => !/Android/i.test(UA) && (/iPhone|iPad|iPod/i.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
@@ -859,8 +859,8 @@ function navegadorInterno() {
   if (/musical_ly|BytedanceWebview|TikTok/i.test(UA)) return "TikTok";
   if (/WhatsApp/i.test(UA)) return "WhatsApp";
   if (/Line\//i.test(UA)) return "Line";
-  if (/GSA\//i.test(UA)) return "la app de Google";
-  if (esAndroid() && /; wv\)/.test(UA)) return "esta app";
+  if (/GSA\//i.test(UA)) return "a Google alkalmazás";
+  if (esAndroid() && /; wv\)/.test(UA)) return "ez az alkalmazás";
   return "";
 }
 const mostrarInstalar = () => !enApp() && !state.instalada;
@@ -872,33 +872,33 @@ function cardInstalar() {
   if (state.instalarOculto && Date.now() - state.instalarOculto < 3 * 864e5) return "";   // "Ahora no": vuelve a aparecer a los 3 días
   return `<div class="install-card">
     <div class="ic">${ic("Download", "", 2)}</div>
-    <div class="mid"><p class="t">Descarga la app en tu celular</p><p class="s">Te queda el ícono junto a tus otras apps y entras directo, sin buscar el link.</p></div>
-    <div class="acciones"><button class="btn gold sm" onclick="instalarApp()">📲 Descargar</button><button class="btn ghost sm" onclick="ocultarInstalar()">Ahora no</button></div>
+    <div class="mid"><p class="t">Töltsd le az alkalmazást a telefonodra</p><p class="s">Ott lesz az ikonja a többi alkalmazásod mellett, és egyből beléphetsz, nem kell a linket keresgélned.</p></div>
+    <div class="acciones"><button class="btn gold sm" onclick="instalarApp()">📲 Letöltés</button><button class="btn ghost sm" onclick="ocultarInstalar()">Most nem</button></div>
   </div>`;
 }
 window.ocultarInstalar = () => { state.instalarOculto = Date.now(); save(); viewHome(); };
 const paso = (n, icono, txt) => `<div class="paso"><span class="n">${n}</span><span class="txt">${txt}</span>${icono ? `<span class="pic">${icono}</span>` : ""}</div>`;
 window.instalarApp = async () => {
-  if (enApp()) { toast("Ya estás usando la app 💛"); return; }
+  if (enApp()) { toast("Már az alkalmazást használod 💛"); return; }
   const interno = navegadorInterno();
   const link = location.origin + location.pathname + (state.cuenta?.email ? "?e=" + encodeURIComponent(state.cuenta.email) : "");
   if (interno) {
-    const chrome = esAndroid() ? `<a class="btn gold lg full" href="intent://${location.host}${location.pathname}${state.cuenta?.email ? "?e=" + encodeURIComponent(state.cuenta.email) : ""}#Intent;scheme=https;package=com.android.chrome;end">Abrir en Chrome</a>` : "";
+    const chrome = esAndroid() ? `<a class="btn gold lg full" href="intent://${location.host}${location.pathname}${state.cuenta?.email ? "?e=" + encodeURIComponent(state.cuenta.email) : ""}#Intent;scheme=https;package=com.android.chrome;end">Megnyitás Chrome-ban</a>` : "";
     abrirHoja(`<div class="install-sheet">
-      <p class="lead">Estás viendo la app dentro de <b>${esc(interno)}</b>, y desde ahí no se puede descargar. Ábrela en ${esIOS() ? "<b>Safari</b>" : "<b>Chrome</b>"}:</p>
+      <p class="lead">Az alkalmazást most itt nézed: <b>${esc(interno)}</b>, innen nem lehet letölteni. Nyisd meg ${esIOS() ? "a <b>Safari</b>" : "a <b>Chrome</b>"} böngészőben:</p>
       ${chrome}
-      ${paso(1, SVG_MENU, `Toca los <b>tres puntitos</b> (arriba o abajo, a la derecha).`)}
-      ${paso(2, "", `Elige <b>“Abrir en el navegador”</b>${esIOS() ? " o <b>“Abrir en Safari”</b>" : " o <b>“Abrir en Chrome”</b>"}.`)}
-      ${paso(3, "", `Ahí toca de nuevo <b>📲 Descargar la app</b>.`)}
-      <p class="o">¿No aparece esa opción? Copia el link y pégalo en ${esIOS() ? "Safari" : "Chrome"}:</p>
-      <button class="btn outline lg full" onclick="copiarLinkApp('${esc(link)}')">${ic("FileText")} Copiar el link de la app</button>
-    </div>`, "Descargar la app");
+      ${paso(1, SVG_MENU, `Koppints a <b>három pöttyre</b> (fent vagy lent, jobb oldalt).`)}
+      ${paso(2, "", `Válaszd a <b>„Megnyitás böngészőben”</b>${esIOS() ? " vagy a <b>„Megnyitás Safariban”</b>" : " vagy a <b>„Megnyitás Chrome-ban”</b>"} lehetőséget.`)}
+      ${paso(3, "", `Ott koppints újra a <b>📲 Letöltés</b> gombra.`)}
+      <p class="o">Nem látod ezt a lehetőséget? Másold ki a linket, és illeszd be ${esIOS() ? "a Safariba" : "a Chrome-ba"}:</p>
+      <button class="btn outline lg full" onclick="copiarLinkApp('${esc(link)}')">${ic("FileText")} Az alkalmazás linkjének másolása</button>
+    </div>`, "Az alkalmazás letöltése");
     return;
   }
   if (avisoInstalar) {                                   // Android/Chrome: aviso nativo
     avisoInstalar.prompt();
     const r = await avisoInstalar.userChoice.catch(() => null); avisoInstalar = null;
-    if (r && r.outcome === "accepted") { state.instalada = true; save(); toast("¡Listo! Busca el ícono “Club del Truco de la Insulina” en tu celular 💛"); viewHome(); }
+    if (r && r.outcome === "accepted") { state.instalada = true; save(); toast("Kész! Keresd az „Inzulintrükk Klub” ikont a telefonodon 💛"); viewHome(); }
     return;
   }
   if (esIOS()) {
@@ -906,38 +906,38 @@ window.instalarApp = async () => {
     if (state.cuenta?.email) history.replaceState(history.state, "", location.pathname + "?e=" + encodeURIComponent(state.cuenta.email) + location.hash);
     const safari = !/CriOS|FxiOS|EdgiOS|OPiOS/i.test(UA);
     abrirHoja(`<div class="install-sheet">
-      ${safari ? "" : `<p class="lead">En iPhone conviene hacerlo desde <b>Safari</b>. Si no te aparece la opción, copia el link y ábrelo en Safari.</p>`}
-      ${paso(1, SVG_COMPARTIR, `Toca el botón <b>Compartir</b> (el cuadrado con la flecha hacia arriba), abajo en el medio de la pantalla.`)}
-      ${paso(2, SVG_AGREGAR, `Desliza hacia abajo y toca <b>“Agregar a inicio”</b>.`)}
-      ${paso(3, "", `Arriba a la derecha toca <b>“Agregar”</b>. ¡Listo! Te aparece el ícono <b>Club del Truco de la Insulina</b> junto a tus apps.`)}
-      <img class="install-icono" src="icons/icon-192.png" alt="Ícono Club del Truco de la Insulina">
-      <button class="btn soft lg full" onclick="marcarInstalada()">Ya la agregué ✓</button>
-      ${safari ? "" : `<button class="btn outline lg full" style="margin-top:.5rem" onclick="copiarLinkApp('${esc(link)}')">${ic("FileText")} Copiar el link</button>`}
-    </div>`, "Descarga la app");
+      ${safari ? "" : `<p class="lead">iPhone-on érdemes a <b>Safariból</b> csinálni. Ha nem látod a lehetőséget, másold ki a linket, és nyisd meg Safariban.</p>`}
+      ${paso(1, SVG_COMPARTIR, `Koppints a <b>Megosztás</b> gombra (a négyzet a felfelé mutató nyíllal), lent a képernyő közepén.`)}
+      ${paso(2, SVG_AGREGAR, `Görgess lejjebb, és koppints a <b>„Főképernyőhöz adás”</b> lehetőségre.`)}
+      ${paso(3, "", `Jobb fent koppints a <b>„Hozzáadás”</b> gombra. Kész! Megjelenik az <b>Inzulintrükk Klub</b> ikon az alkalmazásaid mellett.`)}
+      <img class="install-icono" src="icons/icon-192.png" alt="Az Inzulintrükk Klub ikonja">
+      <button class="btn soft lg full" onclick="marcarInstalada()">Hozzáadtam ✓</button>
+      ${safari ? "" : `<button class="btn outline lg full" style="margin-top:.5rem" onclick="copiarLinkApp('${esc(link)}')">${ic("FileText")} Link másolása</button>`}
+    </div>`, "Töltsd le az alkalmazást");
     return;
   }
   abrirHoja(`<div class="install-sheet">
-    ${paso(1, SVG_MENU, `Toca los <b>tres puntitos</b> arriba a la derecha de Chrome.`)}
-    ${paso(2, SVG_AGREGAR, `Elige <b>“Instalar app”</b> o <b>“Agregar a la pantalla principal”</b>.`)}
-    ${paso(3, "", `Confirma con <b>“Instalar”</b>. Te queda el ícono <b>Club del Truco de la Insulina</b> junto a tus apps.`)}
-    <img class="install-icono" src="icons/icon-192.png" alt="Ícono Club del Truco de la Insulina">
-    <button class="btn soft lg full" onclick="marcarInstalada()">Ya la instalé ✓</button>
-  </div>`, "Descarga la app");
+    ${paso(1, SVG_MENU, `Koppints a Chrome jobb felső sarkában lévő <b>három pöttyre</b>.`)}
+    ${paso(2, SVG_AGREGAR, `Válaszd az <b>„Alkalmazás telepítése”</b> vagy a <b>„Hozzáadás a kezdőképernyőhöz”</b> lehetőséget.`)}
+    ${paso(3, "", `Erősítsd meg a <b>„Telepítés”</b> gombbal. Ott lesz az <b>Inzulintrükk Klub</b> ikon az alkalmazásaid mellett.`)}
+    <img class="install-icono" src="icons/icon-192.png" alt="Az Inzulintrükk Klub ikonja">
+    <button class="btn soft lg full" onclick="marcarInstalada()">Telepítettem ✓</button>
+  </div>`, "Töltsd le az alkalmazást");
 };
-window.marcarInstalada = () => { state.instalada = true; save(); cerrarHoja(); toast("¡Genial! Desde ahora entra por el ícono 💛"); viewHome(); };
+window.marcarInstalada = () => { state.instalada = true; save(); cerrarHoja(); toast("Szuper! Mostantól az ikonnal lépj be 💛"); viewHome(); };
 window.copiarLinkApp = async (link) => {
-  try { await navigator.clipboard.writeText(link); toast("Link copiado. Pégalo en el navegador 💛"); }
-  catch (e) { prompt("Copia este link y pégalo en el navegador:", link); }
+  try { await navigator.clipboard.writeText(link); toast("Link kimásolva. Illeszd be a böngészőbe 💛"); }
+  catch (e) { prompt("Másold ki ezt a linket, és illeszd be a böngészőbe:", link); }
 };
 
 /* ---------- Router ---------- */
 function router() {
-  cerrarHtml(true); cerrarHoja(true);
+  cerrarHtml(true); cerrarHoja(true); document.title = CONFIG.MARCA;
   if (!state.cuenta) guardarCuenta("", ABIERTOS, true);        // acceso libre: sin pedir correo
   const h = (location.hash || "#/").replace(/^#/, "");
   if (h === "/jornada") viewJornada();
   else if (h === "/regalos") viewRegalos();
-  else if (h === "/club") viewClub();
+  else if (h === "/club") { if (CONFIG.CLUB_URL) viewClub(); else { location.replace("#/"); return; } }   // HU: sin Club, #/club vuelve al inicio
   else if (h === "/perfil") viewPerfil();
   else if (h === "/dieta") viewDieta();
   else if (h === "/doctora") viewDoctora();
@@ -949,7 +949,7 @@ window.addEventListener("hashchange", router);
 // Netlify agrega su cartel "Powered by Netlify" abajo a la derecha: si aparece, subimos la barra del chat y los botones fijos para que no queden tapados
 (function vigilarBadge(n) { if (document.getElementById("nl-badge-frame")) { document.body.classList.add("con-badge"); return; } if (n < 20) setTimeout(() => vigilarBadge(n + 1), 500); })(0);
 window.addEventListener("load", () => {
-  render(`<div class="splash"><span class="cs-round">CT</span></div>`);
+  render(`<div class="splash"><span class="cs-round">TK</span></div>`);
   const eLink = new URLSearchParams(location.search).get("e");   // la app instalada en iPhone arranca con ?e=correo (no comparte la memoria de Safari)
   setTimeout(() => { router(); setTimeout(reverificarSilencioso, 1500);
     if (eLink && !state.cuenta && eLink.includes("@")) { acc.email = eLink.trim().toLowerCase(); viewAcceso(); accBuscar(); }

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es-AR">
+<html lang="hu">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Club del Truco de la Insulina — Mi evolución</title>
+<title>Inzulintrükk Klub – Fejlődésem</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -150,72 +150,72 @@
   <main class="screen">
 
     <header class="topbar">
-      <button class="iconbtn" type="button" aria-label="Volver" onclick="if(window.sendPrompt){sendPrompt('Volver')}">
+      <button class="iconbtn" type="button" aria-label="Vissza" onclick="if(window.sendPrompt){sendPrompt('Volver')}">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
       </button>
-      <h1>Mi evolución</h1>
+      <h1>Fejlődésem</h1>
     </header>
 
     <div class="body">
       <div class="summary">
-        <div class="cap" id="sumCap">Ya eliminaste</div>
+        <div class="cap" id="sumCap">Eddig leadtál</div>
         <div class="big" id="sumBig">—</div>
         <div class="from-to" id="sumFromTo"></div>
       </div>
 
       <button class="share-btn" type="button" id="shareBtn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
-        Compartir mi evolución
+        Fejlődésem megosztása
       </button>
 
-      <div class="list-head"><b>Día a día</b><small>Toca para registrar o editar</small></div>
+      <div class="list-head"><b>Napról napra</b><small>Koppints a rögzítéshez vagy szerkesztéshez</small></div>
       <div id="dayList"></div>
     </div>
 
     <!-- POPUP REGISTRO / EDICIÓN -->
     <div class="modal-overlay" id="evoModal" hidden>
       <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="evoTitle">
-        <h2 id="evoTitle">Registrar día</h2>
-        <p class="modal-sub">Completa lo que quieras y toca guardar.</p>
+        <h2 id="evoTitle">Nap rögzítése</h2>
+        <p class="modal-sub">Töltsd ki, amit szeretnél, és koppints a mentésre.</p>
 
         <div class="field">
-          <span class="field-label">Peso</span>
+          <span class="field-label">Testsúly</span>
           <div class="weight"><input type="number" id="inPeso" inputmode="decimal" placeholder="00,0" step="0.1"><span class="unit">kg</span></div>
         </div>
 
         <div class="field">
-          <span class="field-label">Foto del día</span>
+          <span class="field-label">A nap fotója</span>
           <label class="photo-btn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h2.5L8 5.8h8L17.5 8H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.3"/></svg>
-            <span id="photoText">Agregar foto</span>
+            <span id="photoText">Fotó hozzáadása</span>
             <input type="file" id="inFoto" accept="image/*" hidden>
           </label>
-          <img id="fotoPreview" class="foto-preview" alt="Foto del día" hidden>
+          <img id="fotoPreview" class="foto-preview" alt="A nap fotója" hidden>
         </div>
 
         <div class="field">
-          <span class="field-label">Cómo me siento</span>
+          <span class="field-label">Hogy érzem magam</span>
           <div class="feelings">
-            <button class="feel" type="button" data-feel="mal"><span>&#128542;</span>Mal</button>
-            <button class="feel" type="button" data-feel="normal"><span>&#128528;</span>Normal</button>
-            <button class="feel" type="button" data-feel="bem"><span>&#128516;</span>Bien</button>
+            <button class="feel" type="button" data-feel="mal"><span>&#128542;</span>Rosszul</button>
+            <button class="feel" type="button" data-feel="normal"><span>&#128528;</span>Átlagosan</button>
+            <button class="feel" type="button" data-feel="bem"><span>&#128516;</span>Jól</button>
           </div>
         </div>
 
-        <button class="btn-primary" id="btnSalvar" type="button">Guardar</button>
-        <button class="btn-ghost" id="btnCancelar" type="button">Cancelar</button>
+        <button class="btn-primary" id="btnSalvar" type="button">Mentés</button>
+        <button class="btn-ghost" id="btnCancelar" type="button">Mégse</button>
       </div>
     </div>
 
     <!-- tarjeta para la captura compartible -->
     <div class="share-card" id="shareCard">
-      <div class="sc-logo">CS</div>
-      <div class="sc-brand">Club del Truco de la Insulina</div>
-      <div class="sc-title">Mi evolución</div>
+      <div class="sc-logo">TK</div>
+      <div class="sc-brand">Inzulintrükk Klub</div>
+      <div class="sc-title">Fejlődésem</div>
       <div class="sc-big" id="scBig">—</div>
       <div class="sc-label" id="scLabel"></div>
       <div class="sc-sub" id="scSub"></div>
-      <div class="sc-foot">21 días • Club del Truco de la Insulina</div>
+      <div class="sc-foot">21 nap • Inzulintrükk Klub</div>
     </div>
 
   </main>
@@ -224,7 +224,7 @@
     // Todo se guarda en el teléfono de la persona (localStorage). Sin servidor.
     const TOTAL_DAYS = 21;
     const EMO = { mal:'\u{1F61E}', normal:'\u{1F610}', bem:'\u{1F604}' };
-    const MOOD = { mal:'Mal', normal:'Normal', bem:'Bien' };
+    const MOOD = { mal:'Rosszul', normal:'Átlagosan', bem:'Jól' };
     const mem = {};
     const store = {
       get(k){ try { return localStorage.getItem(k); } catch(e){ return (k in mem) ? mem[k] : null; } },
@@ -242,20 +242,20 @@
     function renderSummary(){
       const regs = registeredDays();
       const cap = document.getElementById('sumCap'), big = document.getElementById('sumBig'), ft = document.getElementById('sumFromTo');
-      if (regs.length < 1){ cap.textContent='Empieza a registrar'; big.textContent='—'; ft.textContent='Toca un día aquí abajo'; return; }
+      if (regs.length < 1){ cap.textContent='Kezdd el a rögzítést'; big.textContent='—'; ft.textContent='Koppints egy napra itt lent'; return; }
       const ini = entries[regs[0]].peso, atu = entries[regs[regs.length-1]].peso;
       const diff = +(ini - atu).toFixed(1);
-      if (diff > 0){ cap.textContent='Ya eliminaste'; big.innerHTML = fmt(diff) + ' <small>kg</small>'; }
-      else { cap.textContent='Tu peso actual'; big.innerHTML = fmt(atu) + ' <small>kg</small>'; }
-      ft.textContent = 'De ' + fmt(ini) + ' kg a ' + fmt(atu) + ' kg';
+      if (diff > 0){ cap.textContent='Eddig leadtál'; big.innerHTML = fmt(diff) + ' <small>kg</small>'; }
+      else { cap.textContent='Jelenlegi testsúlyod'; big.innerHTML = fmt(atu) + ' <small>kg</small>'; }
+      ft.textContent = fmt(ini) + ' kg → ' + fmt(atu) + ' kg';
     }
     function chgChip(day){
       const p = prevRegistered(day);
-      if (p == null) return '<span class="chg start">inicio</span>';
+      if (p == null) return '<span class="chg start">kezdés</span>';
       const d = +(entries[day].peso - entries[p].peso).toFixed(1);
       if (d < 0) return '<span class="chg down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>'+fmt(Math.abs(d))+' kg</span>';
       if (d > 0) return '<span class="chg up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>'+fmt(d)+' kg</span>';
-      return '<span class="chg same">se mantuvo</span>';
+      return '<span class="chg same">változatlan</span>';
     }
     function renderList(){
       const list = document.getElementById('dayList'); list.innerHTML = '';
@@ -263,16 +263,16 @@
         const e = entries[d]; const btn = document.createElement('button'); btn.type = 'button';
         if (e && e.peso != null){
           btn.className = 'day-row';
-          btn.innerHTML = '<span class="dnum"><span class="l">DÍA</span><span class="n">'+d+'</span></span>' +
+          btn.innerHTML = '<span class="dnum"><span class="l">NAP</span><span class="n">'+d+'</span></span>' +
             '<span class="day-info"><span class="day-top"><span class="peso">'+fmt(e.peso)+' kg</span>'+chgChip(d)+'</span>' +
             '<span class="day-bottom"><span class="emo">'+(EMO[e.sentimento]||'')+'</span><span class="mood">'+(MOOD[e.sentimento]||'')+'</span></span></span>' +
             (e.foto ? '<img class="thumb" src="'+e.foto+'" alt="">' : '') +
             '<span class="pencil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>';
         } else {
           btn.className = 'day-row empty';
-          btn.innerHTML = '<span class="dnum"><span class="l">DÍA</span><span class="n">'+d+'</span></span>' +
-            '<span class="empty-mid"><b>Día '+d+'</b><small>Todavía sin registrar</small></span>' +
-            '<span class="tag-reg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Registrar</span>';
+          btn.innerHTML = '<span class="dnum"><span class="l">NAP</span><span class="n">'+d+'</span></span>' +
+            '<span class="empty-mid"><b>'+d+'. nap</b><small>Még nincs rögzítve</small></span>' +
+            '<span class="tag-reg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Rögzítés</span>';
         }
         btn.addEventListener('click', () => openModal(d)); list.appendChild(btn);
       }
@@ -284,12 +284,12 @@
     let curDay = null, feeling = null, fotoData = null;
     function openModal(day){
       curDay = day; feeling = null; fotoData = null; const e = entries[day];
-      document.getElementById('evoTitle').textContent = (e && e.peso != null ? 'Editar día ' : 'Registrar día ') + day;
+      document.getElementById('evoTitle').textContent = (e && e.peso != null ? 'Szerkesztés: ' : 'Rögzítés: ') + day + '. nap';
       inPeso.value = e && e.peso != null ? String(e.peso).replace('.', ',') : '';
       document.querySelectorAll('.feel').forEach(x => x.classList.remove('sel'));
       if (e && e.sentimento){ feeling = e.sentimento; const b=document.querySelector('.feel[data-feel="'+feeling+'"]'); if(b) b.classList.add('sel'); }
-      if (e && e.foto){ fotoData = e.foto; fotoPreview.src = e.foto; fotoPreview.hidden = false; photoText.textContent='Cambiar foto'; }
-      else { fotoPreview.hidden = true; fotoPreview.removeAttribute('src'); photoText.textContent='Agregar foto'; }
+      if (e && e.foto){ fotoData = e.foto; fotoPreview.src = e.foto; fotoPreview.hidden = false; photoText.textContent='Fotó cseréje'; }
+      else { fotoPreview.hidden = true; fotoPreview.removeAttribute('src'); photoText.textContent='Fotó hozzáadása'; }
       modal.hidden = false;
     }
     const closeModal = () => { modal.hidden = true; };
@@ -305,13 +305,13 @@
       r.readAsDataURL(file);
     }
     inFoto.addEventListener('change', function(){ const f = inFoto.files && inFoto.files[0]; if (!f) return;
-      redimensiona(f, (dataUrl) => { fotoData = dataUrl; fotoPreview.src = dataUrl; fotoPreview.hidden = false; photoText.textContent='Cambiar foto'; }); });
+      redimensiona(f, (dataUrl) => { fotoData = dataUrl; fotoPreview.src = dataUrl; fotoPreview.hidden = false; photoText.textContent='Fotó cseréje'; }); });
     document.querySelectorAll('.feel').forEach(function(b){ b.addEventListener('click', function(){ document.querySelectorAll('.feel').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); feeling = b.dataset.feel; }); });
     document.getElementById('btnSalvar').addEventListener('click', function(){
       const pesoNum = parseFloat((inPeso.value || '').replace(',', '.')); const peso = isNaN(pesoNum) ? null : pesoNum;
       entries[curDay] = { peso, sentimento: feeling, foto: fotoData };
       try { store.set('evo_dia_' + curDay, JSON.stringify(entries[curDay])); }
-      catch(e){ entries[curDay].foto = null; store.set('evo_dia_' + curDay, JSON.stringify(entries[curDay])); alert('La foto era muy pesada y no se pudo guardar; el peso sí quedó registrado.'); }
+      catch(e){ entries[curDay].foto = null; store.set('evo_dia_' + curDay, JSON.stringify(entries[curDay])); alert('A fotó túl nagy volt, ezért nem sikerült menteni; a testsúlyt viszont rögzítettük.'); }
       closeModal(); renderSummary(); renderList();
     });
 
@@ -320,19 +320,19 @@
       const regs = registeredDays(); const big = document.getElementById('scBig'), label = document.getElementById('scLabel'), sub = document.getElementById('scSub');
       if (regs.length < 1){ big.textContent='—'; label.textContent=''; sub.textContent=''; return; }
       const ini = entries[regs[0]].peso, atu = entries[regs[regs.length-1]].peso; const diff = +(ini - atu).toFixed(1);
-      if (diff > 0){ big.innerHTML = '-'+fmt(diff)+' <small>kg</small>'; label.textContent='eliminados hasta ahora'; }
-      else { big.innerHTML = fmt(atu)+' <small>kg</small>'; label.textContent='peso actual'; }
-      sub.textContent = 'De ' + fmt(ini) + ' kg a ' + fmt(atu) + ' kg • ' + regs.length + ' días';
+      if (diff > 0){ big.innerHTML = '-'+fmt(diff)+' <small>kg</small>'; label.textContent='eddig leadva'; }
+      else { big.innerHTML = fmt(atu)+' <small>kg</small>'; label.textContent='jelenlegi testsúly'; }
+      sub.textContent = fmt(ini) + ' kg → ' + fmt(atu) + ' kg • ' + regs.length + ' nap';
     }
     document.getElementById('shareBtn').addEventListener('click', async function(){
       refreshShareCard(); const card = document.getElementById('shareCard');
-      if (typeof html2canvas !== 'function'){ if (navigator.share) { navigator.share({ title:'Mi evolución', text:'¡Mira mi evolución en el Club del Truco de la Insulina!' }); } return; }
+      if (typeof html2canvas !== 'function'){ if (navigator.share) { navigator.share({ title:'Fejlődésem', text:'Nézd meg, hogyan haladok az Inzulintrükk Klubban!' }); } return; }
       try{
         const canvas = await html2canvas(card, { scale:2, backgroundColor:null, logging:false });
         canvas.toBlob(async (blob) => {
-          const file = new File([blob], 'mi-evolucion.png', { type:'image/png' });
-          if (navigator.canShare && navigator.canShare({ files:[file] })){ await navigator.share({ files:[file], title:'Mi evolución', text:'Mi evolución en el Club del Truco de la Insulina' }); }
-          else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'mi-evolucion.png'; a.click(); }
+          const file = new File([blob], 'fejlodesem.png', { type:'image/png' });
+          if (navigator.canShare && navigator.canShare({ files:[file] })){ await navigator.share({ files:[file], title:'Fejlődésem', text:'Fejlődésem az Inzulintrükk Klubban' }); }
+          else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'fejlodesem.png'; a.click(); }
         }, 'image/png');
       }catch(err){ console.error(err); }
     });

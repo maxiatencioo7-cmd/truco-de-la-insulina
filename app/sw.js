@@ -1,7 +1,7 @@
 /* Club del Truco de la Insulina — service worker: la app abre rápido y funciona sin conexión.
    Cuando cambies archivos, sube el número de versión para renovar el caché. */
-const CACHE = "club-truco-v8";
-const FILES = ["./", "./index.html", "./styles.css?v=19", "./app.js?v=19", "./dieta-platos.js?v=19", "./noche-data.js?v=19", "./manifest.json", "./assets/logo.jpg", "./icons/icon-192.png", "./icons/icon-512.png", "./evolucion.html"];
+const CACHE = "club-truco-hu-v1";
+const FILES = ["./", "./index.html", "./styles.css?v=19", "./app.js?v=hu1", "./dieta-platos.js?v=hu1", "./noche-data.js?v=hu1", "./manifest.json", "./assets/logo.jpg", "./icons/icon-192.png", "./icons/icon-512.png", "./evolucion.html"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => undefined)))).then(() => self.skipWaiting()));

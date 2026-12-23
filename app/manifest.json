@@ -1,14 +1,14 @@
 {
-  "name": "Club del Truco de la Insulina",
-  "short_name": "Club del Truco de la Insulina",
-  "description": "Tu rutina de 21 días de El Truco de la Insulina",
+  "name": "Inzulintrükk Klub",
+  "short_name": "Trükk Klub",
+  "description": "Az Inzulintrükk 21 napos rutinod",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#16382A",
   "theme_color": "#16382A",
-  "lang": "es-AR",
+  "lang": "hu",
   "categories": ["health", "lifestyle"],
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
