@@ -1,0 +1,281 @@
+{
+  "lang": "ro",
+  "brand": "Sucul Mov Japonez",
+  "brand_short": "Sucul Mov",
+  "by": "Rețeta lui Nea Kenji",
+  "nav": {"home": "Acasă", "recipe": "Rețeta", "plan": "Planul de 21 de zile", "more": "Mai mult"},
+  "home": {
+    "hello": "Bine ai venit!",
+    "intro": "Ai acces pe viață la rețeta Sucului Mov Japonez. Începe chiar azi: un pahar înainte de cină și regula japoneză a celor 80 %.",
+    "start": "ÎNCEPE ZIUA",
+    "continue": "CONTINUĂ CU ZIUA",
+    "progress": "Progresul tău",
+    "days_done": "zile terminate",
+    "cards": [
+      {"id": "receta", "icon": "🥤", "title": "Rețeta ta pe măsură", "text": "Ingredientele și cantitatea exactă pentru greutatea ta."},
+      {"id": "plan", "icon": "📅", "title": "Planul de 21 de zile", "text": "O sarcină simplă pe zi. O bifezi și mergi mai departe."},
+      {"id": "variantes", "icon": "🍇", "title": "7 variante de suc", "text": "Ca să nu te plictisești niciodată."},
+      {"id": "reglas", "icon": "🎌", "title": "Cele 5 reguli japoneze", "text": "Hara hachi bu și obiceiurile din Okinawa."},
+      {"id": "compras", "icon": "🛒", "title": "Lista de cumpărături", "text": "Tot ce-ți trebuie pe o săptămână, într-o listă."},
+      {"id": "faq", "icon": "❓", "title": "Întrebări frecvente", "text": "Bere, ore, călătorii și altele."}
+    ]
+  },
+  "recipe": {
+    "title": "Rețeta ta de Suc Mov Japonez",
+    "weight_q": "Cât cântărești azi?",
+    "weight_unit": "kg",
+    "calc": "VEZI CANTITATEA MEA",
+    "your_dose": "Paharul tău",
+    "ml": "ml",
+    "dose_note": "Bea-l cu 20–30 de minute înainte de cină, în fiecare zi.",
+    "ingredients_title": "Ingrediente (1 pahar)",
+    "ingredients": [
+      "1 sfeclă roșie mică, crudă (cam 100 g), curățată",
+      "1 morcov mediu",
+      "½ măr verde",
+      "Zeama de la ½ lime sau lămâie",
+      "Opțional: 1 felie subțire de ghimbir",
+      "Apă rece până la cantitatea ta"
+    ],
+    "steps_title": "Preparare (5 minute)",
+    "steps": [
+      "Spală bine totul. Curăță sfecla și taie totul bucăți.",
+      "Pune totul în blender cu jumătate din apă.",
+      "Mixează 40–60 de secunde, până devine fin.",
+      "Adaugă restul de apă și zeama de lime. Amestecă.",
+      "Dacă îl vrei mai ușor, strecoară-l. Bea-l pe loc sau păstrează-l acoperit în frigider până la 24 de ore."
+    ],
+    "why_title": "De ce funcționează",
+    "why": "Fibrele și apa din suc te sațiază înainte de masă, așa că ajungi la cină cu mai puțină foame și te ridici de la masă la 80 %, ca în Okinawa. Fără pastile, fără sală și fără să numeri calorii.",
+    "scale": [
+      {"max": 80, "ml": 200},
+      {"max": 95, "ml": 250},
+      {"max": 110, "ml": 300},
+      {"max": 999, "ml": 350}
+    ]
+  },
+  "plan": {
+    "title": "Planul de 21 de zile",
+    "sub": "O sarcină pe zi. Atinge ziua ca s-o vezi și bifeaz-o când ai făcut-o.",
+    "day": "Ziua",
+    "done": "✓ GATA",
+    "mark": "BIFEAZĂ CA FĂCUT",
+    "back": "← Înapoi",
+    "weeks": ["Săptămâna 1 · Stinge foamea de seară", "Săptămâna 2 · Mănâncă la 80 %", "Săptămâna 3 · Un obicei pe viață"],
+    "days": [
+      {"t": "Primul tău pahar", "d": "Prepară rețeta și bea-o cu 20–30 de minute înainte de cină. Apoi mănâncă normal, fără vinovăție."},
+      {"t": "Poza și măsura de azi", "d": "Măsoară-ți talia la nivelul buricului și noteaz-o. Fă-ți o poză din față și din profil. N-o arăta nimănui: e doar pentru tine."},
+      {"t": "Apă la trezire", "d": "Înainte de cafea, bea un pahar mare de apă. Seara, paharul mov înainte de cină, ca de obicei."},
+      {"t": "Farfurie mai mică", "d": "Azi servește cina într-o farfurie de desert. Mănâncă încet și lasă tacâmurile jos între îmbucături."},
+      {"t": "Închide bucătăria", "d": "După cină, spală-te pe dinți. E semnalul pentru corp că bucătăria s-a închis până mâine."},
+      {"t": "Bere fără vinovăție", "d": "Dacă bei bere azi, alternează fiecare pahar cu unul de apă și nu ronțăi chipsuri sau alune. Paharul mov rămâne înainte de masă."},
+      {"t": "Recapitularea săptămânii", "d": "Măsoară-ți iar talia. Notează cum ai dormit și câtă foame ai avut seara în săptămâna asta."},
+      {"t": "Hara hachi bu", "d": "Azi, la cină, oprește-te când simți că ai mai putea mânca puțin. Acela e 80 % al tău."},
+      {"t": "Variantă nouă", "d": "Încearcă una dintre cele 7 variante de suc. Alege-o pe cea care-ți place mai mult pentru săptămâna asta."},
+      {"t": "10 minute de mers", "d": "După cină, plimbă-te 10 minute. Fără sală: un tur al blocului e de ajuns."},
+      {"t": "Pâine cu măsură", "d": "Azi mănâncă la cină jumătate din pâinea pe care o mănânci de obicei. Restul farfuriei, la fel."},
+      {"t": "Întâi proteina", "d": "La cină începe cu carnea, ouăle sau peștele și legumele. Pâinea și cartofii, la final."},
+      {"t": "Dulce la prânz", "d": "Dacă ai poftă de ceva dulce, mănâncă-l după prânz, nu seara."},
+      {"t": "Recapitularea săptămânii", "d": "Măsoară-ți talia și compar-o cu ziua 2. Uită-te la poză. Cum îți vin pantalonii?"},
+      {"t": "Cină mai devreme", "d": "Încearcă să iei cina cu cel puțin 2 ore înainte de culcare. Paharul mov, ca întotdeauna, înainte."},
+      {"t": "Dormi 7 ore", "d": "Azi închide telefonul cu 30 de minute înainte de culcare. Un somn bun scade foamea de a doua zi."},
+      {"t": "Weekend liniștit", "d": "Grătar sau ieșire: paharul mov înainte, o singură porție și apă între beri."},
+      {"t": "Pregătește pentru două zile", "d": "Fă cantitate dublă de suc și păstrează jumătate acoperită în frigider pentru mâine."},
+      {"t": "Mergi 15 minute", "d": "Crește plimbarea de după cină la 15 minute."},
+      {"t": "Planul tău pe viață", "d": "Alege-ți cele 3 obiceiuri preferate din aceste 21 de zile. Acelea rămân cu tine."},
+      {"t": "Ai reușit!", "d": "Măsoară-ți talia și fă poza finală. Compar-o cu ziua 2. Continuă cu paharul mov înainte de cină: acum e obiceiul tău."}
+    ]
+  },
+  "variants": {
+    "title": "7 variante de suc mov",
+    "sub": "Aceeași bază (sfeclă + lime + apă), alt gust. Păstrează cantitatea ta.",
+    "items": [
+      {"t": "Clasicul din Okinawa", "d": "Sfeclă, morcov, ½ măr verde și lime. Rețeta de bază."},
+      {"t": "Cu ghimbir", "d": "Baza + 1 felie de ghimbir. Mai răcoritor, ideal iarna."},
+      {"t": "Fructe de pădure", "d": "Sfeclă, ½ cană de afine sau fructe de pădure congelate, lime și apă."},
+      {"t": "Varză roșie", "d": "Sfeclă, 1 frunză de varză roșie, ½ măr și lime. Foarte sățios."},
+      {"t": "Verde-mov", "d": "Sfeclă, 1 tulpină de țelină, ½ castravete și lime."},
+      {"t": "Cu portocală", "d": "Sfeclă, morcov și zeama de la 1 portocală în loc de măr."},
+      {"t": "Cremos", "d": "Baza + 2 linguri de fulgi de ovăz. Pentru zilele cu mai multă foame."}
+    ]
+  },
+  "rules": {
+    "title": "Cele 5 reguli japoneze",
+    "items": [
+      {"t": "Hara hachi bu", "d": "Ridică-te de la masă la 80 %. Dacă stai pe gânduri să mai pui o dată, înseamnă că ești deja sătul."},
+      {"t": "Întâi paharul", "d": "Sucul mov se bea cu 20–30 de minute înainte de cină, în fiecare zi."},
+      {"t": "Farfurie mică, mâncat încet", "d": "Farfurie mică și mâncat încet: corpului îi trebuie 20 de minute ca să anunțe că e sătul."},
+      {"t": "Bucătăria se închide", "d": "După cină nu mai mergi la frigider. Te speli pe dinți și gata."},
+      {"t": "Mers după masă", "d": "10–15 minute de mers ușor după cină."}
+    ]
+  },
+  "shopping": {
+    "title": "Lista de cumpărături (7 zile)",
+    "items": ["7 sfecle roșii mici", "7 morcovi", "4 mere verzi", "4 lime sau lămâi", "1 bucată de ghimbir (opțional)", "Afine sau fructe de pădure congelate (opțional)", "1 varză roșie mică (opțional)"],
+    "note": "Atinge fiecare produs ca să-l tai de pe listă."
+  },
+  "faq": {
+    "title": "Întrebări frecvente",
+    "items": [
+      {"q": "Pot să beau în continuare bere?", "a": "Da. Ideea e să nu renunți la ce-ți place: alternează fiecare bere cu un pahar de apă și bea paharul mov înainte de masă."},
+      {"q": "La ce oră îl beau?", "a": "Cu 20–30 de minute înainte de cină, când apare cea mai mare foame."},
+      {"q": "Pot să-l pregătesc dinainte?", "a": "Da, ține până la 24 de ore acoperit în frigider. Agită-l înainte să-l bei."},
+      {"q": "Și dacă n-am blender?", "a": "Rade sfecla, morcovul și mărul, amestecă-le cu apa și strecoară totul printr-o sită fină."},
+      {"q": "Urina sau scaunul au ieșit roșiatice", "a": "E normal de la sfeclă și nu e periculos. Trece de la sine."},
+      {"q": "Am diabet, tensiune mare sau probleme cu rinichii", "a": "Întreabă-ți mai întâi medicul. Dacă ai avut pietre la rinichi, întreabă-l despre sfeclă."}
+    ]
+  },
+  "disclaimer": "Acest ghid are scop informativ și nu înlocuiește consultul medical. Dacă ai o afecțiune sau iei medicamente, discută cu medicul înainte să-ți schimbi alimentația. Rezultatele diferă de la o persoană la alta.",
+  "prostata": {
+    "brand": "Prostata Liniștită",
+    "title": "Ceaiul japonez pentru prostată · 14 zile",
+    "intro": "Bonusul tău: un ceai cald de după-amiază și 5 obiceiuri simple ca să te trezești mai rar noaptea la baie.",
+    "locked": "Această secțiune face parte din extra-ul «Prostata Liniștită».",
+    "recipe_title": "Ceaiul (1 cană)",
+    "recipe": ["1 linguriță de ceai verde japonez (sencha)", "1 linguriță de semințe de dovleac decojite, ușor zdrobite", "1 felie subțire de ghimbir", "250 ml de apă fierbinte (nu clocotită, 80 °C)"],
+    "steps": ["Pune totul într-o cană.", "Adaugă apa și acoperă 4 minute.", "Strecoară și bea-l cald după-amiaza (nu seara)."],
+    "habits_title": "5 obiceiuri ca să dormi fără întrerupere",
+    "habits": ["Bea cea mai mare parte din apă înainte de ora 18.", "După ora 19, fără cafea și fără ceai negru.", "Bere sau alcool doar la cină, nu după.", "Înainte de culcare, mergi la baie de două ori, la câteva minute distanță.", "Mergi pe jos 10 minute pe zi: ajută circulația în zona pelviană."],
+    "days_title": "Cele 14 zile ale tale",
+    "days_note": "Bifează fiecare zi în care bei ceaiul.",
+    "warn": "Dacă ai dureri, sânge în urină, febră sau dintr-odată nevoia de a urina foarte des, mergi la medic. Acest ghid nu înlocuiește un control urologic."
+  },
+  "extras": {
+    "meniu": {
+      "brand": "Meniul Anti-Burtă",
+      "title": "Meniul Anti-Burtă · 21 de zile",
+      "intro": "Sucul mov îți rezolvă seara. Meniul acesta rezolvă restul zilei: ce mănânci și în ce ordine, fără să flămânzești și fără să renunți la mâncarea românească.",
+      "sections": [
+        {"title": "Regula ordinii din farfurie", "items": [
+          {"t": "1. Legumele", "d": "Începe mereu cu salata sau legumele: umplu stomacul și încetinesc restul mesei."},
+          {"t": "2. Proteina", "d": "Apoi carnea, peștele, ouăle sau brânza. Te țin sătul până la masa următoare."},
+          {"t": "3. Restul", "d": "Pâinea, cartofii sau mămăliga la final și în cantitate mică: o palmă, nu o farfurie."}
+        ]},
+        {"title": "Săptămâna 1 · prânzuri", "items": [
+          {"t": "Luni", "d": "Piept de pui cu lămâie la tigaie + salată de varză cu morcov."},
+          {"t": "Marți", "d": "Ciorbă de legume cu smântână puțină + 2 ouă fierte."},
+          {"t": "Miercuri", "d": "Pește la cuptor cu legume (dovlecel, ardei, ceapă)."},
+          {"t": "Joi", "d": "Tocăniță de ciuperci cu o felie de mămăligă mică."},
+          {"t": "Vineri", "d": "Salată mare cu ton, ou, roșii și castravete."},
+          {"t": "Sâmbătă", "d": "Grătar: 2–3 mici sau o friptură + multă salată. Pâinea, o felie."},
+          {"t": "Duminică", "d": "Ciorbă de perișoare + salată de roșii."}
+        ]},
+        {"title": "Cine ușoare (oricare zi)", "items": [
+          {"t": "Omletă cu legume", "d": "2 ouă, ardei, ceapă și spanac. Gata în 10 minute."},
+          {"t": "Brânză de vaci cu verdeață", "d": "Brânză de vaci, castravete, mărar și o felie de pâine integrală."},
+          {"t": "Supă cremă de dovleac", "d": "Fără smântână, cu puțin ulei de măsline."},
+          {"t": "Salată de fasole verde", "d": "Fasole verde, usturoi, ou fiert și ulei."}
+        ]},
+        {"title": "Lista de cumpărături pe săptămână", "items": [
+          {"t": "Proteine", "d": "Piept de pui, pește (cod, macrou), ouă, brânză de vaci, ton la conservă."},
+          {"t": "Legume", "d": "Varză, morcovi, roșii, castraveți, ardei, dovlecei, ciuperci, spanac."},
+          {"t": "Altele", "d": "Lămâi, ulei de măsline, mălai, pâine integrală, verdeață."}
+        ]},
+        {"title": "Săptămânile 2 și 3", "items": [
+          {"t": "Cum continui", "d": "Repetă meniul săptămânii 1 schimbând proteina (pui ↔ pește ↔ ouă) și legumele de sezon. Ordinea din farfurie rămâne aceeași."},
+          {"t": "7 mâncăruri în 10 minute", "d": "Omletă, salată cu ton, pui la tigaie, brânză de vaci cu legume, pește la tigaie, ciuperci sote, supă cremă rapidă."}
+        ]}
+      ]
+    },
+    "somn": {
+      "brand": "Somnul care arde grăsime",
+      "title": "Somnul care arde grăsime",
+      "intro": "Când dormi prost, corpul cere mai multă mâncare a doua zi și depozitează mai ușor. Rutina de 5 minute de seară te ajută să dormi adânc.",
+      "sections": [
+        {"title": "Rutina de 5 minute", "items": [
+          {"t": "1. Lumină slabă", "d": "Cu o oră înainte de culcare, stinge luminile mari și lasă doar o veioză."},
+          {"t": "2. Telefonul departe", "d": "Cu 30 de minute înainte, lasă telefonul în altă cameră."},
+          {"t": "3. Ceaiul cald", "d": "O cană de ceai de mușețel sau tei, fără zahăr."},
+          {"t": "4. Respirația 4-7-8", "d": "Inspiri 4 secunde, ții 7, expiri 8. De 4 ori, în pat."},
+          {"t": "5. Aceeași oră", "d": "Culcă-te și trezește-te la aceeași oră, chiar și în weekend."}
+        ]},
+        {"title": "Ce mănânci seara și la ce oră", "items": [
+          {"t": "Cina cu 2–3 ore înainte de somn", "d": "Ca stomacul să nu muncească toată noaptea."},
+          {"t": "Proteină și legume", "d": "Ouă, pește sau brânză de vaci cu legume. Fără prăjeli grele."},
+          {"t": "Fără cafea după 15:00", "d": "Cofeina rămâne în corp multe ore și strică somnul adânc."}
+        ]},
+        {"title": "Ceaiurile de seară", "items": [
+          {"t": "Mușețel", "d": "Calmant, ușor de găsit în orice magazin."},
+          {"t": "Tei", "d": "Clasicul românesc pentru somn liniștit."},
+          {"t": "Melisă (roiniță)", "d": "Bună în serile cu stres."}
+        ]}
+      ]
+    },
+    "dulciuri": {
+      "brand": "Dulciuri fără vinovăție",
+      "title": "Dulciuri fără vinovăție · 30 de rețete",
+      "intro": "Pofta de dulce nu ține de voință. Cu rețetele acestea o potolești cu ceva bun, fără să strici progresul.",
+      "sections": [
+        {"title": "Cele 3 reguli ale poftei", "items": [
+          {"t": "1. Dulcele după prânz", "d": "Dacă mănânci ceva dulce, să fie după prânz, nu seara."},
+          {"t": "2. Gustarea de la ora 17", "d": "O gustare mică după-amiaza te salvează de raidul la cămară de seară."},
+          {"t": "3. Porția mică, savurată", "d": "Mănâncă încet, din farfurie mică, așezat la masă."}
+        ]},
+        {"title": "Rețete de 5 minute", "items": [
+          {"t": "Cremă de brânză cu cacao", "d": "200 g brânză de vaci, 1 lingură de cacao, puțină miere. Mixezi și gata."},
+          {"t": "Iaurt cu afine și nuci", "d": "Iaurt grecesc, o mână de afine, câteva nuci."},
+          {"t": "Măr copt cu scorțișoară", "d": "Un măr la cuptor sau la microunde, cu scorțișoară."},
+          {"t": "Banană cu cacao", "d": "Felii de banană înghețate, presărate cu cacao."},
+          {"t": "Mousse de ciocolată rapid", "d": "Iaurt grecesc + 1 lingură cacao + 2 pătrățele de ciocolată neagră topită."},
+          {"t": "Clătite din ovăz", "d": "1 ou, 1 banană, 3 linguri de ovăz. Tigaie fără ulei."}
+        ]},
+        {"title": "Ciocolată da, dar așa", "items": [
+          {"t": "Cât", "d": "2 pătrățele pe zi."},
+          {"t": "Care", "d": "Neagră, minim 70 % cacao."},
+          {"t": "Când", "d": "După prânz, niciodată pe stomacul gol sau seara târziu."}
+        ]}
+      ]
+    },
+    "sucuri": {
+      "brand": "30 de sucuri mov noi",
+      "title": "30 de sucuri mov noi",
+      "intro": "Aceeași logică a sucului mov japonez, alt gust în fiecare zi. Păstrează cantitatea ta din rețetă.",
+      "sections": [
+        {"title": "Săptămâna 1 · fructate", "items": [
+          {"t": "1. Sfeclă și afine", "d": "Sfeclă, ½ cană afine, lime, apă."},
+          {"t": "2. Sfeclă și mure", "d": "Sfeclă, ½ cană mure, ½ măr, apă."},
+          {"t": "3. Sfeclă și vișine", "d": "Sfeclă, ½ cană vișine fără sâmburi, lămâie, apă."},
+          {"t": "4. Sfeclă și zmeură", "d": "Sfeclă, ½ cană zmeură, ghimbir, apă."},
+          {"t": "5. Sfeclă și rodie", "d": "Sfeclă, semințe de la ¼ rodie, lime, apă."},
+          {"t": "6. Sfeclă și prune", "d": "Sfeclă, 2 prune, scorțișoară, apă."},
+          {"t": "7. Sfeclă și struguri negri", "d": "Sfeclă, o mână de struguri negri, lămâie, apă."}
+        ]},
+        {"title": "Săptămâna 2 · verzi-mov", "items": [
+          {"t": "8. Cu castravete", "d": "Sfeclă, ½ castravete, mentă, lime."},
+          {"t": "9. Cu țelină", "d": "Sfeclă, 1 tulpină țelină, măr verde."},
+          {"t": "10. Cu spanac", "d": "Sfeclă, o mână de spanac, lămâie."},
+          {"t": "11. Cu pătrunjel", "d": "Sfeclă, pătrunjel, ½ măr, lime."},
+          {"t": "12. Cu kiwi", "d": "Sfeclă, 1 kiwi, apă rece."},
+          {"t": "13. Cu varză roșie", "d": "Sfeclă, 1 frunză varză roșie, ghimbir."},
+          {"t": "14. Cu ardei roșu", "d": "Sfeclă, ½ ardei roșu, morcov, lămâie."}
+        ]},
+        {"title": "Săptămâna 3 · cremoase", "items": [
+          {"t": "15. Cu ovăz", "d": "Baza + 2 linguri fulgi de ovăz."},
+          {"t": "16. Cu iaurt", "d": "Baza + 3 linguri iaurt grecesc."},
+          {"t": "17. Cu banană", "d": "Sfeclă, ½ banană, scorțișoară."},
+          {"t": "18. Cu chia", "d": "Baza + 1 linguriță chia, lăsată 10 minute."},
+          {"t": "19. Cu migdale", "d": "Baza + 5 migdale."},
+          {"t": "20. Cu cacao", "d": "Sfeclă, ½ banană, 1 linguriță cacao."},
+          {"t": "21. Cu semințe de in", "d": "Baza + 1 linguriță in măcinat."}
+        ]},
+        {"title": "Săptămâna 4 · speciale", "items": [
+          {"t": "22. Iarna", "d": "Sfeclă, portocală, ghimbir, scorțișoară."},
+          {"t": "23. Vara", "d": "Sfeclă, pepene roșu, mentă."},
+          {"t": "24. Detox", "d": "Sfeclă, morcov, lămâie, ghimbir, curcuma."},
+          {"t": "25. Energie", "d": "Sfeclă, măr, ½ linguriță miere, lămâie."},
+          {"t": "26. Pomul de toamnă", "d": "Sfeclă, pară, scorțișoară."},
+          {"t": "27. Gutuie", "d": "Sfeclă, ¼ gutuie, lămâie, apă caldă."},
+          {"t": "28. Cătină", "d": "Sfeclă, 1 lingură cătină, miere, apă."},
+          {"t": "29. Mentă și lime", "d": "Sfeclă, multă mentă, lime, gheață."},
+          {"t": "30. Preferatul lui Nea Kenji", "d": "Sfeclă, morcov, măr verde, ghimbir și un strop de lime. Rețeta lui de fiecare zi."}
+        ]},
+        {"title": "Înlocuiri simple", "items": [
+          {"t": "N-ai lime?", "d": "Folosește lămâie."},
+          {"t": "N-ai fructe proaspete?", "d": "Merg cele congelate."},
+          {"t": "Nu-ți place ghimbirul?", "d": "Scoate-l sau pune scorțișoară."}
+        ]}
+      ]
+    }
+  },
+  "ui": {"close": "Închide", "reset": "Resetează progresul", "reset_q": "Sigur vrei să-ți ștergi progresul?"}
+}
