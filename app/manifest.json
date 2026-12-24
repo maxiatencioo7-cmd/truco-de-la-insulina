@@ -1,14 +1,14 @@
 {
-  "name": "Triksetklubben",
-  "short_name": "Trikset",
-  "description": "Din 21-dagers rutine med Insulintrikset",
+  "name": "Klub Trika",
+  "short_name": "Klub Trika",
+  "description": "Tvoja rutina od 21 dana s Inzulinskim trikom",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#16382A",
   "theme_color": "#16382A",
-  "lang": "nb",
+  "lang": "hr",
   "categories": ["health", "lifestyle"],
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
