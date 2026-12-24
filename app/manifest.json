@@ -1,14 +1,14 @@
 {
-  "name": "Inzulintrükk Klub",
-  "short_name": "Trükk Klub",
-  "description": "Az Inzulintrükk 21 napos rutinod",
+  "name": "Club de l'Astuce Insuline",
+  "short_name": "L'Astuce",
+  "description": "Ta routine de 21 jours avec L'Astuce Insuline",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#16382A",
   "theme_color": "#16382A",
-  "lang": "hu",
+  "lang": "fr",
   "categories": ["health", "lifestyle"],
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
