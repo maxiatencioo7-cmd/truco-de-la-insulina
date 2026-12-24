@@ -162,8 +162,8 @@
     w.appendChild(el('div', 'rlim', '<span>' + min + ' ' + unit + '</span><span>' + max + ' ' + unit + '</span>'));
     return w;
   }
-  R.weight = function (l) { return ruler(l, 'kg', 30, 200); };
-  R.height = function (l) { return ruler(l, 'cm', 120, 220); };
+  R.weight = function (l) { return ruler(l, T.kg || 'kg', 30, 200); };
+  R.height = function (l) { return ruler(l, T.cm || 'cm', 120, 220); };
   R.loading = function (l) {
     var w = el('div', 'loading');
     if (l.showTitle !== false) w.appendChild(el('h2', 'ltitle', tpl(l.title)));
