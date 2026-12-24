@@ -8,10 +8,10 @@
 
 /* ---------- CONFIG: lo que puedes tocar sin leer el resto ---------- */
 const CONFIG = {
-  MARCA: "Club de l'Astuce",
-  PROGRAMA: "L'Astuce Insuline",
-  DRA: "Docteure de l'Astuce",                 // cómo se llama la guía del Club (el original: "Dra. do Segredo")
-  VERSION: "version 1.2",
+  MARCA: "Triksetklubben",
+  PROGRAMA: "Insulintrikset",
+  DRA: "Trikset-veilederen",                 // cómo se llama la guía del Club (el original: "Dra. do Segredo")
+  VERSION: "versjon 1.2",
 
   // --- Acceso por correo de compra (ver integracion/LEEME-integracion.md) ---
   ACCESS_URL: "https://script.google.com/macros/s/AKfycbz0zsbgcORjtZs5egRx_QvSNgWDB2K1EhE4amqcOEw2V-V2gtCLo9oOcASZ_nZEfeKOZQ/exec",   // Web App de Apps Script (planilla "Compras Truco Insulina"), conectada el 2026-10-16. Vacío = modo de prueba.
@@ -20,17 +20,17 @@ const CONFIG = {
   PRODUCTO_DIETA: "dieta_anti_insulina",   // clave del OTO 1 La Dieta Anti-Insulina (OTO y downsell desbloquean lo mismo)
   PRODUCTO_NOCHE: "secreto_noche",         // clave del OTO 2 El Secreto de la Noche (OTO y downsell desbloquean lo mismo)
   NOCHE_URL: "",   // HU: sin venta dentro de la app (antes checkout en español)   // checkout de El Secreto de la Noche dentro de la app (2026-10-01)
-  NOCHE_PRECIO: "39,90 €",
-  NOCHE_ANCLA: "79,90 €",
+  NOCHE_PRECIO: "498 kr",
+  NOCHE_ANCLA: "998 kr",
   DIAS_PLAN: 21,
 
   // --- Club Premium (upsell dentro de la app; página #/club) ---
   CLUB_URL: "",   // HU: sin Club Premium (vacío = entradas ocultas)   // checkout de la Doctora en la tienda del Truco (cambiado 2026-10-03; antes tereset). Vacío = el botón avisa que todavía no está disponible
-  CLUB_PRECIO: "64,90 €",                // precio del Club (OTO 2 "La Doctora del Truco en tu WhatsApp") decidido el 2026-09-17; antes $ 11.299
+  CLUB_PRECIO: "649 kr",                // precio del Club (OTO 2 "La Doctora del Truco en tu WhatsApp") decidido el 2026-09-17; antes $ 11.299
   CLUB_VSL_URL: "vsl-club.html?v=2",       // VSL del Club: reproductor VTurb, vive en vsl-club.html (cargado el 2026-09-29). También acepta embed de Panda/YouTube o .mp4. Vacío = recuadro "video pendiente"
   CLUB_VSL_VERTICAL: true,                 // el VSL del OTO 2 se graba en 9:16 (decidido 2026-09-17)
   WHATSAPP: "",                            // número de la Dra. para miembros del Club, ej. "5491122334455" (sin +). Vacío = el botón avisa
-  WHATSAPP_TEXTO: "Bonjour docteure, je fais partie du Club. Je t'écris au sujet de ma routine.",
+  WHATSAPP_TEXTO: "Hei, jeg er med i Klubben. Jeg skriver til deg angående rutinen min.",
   WHATSAPP_REAL: false,                    // false = el botón de la Doctora abre el chat dentro de la app (sin Meta). true = abre WhatsApp con el número de arriba
 
   // --- Oferta interna que aparece en la Jornada (como "Salada de pote" en la app brasileña): La Dieta Anti-Insulina ---
@@ -39,13 +39,13 @@ const CONFIG = {
     activo: true,
     producto: "dieta_anti_insulina",       // si la planilla devuelve esta clave, la tarjeta y la hoja desaparecen
     icono: "Utensils",
-    titulo: "Le Plan Repas Anti-Pics",
-    nombre: "Le Plan Repas Anti-Pics",
-    sub: "Mange de tout, sans pic de glycémie",
-    lead: "21 jours de déjeuners et de dîners qui ne réveillent pas l'insuline. Sans renoncer à tes plats de tous les jours, ni même aux pâtes.",
-    incluye: ["Les déjeuners et dîners des 21 jours (42 plats de tous les jours)", "La règle de l'ordre de l'assiette", "La liste de courses de la semaine + 15 équivalences", "La carte d'urgence + 7 plats en 10 minutes"],
-    precio: "59,90 €",                 // precio dentro de la app (decidido 2026-09-16)
-    cta: "Je veux le Plan Repas pour 59,90 €",
+    titulo: "Måltidsplanen uten topper",
+    nombre: "Måltidsplanen uten topper",
+    sub: "Spis alt, uten blodsukkertopp",
+    lead: "21 dager med lunsj og middag som ikke gir insulintopp. Uten å gi avkall på hverdagsmaten din, ikke engang pasta.",
+    incluye: ["Lunsj og middag for de 21 dagene (42 hverdagsretter)", "Regelen for rekkefølgen på tallerkenen", "Ukens handleliste + 15 alternativer", "Krisekortet + 7 retter på 10 minutter"],
+    precio: "599 kr",                 // precio dentro de la app (decidido 2026-09-16)
+    cta: "Jeg vil ha Måltidsplanen uten topper for 599 kr",
     url: "",   // HU: vacío = la Dieta no se vende dentro de la app
     aparece_desde_apertura: 3,             // se abre sola a partir de la 3ª vez que entra a la Jornada
     veces_max: 3,                          // como máximo 3 veces
@@ -110,7 +110,7 @@ const ICON = {
 const ic = (name, cls = "", sw) => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true"${sw ? ` style="stroke-width:${sw}"` : ""}>${ICON[name] || ""}</svg>`;
 const WA = cls => `<svg class="i fill ${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>`;
 const LEAF = `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><defs><linearGradient id="leafHome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8CC81"/><stop offset="1" stop-color="#C7A24C"/></linearGradient></defs><path d="M24 40 L24 16" stroke="url(#leafHome)" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="24" cy="14" rx="4.6" ry="8" fill="url(#leafHome)"/><ellipse cx="17" cy="23" rx="4" ry="7" fill="url(#leafHome)" transform="rotate(-34 17 23)"/><ellipse cx="31" cy="23" rx="4" ry="7" fill="url(#leafHome)" transform="rotate(34 31 23)"/><ellipse cx="18" cy="32" rx="3.6" ry="6" fill="url(#leafHome)" transform="rotate(-34 18 32)"/><ellipse cx="30" cy="32" rx="3.6" ry="6" fill="url(#leafHome)" transform="rotate(34 30 32)"/></svg>`;
-const wb = (size = 44) => `<span class="wb" style="width:${size}px;height:${size}px"><span style="font-size:${size * .4}px">CA</span></span>`;
+const wb = (size = 44) => `<span class="wb" style="width:${size}px;height:${size}px"><span style="font-size:${size * .4}px">TK</span></span>`;
 
 /* ---------- Toasts ---------- */
 function toast(msg, type = "success") {
@@ -186,19 +186,19 @@ function viewAcceso() {
     <div class="login-inner">
       <div class="login-hero">
         <div class="logo-card-wrap"><div class="logo-card"><img src="assets/logo.jpg" alt="${esc(CONFIG.MARCA)}" draggable="false"></div></div>
-        <p class="login-quote">Tu n'es pas seule.<br>Pas de pression, juste une direction.</p>
+        <p class="login-quote">Du er ikke alene.<br>Ingen press, bare en retning.</p>
       </div>
       <div class="login-card">
-        <h2>Bienvenue 💛</h2>
-        <p class="lead">Connecte-toi avec l'adresse e-mail utilisée pour ton achat. Pas de mot de passe : ton e-mail, c'est ton accès.</p>
+        <h2>Velkommen 💛</h2>
+        <p class="lead">Logg inn med e-postadressen du brukte ved kjøpet. Ikke noe passord: e-posten din er tilgangen din.</p>
         <form id="f-acceso" style="margin-top:1.25rem" onsubmit="accBuscar(event)">
-          <div class="field-row">${ic("Mail")}<input class="input-bare" id="f-email" type="email" inputmode="email" autocomplete="email" placeholder="Ton e-mail d'achat" value="${esc(acc.email)}" required></div>
+          <div class="field-row">${ic("Mail")}<input class="input-bare" id="f-email" type="email" inputmode="email" autocomplete="email" placeholder="E-posten du brukte ved kjøp" value="${esc(acc.email)}" required></div>
           ${acc.estado === "error" ? `<div class="notice">${esc(acc.msg)}</div>` : ""}
           ${acc.estado === "ok" ? `<div class="notice ok">${esc(acc.msg)}</div>` : ""}
-          <button class="btn gold lg full" type="submit" style="margin-top:1.25rem" ${acc.cargando ? "disabled" : ""}>${acc.cargando ? ic("LoaderCircle", "spin") + "Nous cherchons ton achat…" : "Entrer " + ic("ArrowRight")}</button>
-          ${acc.cargando ? `<p id="acc-espera" class="login-help" style="margin-top:.75rem">Cela prend quelques secondes. Ne ferme pas et n'actualise pas la page.</p>` : ""}
+          <button class="btn gold lg full" type="submit" style="margin-top:1.25rem" ${acc.cargando ? "disabled" : ""}>${acc.cargando ? ic("LoaderCircle", "spin") + "Vi leter etter kjøpet ditt…" : "Gå inn " + ic("ArrowRight")}</button>
+          ${acc.cargando ? `<p id="acc-espera" class="login-help" style="margin-top:.75rem">Dette tar noen sekunder. Ikke lukk eller oppdater siden.</p>` : ""}
         </form>
-        <p class="login-help">${acc.estado === "error" ? `Tu as acheté avec une autre adresse ? Essaie avec celle-là. Si tu ne la trouves pas, écris-nous et on t'active l'accès.` : `Tu viens d'acheter ? L'activation peut prendre quelques minutes.`}</p>
+        <p class="login-help">${acc.estado === "error" ? `Kjøpte du med en annen e-postadresse? Prøv med den. Finner du den ikke, skriv til oss så aktiverer vi tilgangen din.` : `Har du akkurat kjøpt? Aktiveringen kan ta noen minutter.`}</p>
       </div>
     </div>
   </div>`);
@@ -209,32 +209,32 @@ window.accBuscar = async (ev) => {
   ev?.preventDefault();
   if (acc.cargando) return;                                       // ya hay una búsqueda en curso
   const email = ($("#f-email")?.value || "").trim().toLowerCase();
-  if (!email.includes("@")) { toast("Saisis d'abord ton adresse e-mail.", "info"); return; }
+  if (!email.includes("@")) { toast("Skriv inn e-postadressen din først.", "info"); return; }
   acc.email = email;
   const entrar = (msg, tipo) => { acc = { email: "", estado: "form", msg: "", cargando: false }; toast(msg, tipo); if (location.hash === "#/") router(); else location.hash = "#/"; };
-  if (!accesoActivo()) { guardarCuenta(email, [CONFIG.PRODUCTO_BASE], false); entrar("Mode test : accès ouvert 💛", "gold"); return; }
+  if (!accesoActivo()) { guardarCuenta(email, [CONFIG.PRODUCTO_BASE], false); entrar("Testmodus: åpen tilgang 💛", "gold"); return; }
   acc.cargando = true; acc.estado = "form"; viewAcceso();
-  const aviso = setTimeout(() => { const el = $("#acc-espera"); if (el) el.textContent = "On y est presque : nous cherchons encore ton achat. Ne ferme pas la page."; }, 7000);
+  const aviso = setTimeout(() => { const el = $("#acc-espera"); if (el) el.textContent = "Vi er der nesten: vi leter fortsatt etter kjøpet ditt. Ikke lukk siden."; }, 7000);
   try {
     const r = await consultarAcceso(email);
     clearTimeout(aviso); acc.cargando = false;
     if (r.ok && r.encontrado && r.productos.includes(CONFIG.PRODUCTO_BASE)) {
       guardarCuenta(email, r.productos, true, r.fecha);
-      entrar("Nous avons trouvé ton achat ! Bienvenue 💛"); return;
+      entrar("Vi fant kjøpet ditt! Velkommen 💛"); return;
     }
-    acc.estado = "error"; acc.msg = "Nous ne trouvons aucun achat avec cette adresse e-mail. Vérifie que c'est bien celle utilisée pour payer.";
-  } catch (e) { clearTimeout(aviso); acc.cargando = false; acc.estado = "error"; acc.msg = "Ça prend plus de temps que d'habitude. Appuie à nouveau sur « Entrer » : ton e-mail est déjà saisi."; }
+    acc.estado = "error"; acc.msg = "Vi finner ingen kjøp med denne e-postadressen. Sjekk at det er den samme som du brukte til å betale.";
+  } catch (e) { clearTimeout(aviso); acc.cargando = false; acc.estado = "error"; acc.msg = "Dette tar lengre tid enn vanlig. Trykk på «Enter» igjen: e-posten din er allerede fylt inn."; }
   viewAcceso();
 };
 window.accActualizar = async () => {
   const c = state.cuenta; if (!c?.email) { accSalir(); return; }
-  if (!accesoActivo()) { toast("Mode test : aucun tableau connecté.", "info"); return; }
-  toast("Nous vérifions tes achats…", "info");
+  if (!accesoActivo()) { toast("Testmodus: ingen tabell koblet til.", "info"); return; }
+  toast("Vi sjekker kjøpene dine…", "info");
   try {
     const r = await consultarAcceso(c.email);
-    if (r.ok && r.encontrado) { const antes = (c.productos || []).join(); guardarCuenta(c.email, r.productos, true, r.fecha); toast(antes !== r.productos.join() ? "C'est fait ! Tes accès ont été mis à jour 💛" : "Tes achats sont à jour."); router(); }
-    else toast("Aucun achat n'apparaît encore avec cette adresse.", "info");
-  } catch (e) { toast("Connexion impossible. Réessaie.", "info"); }
+    if (r.ok && r.encontrado) { const antes = (c.productos || []).join(); guardarCuenta(c.email, r.productos, true, r.fecha); toast(antes !== r.productos.join() ? "Det er i orden! Tilgangene dine er oppdatert 💛" : "Kjøpene dine er oppdatert."); router(); }
+    else toast("Ingen kjøp er registrert på denne adressen ennå.", "info");
+  } catch (e) { toast("Tilkobling mislyktes. Prøv igjen.", "info"); }
 };
 window.accSalir = () => { delete state.cuenta; delete state.pruebaPremium; delete state.pruebaDieta; delete state.pruebaNoche; save(); acc = { email: "", estado: "form", msg: "", cargando: false }; go("#/"); };
 
@@ -247,32 +247,32 @@ function diaActual() {
 
 /* ---------- Materiales ---------- */
 const REGALOS = [
-  { titulo: "Tisanes légèreté", desc: "La recette complète des tisanes", archivo: "regalos/suero-de-la-delgadez-tes.pdf" },
-  { titulo: "20 smoothies légers", desc: "Des smoothies pratiques pour tous les jours", archivo: "regalos/20-licuados-adelgazantes.pdf" },
-  { titulo: "20 recettes détox", desc: "Pour dégonfler et te sentir plus fraîche", archivo: "regalos/20-recetas-detox.pdf" },
-  { titulo: "40 desserts", desc: "Des douceurs amies du métabolisme", archivo: "regalos/40-postres-metabolismo.pdf" },
-  { titulo: "Astuces pour avancer plus vite", desc: "Pour progresser plus facilement", archivo: "regalos/tips-para-acelerar.pdf" }
+  { titulo: "Urteteer for en lettere følelse", desc: "Den komplette oppskriften på urteteer", archivo: "regalos/suero-de-la-delgadez-tes.pdf" },
+  { titulo: "20 lette smoothier", desc: "Praktiske smoothier for hver dag", archivo: "regalos/20-licuados-adelgazantes.pdf" },
+  { titulo: "20 oppskrifter for en lettere kropp", desc: "For å føle deg lettere og friskere", archivo: "regalos/20-recetas-detox.pdf" },
+  { titulo: "40 desserter", desc: "Søtsaker som er venner med forbrenningen", archivo: "regalos/40-postres-metabolismo.pdf" },
+  { titulo: "Triks for å komme raskere i gang", desc: "For å gjøre fremgang lettere", archivo: "regalos/tips-para-acelerar.pdf" }
 ];
-const PROTOCOLOS = ["Matin", "Soir", "Fête", "Voyage", "Invitations", "Flemme et fatigue", "Repas à emporter", "Week-end", "SPM et cycle", "Stress et anxiété"]
+const PROTOCOLOS = ["Morgen", "Kveld", "Fest", "Reise", "Invitasjoner", "Giddalaus og sliten", "Takeaway", "Helg", "PMS og syklus", "Stress og uro"]
   .map((t, i) => ({ titulo: t, archivo: `materiales/protocolos/protocolo-${pad2(i + 1)}.html` }));
-const RECETAS = ["Eau aubergine et citron", "Smoothie carotte et gingembre", "Smoothie banane verte et cannelle", "Jus betterave et orange", "Jus pastèque et menthe", "Eau concombre et menthe", "Jus ananas et curcuma", "Jus raisin noir et cannelle", "Jus fraise et chia", "Limonade gingembre et menthe", "Smoothie papaye et lin", "Smoothie betterave et pomme", "Smoothie fruit de la passion et avoine", "Jus carotte et orange"]
+const RECETAS = ["Vann med aubergine og sitron", "Smoothie med gulrot og ingefær", "Smoothie med grønn banan og kanel", "Juice med rødbete og appelsin", "Juice med vannmelon og mynte", "Vann med agurk og mynte", "Juice med ananas og gurkemeie", "Juice med mørke druer og kanel", "Juice med jordbær og chiafrø", "Limonade med ingefær og mynte", "Smoothie med papaya og linfrø", "Smoothie med rødbete og eple", "Smoothie med pasjonsfrukt og havre", "Juice med gulrot og appelsin"]
   .map((t, i) => ({ titulo: t, archivo: `materiales/recetas/receta-${pad2(i + 1)}.html` }));
-const RITUALES = ["Activer la circulation", "Dégonfler", "Soulager les douleurs", "Stimuler le transit", "Se sentir plus légère"]
+const RITUALES = ["Få i gang blodsirkulasjonen", "Føle deg mindre oppblåst", "Lindre smerter", "Få i gang magen", "Føle deg lettere"]
   .map((t, i) => ({ titulo: t, archivo: `materiales/rituales/ritual-${pad2(i + 1)}.html` }));
 
 /* ---------- La Dieta Anti-Insulina (OTO 1): módulo para quien la compró ---------- */
 const DIETA = {
-  nombre: "Le Plan Repas Anti-Pics", sub: "21 jours de déjeuners et de dîners",
-  semanas: { 1: "Semaine 1 · Remise à zéro", 2: "Semaine 2 · Activation", 3: "Semaine 3 · Consolidation" },
+  nombre: "Måltidsplanen uten topper", sub: "21 dager med lunsj og middag",
+  semanas: { 1: "Uke 1 · Nullstilling", 2: "Uke 2 · Aktivering", 3: "Uke 3 · Befesting" },
   materiales: [
-    { titulo: "La règle de l'ordre de l'assiette", sub: "L'astuce de 10 secondes", icono: "Utensils", archivo: "dieta/regla.html" },
-    { titulo: "Liste de courses de la semaine", sub: "3 semaines + 15 équivalences", icono: "FileText", archivo: "dieta/compras.html" },
-    { titulo: "Carte d'urgence", sub: "Pizzeria, grill, traiteur, livraison", icono: "Umbrella", archivo: "dieta/emergencia.html" },
-    { titulo: "7 plats en 10 minutes", sub: "Pour les jours où tu rentres épuisée", icono: "Sparkles", archivo: "dieta/rapidos.html" }
+    { titulo: "Tallerkenrekkefølgen", sub: "10-sekunderstrikset", icono: "Utensils", archivo: "dieta/regla.html" },
+    { titulo: "Ukens handleliste", sub: "3 uker + 15 byttealternativer", icono: "FileText", archivo: "dieta/compras.html" },
+    { titulo: "Nødkort", sub: "Pizzeria, grill, ferdigmat, levering", icono: "Umbrella", archivo: "dieta/emergencia.html" },
+    { titulo: "7 retter på 10 minutter", sub: "For dagene du kommer hjem helt utslitt", icono: "Sparkles", archivo: "dieta/rapidos.html" }
   ]
 };
 const tieneDieta = () => tiene(CONFIG.PRODUCTO_DIETA);
-window.abrirDietaDia = d => abrirHtml(`dieta/dia-${pad2(d)}.html`, `Jour ${d} · Mon assiette`);
+window.abrirDietaDia = d => abrirHtml(`dieta/dia-${pad2(d)}.html`, `Dag ${d} · Tallerkenen min`);
 window.abrirDietaMat = i => { const m = DIETA.materiales[i]; abrirHtml(m.archivo, m.titulo); };
 
 /* ---------- Visor de páginas HTML (días, protocolos, recetas, rituales, evolución) ---------- */
@@ -280,7 +280,7 @@ let visor = null;
 window.abrirHtml = (src, titulo) => {
   cerrarHtml(true);
   const el = document.createElement("div"); el.className = "viewer";
-  el.innerHTML = `<header><button class="vback" onclick="cerrarHtml()" aria-label="Retour">${ic("ChevronLeft")}</button><p class="vtitle truncate">${esc(titulo)}</p><button class="vprint" onclick="imprimirHtml()" aria-label="Imprimer ou enregistrer en PDF">${ic("Printer")} Imprimer</button></header><iframe src="${esc(src)}" title="${esc(titulo)}"></iframe>`;
+  el.innerHTML = `<header><button class="vback" onclick="cerrarHtml()" aria-label="Tilbake">${ic("ChevronLeft")}</button><p class="vtitle truncate">${esc(titulo)}</p><button class="vprint" onclick="imprimirHtml()" aria-label="Skriv ut eller lagre som PDF">${ic("Printer")} Skriv ut</button></header><iframe src="${esc(src)}" title="${esc(titulo)}"></iframe>`;
   document.body.appendChild(el); document.body.style.overflow = "hidden"; visor = el;
   history.pushState({ overlay: true }, "");
   const fr = el.querySelector("iframe");
@@ -290,16 +290,16 @@ window.abrirHtml = (src, titulo) => {
       // Las páginas llaman a sendPrompt('Volver' | 'Regalos' | 'Club' | 'Evolución' | 'Dra.')
       w.sendPrompt = (txt) => {
         const c = (txt || "").toLowerCase();
-        if (c.includes("volver") || c.includes("voltar") || c.includes("vissza") || c.includes("retour")) return cerrarHtml();
-        if (c.includes("regalo") || c.includes("presente") || c.includes("ajándék") || c.includes("cadeau")) { cerrarHtml(); go("#/regalos"); return; }
+        if (c.includes("volver") || c.includes("voltar") || c.includes("vissza") || c.includes("retour") || c.includes("tilbake")) return cerrarHtml();
+        if (c.includes("regalo") || c.includes("presente") || c.includes("ajándék") || c.includes("cadeau") || c.includes("gave")) { cerrarHtml(); go("#/regalos"); return; }
         if (c.includes("club") || c.includes("premium") || c.includes("klub")) { cerrarHtml(); go("#/club"); return; }
-        if (c.includes("evoluci") || c.includes("fejlőd") || c.includes("évolution") || c.includes("evolution")) { cerrarHtml(); setTimeout(abrirEvolucion, 50); return; }
+        if (c.includes("evoluci") || c.includes("fejlőd") || c.includes("évolution") || c.includes("evolution") || c.includes("utvikling")) { cerrarHtml(); setTimeout(abrirEvolucion, 50); return; }
         if (c.includes("dra") || c.includes("whatsapp") || c.includes("doktor") || c.includes("docteur")) { cerrarHtml(); abrirWhatsApp(); return; }
-        if (c.includes("regla") || c.includes("szabály") || c.includes("tányérsorrend") || c.includes("règle") || c.includes("regle") || c.includes("ordre de l")) { cerrarHtml(true); setTimeout(() => abrirDietaMat(0), 30); return; }
-        if (c.includes("compra") || c.includes("bevásárl") || c.includes("courses")) { cerrarHtml(true); setTimeout(() => abrirDietaMat(1), 30); return; }
-        if (c.includes("emergencia") || c.includes("vészhelyzet") || c.includes("urgence")) { cerrarHtml(true); setTimeout(() => abrirDietaMat(2), 30); return; }
-        if (c.includes("rápido") || c.includes("rapido") || c.includes("10 perc") || c.includes("rapide") || c.includes("10 minutes")) { cerrarHtml(true); setTimeout(() => abrirDietaMat(3), 30); return; }
-        if (c.includes("dieta") || c.includes("étrend") || c.includes("plan repas")) { cerrarHtml(); go("#/dieta"); return; }
+        if (c.includes("regla") || c.includes("szabály") || c.includes("tányérsorrend") || c.includes("règle") || c.includes("regle") || c.includes("ordre de l") || c.includes("regel")) { cerrarHtml(true); setTimeout(() => abrirDietaMat(0), 30); return; }
+        if (c.includes("compra") || c.includes("bevásárl") || c.includes("courses") || c.includes("handle")) { cerrarHtml(true); setTimeout(() => abrirDietaMat(1), 30); return; }
+        if (c.includes("emergencia") || c.includes("vészhelyzet") || c.includes("urgence") || c.includes("krise")) { cerrarHtml(true); setTimeout(() => abrirDietaMat(2), 30); return; }
+        if (c.includes("rápido") || c.includes("rapido") || c.includes("10 perc") || c.includes("rapide") || c.includes("10 minutes") || c.includes("rask")) { cerrarHtml(true); setTimeout(() => abrirDietaMat(3), 30); return; }
+        if (c.includes("dieta") || c.includes("étrend") || c.includes("plan repas") || c.includes("måltidsplan")) { cerrarHtml(); go("#/dieta"); return; }
       };
       const st = d.createElement("style");
       st.textContent = `.topbar,.backlink{display:none!important}.screen{min-height:auto!important}.body{padding-top:14px!important}
@@ -320,7 +320,7 @@ window.imprimirHtml = () => {
   try { fr.contentDocument?.querySelectorAll(".acc").forEach(a => a.classList.add("open")); w.focus(); w.print(); } catch (e) { window.print(); }
 };
 window.addEventListener("popstate", () => { if (visor) cerrarHtml(true); if (hoja) cerrarHoja(true); });
-window.abrirEvolucion = () => abrirHtml("evolucion.html", "Mon évolution");
+window.abrirEvolucion = () => abrirHtml("evolucion.html", "Utviklingen min");
 // El botón de la Doctora abre el chat de la app (#/doctora). Si algún día se conecta el número de Meta,
 // poner CONFIG.WHATSAPP_REAL = true y el botón vuelve a abrir WhatsApp de verdad.
 window.abrirWhatsApp = () => {
@@ -335,35 +335,35 @@ function respuestaDoctora(txt) {
   const t = (txt || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const dia = diaActual();
   const R = [
-    [/dulce|antojo|chocolate|postre|azucar|golosina|edes|csoki|sutemeny|desszert|nassol|sovarg|cukor|sucre|sucré|fringale|gateau|dessert|bonbon|grignot/, "Les envies de sucré, c'est l'insuline qui réclame du sucre rapide 🍫 Essaie ça : bois ton smoothie de l'Astuce, attends 15 minutes et mange quelque chose de protéiné (un œuf, un yaourt nature ou une poignée d'oléagineux). Si tu as encore envie de sucré, choisis l'un des 40 desserts dans Mes cadeaux : ils sont pensés pour ne pas déclencher de pic. Tu peux le faire ! 💛"],
-    [/hinchad|inflamad|panza dura|gases|digest|retencion|retengo|puffad|felfuv|felfuj|gazos|emeszt|vizvisszatart|gonfl|ballonn|ventre|retention/, "Les ballonnements diminuent souvent dès les premiers jours si tu es régulière 💧 Aujourd'hui : bois le smoothie à jeun, ajoute 2 litres d'eau, évite les farines blanches et les sodas, et essaie le rituel « Dégonfler » dans Ressources. Si tu te sens lourde le soir, l'infusion du soir aide beaucoup."],
-    [/cumple|fiesta|asado|salida|restaurant|evento|casamiento|reunion|szulinap|buli|parti|lakodalom|eskuvo|etterem|vendeg|unnep|karacsony|grill|anniversaire|fete|soiree|mariage|resto|repas de famille|noel|apero|barbecue/, "Profite sans culpabiliser ! 🎉 Trois clés : 1) bois le smoothie avant de partir, 2) commence toujours par la salade ou la viande, et garde le pain et le dessert pour la fin, 3) le lendemain, reprends ta routine normale sans compenser. Dans Ressources, tu as le protocole « Fête » avec tout le pas à pas."],
-    [/no baje|no bajo|estancad|no adelgaz|igual peso|mismo peso|no funciona|nem fogy|nem megy le|ugyanannyi|megallt|nem mukodik|nem mozdul|stagn|bloque|rien ne bouge|marche pas|fonctionne pas|pas perdu/, "C'est très courant de stagner quelques jours : le corps s'adapte avant de relâcher à nouveau 💪 Faisons le point : tu bois le smoothie tous les jours à la même heure ? Tu dors au moins 7 heures ? Tu respectes l'ordre de l'assiette (légumes → protéines → féculents) ? Fie-toi aussi à ton tour de taille et à tes vêtements, pas seulement à la balance : souvent, on le sent d'abord dans le jean."],
-    [/que (truco|mezcla|tomo)|cual tomo|receta|preparo|licuado|ingrediente|recept|turmix|mit igyak|melyik|hozzavalo|recette|smoothie|astuce|quel|ingredient|prepar/, "Pour aujourd'hui (jour " + dia + "), je te conseille le smoothie de base de l'Astuce à jeun, et une recette de Ressources → Recettes en milieu d'après-midi 🥤 Si tu te lasses, alterne entre l'eau concombre et menthe, le jus ananas et curcuma ou le smoothie papaye et lin."],
-    [/hambre|ansiedad|ansiosa|picoteo|como mucho|ehes|eheseg|szorong|falatoz|sokat eszem|farkaseh|faim|anxi|stress|je mange trop|craque/, "Quand tu as très faim, il manque presque toujours des protéines ou du sommeil 😊 Ajoute des protéines à chaque repas, bois de l'eau avant de manger et ne saute pas le déjeuner. Si les fringales arrivent le soir, le protocole « Stress et anxiété » de Ressources va t'aider."],
-    [/dormir|sueno|insomnio|cansad|energia|fiaca|pereza|alvas|aludni|alszom|almatlan|faradt|lusta|dormir|sommeil|insomni|fatigu|energie|flemme/, "Le repos est essentiel pour que l'insuline baisse 🌙 Essaie de dîner 2 heures avant de te coucher, d'éteindre les écrans 20 minutes avant et de boire une infusion apaisante. Si tu manques d'énergie dans la journée, regarde le protocole « Flemme et fatigue » dans Ressources."],
-    [/medic|pastilla|diabet|presion|embaraz|lactanc|tiroides|enfermedad|gyogyszer|tabletta|cukorbeteg|vernyomas|terhes|szoptat|pajzsmirigy|betegseg|orvos|medicament|traitement|diabete|tension|enceinte|allait|thyroide|maladie|medecin/, "Ça, tu dois absolument en parler à ton médecin traitant 🩺 Moi, je t'accompagne pour la routine et les habitudes, mais je ne remplace pas une consultation médicale. Ne modifie jamais un traitement sans l'avis de ton médecin."],
-    [/hola|buen dia|buenas|como estas|szia|sziasztok|hello|jo reggelt|jo napot|hogy vagy|bonjour|salut|coucou|bonsoir|ca va/, "Coucou ! 💛 Ça me fait plaisir de te lire. Aujourd'hui, tu es au jour " + dia + " sur 21. Raconte-moi : comment tu t'es sentie hier avec le smoothie et avec tes repas ?"],
-    [/gracias|genial|buenisimo|perfecto|joya|koszi|koszonom|szuper|tokeletes|klassz|merci|super|genial|parfait/, "Avec plaisir ! 💛 Continue comme ça, tu avances très bien. Je suis là quand tu as besoin de moi."]
+    [/dulce|antojo|chocolate|postre|azucar|golosina|edes|csoki|sutemeny|desszert|nassol|sovarg|cukor|sucre|sucré|fringale|gateau|dessert|bonbon|grignot|søtt|søtsug|sjokolade|sukker|godteri|kake/, "Søtsug betyr at insulinet roper etter raskt sukker 🍫 Prøv dette: drikk trikssmoothien din, vent 15 minutter og spis noe proteinrikt (et egg, litt naturell yoghurt eller en neve nøtter). Hvis du fortsatt har lyst på noe søtt, velg en av de 40 dessertene under Mine gaver: de er laget for å ikke gi noen insulintopp. Du klarer dette! 💛"],
+    [/hinchad|inflamad|panza dura|gases|digest|retencion|retengo|puffad|felfuv|felfuj|gazos|emeszt|vizvisszatart|gonfl|ballonn|ventre|retention|oppblåst|hard mage|luft|fordøyelse|vann i kroppen|hovne/, "Oppblåsthet blir ofte mye bedre allerede de første dagene hvis du er konsekvent 💧 I dag: drikk smoothien på tom mage, legg til 2 liter vann, unngå hvitt mel og brus, og prøv ritualet «Mindre oppblåst» under Ressurser. Hvis du føler deg tung på kvelden, hjelper kveldsurteteen veldig mye."],
+    [/cumple|fiesta|asado|salida|restaurant|evento|casamiento|reunion|szulinap|buli|parti|lakodalom|eskuvo|etterem|vendeg|unnep|karacsony|grill|anniversaire|fete|soiree|mariage|resto|repas de famille|noel|apero|barbecue|bursdag|fest|selskap|bryllup|julebord|jul|middag/, "Kos deg uten dårlig samvittighet! 🎉 Tre nøkler: 1) drikk smoothien før du drar, 2) start alltid med salaten eller kjøttet, og spar brødet og desserten til slutt, 3) dagen etter går du tilbake til din vanlige rutine uten å kompensere. Under Ressurser finner du protokollen «Fest» med alt steg for steg."],
+    [/no baje|no bajo|estancad|no adelgaz|igual peso|mismo peso|no funciona|nem fogy|nem megy le|ugyanannyi|megallt|nem mukodik|nem mozdul|stagn|bloque|rien ne bouge|marche pas|fonctionne pas|pas perdu|går ikke ned|står stille|samme vekt|funker ikke|virker ikke/, "Det er veldig vanlig å stå stille i noen dager: kroppen tilpasser seg før den slipper taket igjen 💪 La oss ta en sjekk: drikker du smoothien hver dag til samme tid? Sover du minst 7 timer? Følger du rekkefølgen på tallerkenen (grønnsaker → proteiner → karbohydrater)? Stol også på midjemålet og klærne dine, ikke bare på vekten: ofte merker man det først på jeansen."],
+    [/que (truco|mezcla|tomo)|cual tomo|receta|preparo|licuado|ingrediente|recept|turmix|mit igyak|melyik|hozzavalo|recette|smoothie|astuce|quel|ingredient|prepar|hvilket triks|hvilken blanding|hva skal jeg drikke|oppskrift|hva lager jeg|ingrediens/, "For i dag (dag " + dia + ") anbefaler jeg den vanlige trikssmoothien på tom mage, og en oppskrift fra Ressurser → Oppskrifter midt på ettermiddagen 🥤 Hvis du blir lei, kan du bytte på med vann med agurk og mynte, juice av ananas og gurkemeie eller smoothie med papaya og linfrø."],
+    [/hambre|ansiedad|ansiosa|picoteo|como mucho|ehes|eheseg|szorong|falatoz|sokat eszem|farkaseh|faim|anxi|stress|je mange trop|craque|sulten|sult|stressa|småspising|spiser for mye|ulvehunger/, "Når du er veldig sulten, mangler det nesten alltid proteiner eller søvn 😊 Legg til proteiner i hvert måltid, drikk vann før du spiser og ikke hopp over lunsjen. Hvis småsulten melder seg på kvelden, vil protokollen «Stress og uro» under Ressurser hjelpe deg."],
+    [/dormir|sueno|insomnio|cansad|energia|fiaca|pereza|alvas|aludni|alszom|almatlan|faradt|lusta|dormir|sommeil|insomni|fatigu|energie|flemme|sove|søvn|søvnløs|trøtt|slapp|giddesløs/, "Hvile er helt avgjørende for at insulinet skal gå ned 🌙 Prøv å spise middag 2 timer før du legger deg, skru av skjermer 20 minutter før og drikk en beroligende urtete. Hvis du mangler energi i løpet av dagen, sjekk ut protokollen «Slapp og trøtt» under Ressurser."],
+    [/medic|pastilla|diabet|presion|embaraz|lactanc|tiroides|enfermedad|gyogyszer|tabletta|cukorbeteg|vernyomas|terhes|szoptat|pajzsmirigy|betegseg|orvos|medicament|traitement|diabete|tension|enceinte|allait|thyroide|maladie|medecin|medisin|pille|blodtrykk|gravid|ammer|stoffskifte|sykdom|lege/, "Dette må du absolutt snakke med fastlegen din om 🩺 Jeg hjelper deg med rutinen og vanene, men jeg erstatter ikke en legetime. Du må aldri endre på medisiner uten å ha snakket med legen din."],
+    [/hola|buen dia|buenas|como estas|szia|sziasztok|hello|jo reggelt|jo napot|hogy vagy|bonjour|salut|coucou|bonsoir|ca va|hei|hallo|god morgen|god dag|hvordan går det|heisann/, "Hei! 💛 Så koselig å høre fra deg. I dag er du på dag " + dia + " av 21. Fortell meg: hvordan føltes det i går med smoothien og måltidene dine?"],
+    [/gracias|genial|buenisimo|perfecto|joya|koszi|koszonom|szuper|tokeletes|klassz|merci|super|genial|parfait|takk|supert|kjempebra|perfekt|nydelig/, "Bare hyggelig! 💛 Fortsett slik, du er kjempeflink. Jeg er her når du trenger meg."]
   ];
   for (const [re, r] of R) if (re.test(t)) return r;
-  return "Je t'écoute 💛 Pour mieux t'aider, dis-m'en un peu plus : à quel jour de la routine tu en es, et qu'est-ce qui est le plus difficile en ce moment (envies de sucré, faim, ballonnements, organiser tes repas) ? En attendant, souviens-toi : smoothie à jeun, ordre de l'assiette et 2 litres d'eau. Un jour à la fois !";
+  return "Jeg lytter 💛 For å kunne hjelpe deg bedre, fortell meg litt mer: hvilken dag i rutinen er du på, og hva er det vanskeligste akkurat nå (søtsug, sult, oppblåsthet, planlegge måltidene)? I mellomtiden, husk: smoothie på tom mage, rekkefølgen på tallerkenen og 2 liter vann. En dag av gangen!";
 }
 /* ---------- Chat con la Doctora del Truco (aspecto de WhatsApp, responde con IA) ---------- */
 const CHAT_MAX = 120;                       // mensajes que se guardan en el teléfono
 let chatEnviando = false;
-const horaCorta = t => new Date(t).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+const horaCorta = t => new Date(t).toLocaleTimeString("nb-NO", { hour: "2-digit", minute: "2-digit" });
 const textoChat = s => esc(s).replace(/\n/g, "<br>");
 function chatMensajes() {
   if (!Array.isArray(state.chatDoctora) || !state.chatDoctora.length) {
     const nombre = ((state.cuenta && state.cuenta.email) || "").split("@")[0].split(/[._\-+\d]/)[0];
     const n = nombre ? nombre.charAt(0).toUpperCase() + nombre.slice(1) : "";
-    state.chatDoctora = [{ rol: "doctora", texto: `Coucou${n ? " " + n : ""} 💛 Je suis la Docteure de l'Astuce, l'assistante de Claudia. Je suis là 24 h/24 pour t'accompagner pendant tes 21 jours.\n\nDis-moi, à quel jour de la routine tu en es, et en quoi je peux t'aider aujourd'hui ?`, t: Date.now(), bienvenida: true }];
+    state.chatDoctora = [{ rol: "doctora", texto: `Hei${n ? " " + n : ""} 💛 Jeg er assistenten til Claudia. Jeg er her hele døgnet for å støtte deg gjennom dine 21 dager.\n\nFortell meg, hvilken dag i rutinen er du på, og hva kan jeg hjelpe deg med i dag?`, t: Date.now(), bienvenida: true }];
     save();
   }
   return state.chatDoctora;
 }
-const SUGERENCIAS = ["J'ai envie de sucré 🍫", "Quel smoothie je bois aujourd'hui ?", "Je me sens gonflée", "J'ai un anniversaire", "Rien n'a bougé cette semaine"];
+const SUGERENCIAS = ["Jeg har søtsug 🍫", "Hvilken smoothie skal jeg drikke i dag?", "Jeg føler meg oppblåst", "Jeg skal i bursdag", "Ingenting har skjedd denne uken"];
 function burbuja(m) {
   const yo = m.rol === "usuaria";
   return `<div class="wa-row ${yo ? "yo" : "ella"}"><div class="wa-msg ${m.error ? "err" : ""}"><span class="txt">${textoChat(m.texto)}</span><span class="meta">${horaCorta(m.t)}${yo ? ` <svg class="ticks" viewBox="0 0 16 11"><path d="M11.07.65 4.6 7.12 1.93 4.45.5 5.88l4.1 4.1L12.5 2.07zM15.5 2.07 14.07.65 7.6 7.12l-.9-.9-1.43 1.43 2.33 2.33z" fill="currentColor"/></svg>` : ""}</span></div></div>`;
@@ -375,20 +375,20 @@ function viewDoctora() {
   const soloBienvenida = msgs.length === 1;
   render(`<div class="wa-screen">
     <header class="wa-top">
-      <button class="wa-back" onclick="go('#/')" aria-label="Retour">${ic("ChevronLeft")}</button>
+      <button class="wa-back" onclick="go('#/')" aria-label="Tilbake">${ic("ChevronLeft")}</button>
       <img class="wa-av" src="assets/doctora.jpg" alt="">
-      <div class="wa-who"><p class="n">${esc(CONFIG.DRA)}</p><p class="s" id="wa-estado">en ligne</p></div>
+      <div class="wa-who"><p class="n">${esc(CONFIG.DRA)}</p><p class="s" id="wa-estado">på nett</p></div>
     </header>
     <div class="wa-body" id="wa-body">
-      <div class="wa-day"><span>AUJOURD'HUI</span></div>
-      <div class="wa-cifrado">🔒 Les messages sont privés. La docteure est l'assistante de Claudia, formée à sa méthode. Elle ne remplace pas ton médecin.</div>
+      <div class="wa-day"><span>I DAG</span></div>
+      <div class="wa-cifrado">🔒 Meldingene er private. Veilederen er Claudias assistent, opplært i hennes metode. Hun erstatter ikke legen din.</div>
       ${msgs.map(burbuja).join("")}
       <div class="wa-row ella" id="wa-typing" hidden><div class="wa-msg typing"><i></i><i></i><i></i></div></div>
     </div>
     ${soloBienvenida ? `<div class="wa-sug" id="wa-sug">${SUGERENCIAS.map(x => `<button onclick="chatSugerencia(this)">${esc(x)}</button>`).join("")}</div>` : ""}
     <form class="wa-bar" onsubmit="chatEnviar(event)">
-      <textarea id="wa-input" rows="1" placeholder="Message" oninput="chatAutoAlto(this)" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&window.innerWidth>700){event.preventDefault();chatEnviar(event)}"></textarea>
-      <button class="wa-send" type="submit" aria-label="Envoyer"><svg viewBox="0 0 24 24"><path d="M1.1 21.8 23 12 1.1 2.2 1 9.8l15.7 2.2L1 14.2z" fill="currentColor"/></svg></button>
+      <textarea id="wa-input" rows="1" placeholder="Melding" oninput="chatAutoAlto(this)" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&window.innerWidth>700){event.preventDefault();chatEnviar(event)}"></textarea>
+      <button class="wa-send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M1.1 21.8 23 12 1.1 2.2 1 9.8l15.7 2.2L1 14.2z" fill="currentColor"/></svg></button>
     </form>
   </div>`);
   chatAbajo();
@@ -406,14 +406,14 @@ window.chatEnviar = async (ev) => {
   const mio = { rol: "usuaria", texto, t: Date.now() };
   msgs.push(mio); save();
   const typing = $("#wa-typing"); typing.insertAdjacentHTML("beforebegin", burbuja(mio));
-  setTimeout(() => { typing.hidden = false; const e = $("#wa-estado"); if (e) e.textContent = "écrit…"; chatAbajo(); }, 600);
+  setTimeout(() => { typing.hidden = false; const e = $("#wa-estado"); if (e) e.textContent = "skriver…"; chatAbajo(); }, 600);
   chatAbajo();
   let resp;
   await new Promise(r => setTimeout(r, 1400 + Math.random() * 1200));
   resp = { rol: "doctora", texto: respuestaDoctora(texto, historial), t: Date.now() };
-  if (!resp) { resp = { rol: "doctora", texto: "La connexion a été coupée 😕 Renvoie ton message dans une minute.", t: Date.now(), error: true }; if (input && !input.value) input.value = texto; }
+  if (!resp) { resp = { rol: "doctora", texto: "Tilkoblingen ble brutt 😕 Send meldingen din på nytt om et minutt.", t: Date.now(), error: true }; if (input && !input.value) input.value = texto; }
   msgs.push(resp); state.chatDoctora = msgs.slice(-CHAT_MAX); save();
-  typing.hidden = true; const e = $("#wa-estado"); if (e) e.textContent = "en ligne";
+  typing.hidden = true; const e = $("#wa-estado"); if (e) e.textContent = "på nett";
   typing.insertAdjacentHTML("beforebegin", burbuja(resp)); chatAbajo();
   chatEnviando = false;
 };
@@ -423,7 +423,7 @@ let hoja = null;
 function abrirHoja(html, titulo) {
   cerrarHoja(true);
   const el = document.createElement("div"); el.className = "sheet-wrap";
-  el.innerHTML = `<div class="sheet-bg" onclick="cerrarHoja()"></div><div class="sheet"><div class="handle"></div><div class="head">${titulo ? `<h2 class="truncate">${esc(titulo)}</h2>` : "<span></span>"}<button class="close" onclick="cerrarHoja()" aria-label="Fermer">${ic("X")}</button></div><div class="content">${html}</div></div>`;
+  el.innerHTML = `<div class="sheet-bg" onclick="cerrarHoja()"></div><div class="sheet"><div class="handle"></div><div class="head">${titulo ? `<h2 class="truncate">${esc(titulo)}</h2>` : "<span></span>"}<button class="close" onclick="cerrarHoja()" aria-label="Lukk">${ic("X")}</button></div><div class="content">${html}</div></div>`;
   document.body.appendChild(el); document.body.style.overflow = "hidden"; hoja = el; history.pushState({ overlay: true }, "");
 }
 window.cerrarHoja = (silencioso) => { if (!hoja) return; hoja.remove(); hoja = null; document.body.style.overflow = ""; if (!silencioso && history.state && history.state.overlay) history.back(); };
@@ -433,14 +433,14 @@ function topbarJornada() {
   const premium = esPremium();
   const derecha = premium
     ? `<button class="action" onclick="abrirWhatsApp()"><span class="ic">${WA("")}</span><span>${esc(CONFIG.DRA)}</span></button>
-       <button class="action" onclick="abrirEvolucion()"><span class="ic">${ic("Camera", "", 1.8)}</span><span>Mon évolution</span></button>
-       <button class="action" onclick="go('#/regalos')"><span class="ic">${ic("Gift", "", 1.8)}</span><span>Cadeaux</span></button>`
-    : `<button class="chip-gift" onclick="go('#/regalos')">${ic("Gift")}<span>Cadeaux</span></button>
-       ${CONFIG.CLUB_URL ? `<button class="chip-banner" onclick="go('#/club')">${WA("wa")}<span class="t truncate">${esc(CONFIG.DRA)} sur WhatsApp</span><span class="go">${ic("ChevronRight")}</span></button>` : ""}`;
-  return `<header class="topbar"><div class="row"><button class="logo-btn" onclick="go('#/')" aria-label="Retour à l'accueil">${wb(44)}</button>${derecha}</div></header>`;
+       <button class="action" onclick="abrirEvolucion()"><span class="ic">${ic("Camera", "", 1.8)}</span><span>Min utvikling</span></button>
+       <button class="action" onclick="go('#/regalos')"><span class="ic">${ic("Gift", "", 1.8)}</span><span>Gaver</span></button>`
+    : `<button class="chip-gift" onclick="go('#/regalos')">${ic("Gift")}<span>Gaver</span></button>
+       ${CONFIG.CLUB_URL ? `<button class="chip-banner" onclick="go('#/club')">${WA("wa")}<span class="t truncate">${esc(CONFIG.DRA)} på WhatsApp</span><span class="go">${ic("ChevronRight")}</span></button>` : ""}`;
+  return `<header class="topbar"><div class="row"><button class="logo-btn" onclick="go('#/')" aria-label="Tilbake til forsiden">${wb(44)}</button>${derecha}</div></header>`;
 }
-const topbarSimple = (titulo, back = "history.back()") => `<header class="topbar simple"><div class="row"><button class="back-btn" onclick="${back}" aria-label="Retour">${ic("ChevronLeft")}</button><h1 class="truncate">${esc(titulo)}</h1></div></header>`;
-const brand = compact => `<div class="brand ${compact ? "compact" : ""}">${wb(compact ? 52 : 74)}<p class="word">CLUB <em>·</em> ASTUCE</p><div class="divider"><i></i><span>✦</span><i></i></div></div>`;
+const topbarSimple = (titulo, back = "history.back()") => `<header class="topbar simple"><div class="row"><button class="back-btn" onclick="${back}" aria-label="Tilbake">${ic("ChevronLeft")}</button><h1 class="truncate">${esc(titulo)}</h1></div></header>`;
+const brand = compact => `<div class="brand ${compact ? "compact" : ""}">${wb(compact ? 52 : 74)}<p class="word">TRIKSET<em>·</em>KLUBBEN</p><div class="divider"><i></i><span>✦</span><i></i></div></div>`;
 
 /* ---------- INICIO ---------- */
 function viewHome() {
@@ -448,25 +448,25 @@ function viewHome() {
   const cuerpo = premium
     ? `<div class="premium-home">
         <div class="crown">${ic("Crown")}</div>
-        <p class="pre">Tu fais partie du</p>
-        <h1>Club Premium</h1>
-        <p>Et tu as accès à la <b>${esc(CONFIG.DRA)} sur ton WhatsApp</b>.</p>
-        <button class="btn-club" onclick="go('#/jornada')">${ic("Crown", "", 1.8)}<span>Accéder à mon club</span>${ic("ChevronRight", "", 2.2)}</button>
+        <p class="pre">Du er en del av</p>
+        <h1>Premiumklubben</h1>
+        <p>Og du har tilgang til <b>${esc(CONFIG.DRA)} på WhatsAppen din</b>.</p>
+        <button class="btn-club" onclick="go('#/jornada')">${ic("Crown", "", 1.8)}<span>Gå til klubben min</span>${ic("ChevronRight", "", 2.2)}</button>
       </div>
       <div style="margin-top:1.25rem">${dietaCard()}${nocheCard()}${extrasCards()}</div>`
-    : `<p class="eyebrow">Mes accès</p>
-      <button class="access-card" onclick="go('#/jornada')"><span class="ic">${LEAF}</span><span class="mid"><span class="t">${esc(CONFIG.PROGRAMA)}</span><span class="s">Ma routine</span></span>${ic("ChevronRight", "chev")}</button>
+    : `<p class="eyebrow">Mine tilganger</p>
+      <button class="access-card" onclick="go('#/jornada')"><span class="ic">${LEAF}</span><span class="mid"><span class="t">${esc(CONFIG.PROGRAMA)}</span><span class="s">Rutinen min</span></span>${ic("ChevronRight", "chev")}</button>
       ${dietaCard()}${nocheCard()}${extrasCards()}
       ${CONFIG.CLUB_URL ? `<button class="gold-card" onclick="go('#/club')">
         <span class="wa">${WA("")}</span>
-        <span class="pre">Aie la</span>
-        <span class="big">${esc(CONFIG.DRA)} sur ton WhatsApp</span>
+        <span class="pre">Ha</span>
+        <span class="big">${esc(CONFIG.DRA)} på din WhatsApp</span>
         <span class="divider"><i></i><span>✦</span><i></i></span>
-        <span class="txt">${esc(CONFIG.PROGRAMA)} te montre le chemin ; la ${esc(CONFIG.DRA)} le parcourt avec toi sur WhatsApp.</span>
+        <span class="txt">${esc(CONFIG.PROGRAMA)} viser deg veien; ${esc(CONFIG.DRA)} går den med deg på WhatsApp.</span>
         <span class="go">${ic("ChevronRight")}</span>
       </button>` : ""}`;
   render(`<div class="screen home">
-    <button class="settings" onclick="go('#/perfil')" aria-label="Mon compte">${ic("Settings")}</button>
+    <button class="settings" onclick="go('#/perfil')" aria-label="Min konto">${ic("Settings")}</button>
     ${brand(premium)}
     ${cardInstalar()}
     ${cuerpo}
@@ -474,7 +474,7 @@ function viewHome() {
 }
 
 const dietaCard = () => tieneDieta()
-  ? `<button class="access-card dieta" onclick="go('#/dieta')"><span class="ic">${ic("Utensils")}</span><span class="mid"><span class="t">${esc(DIETA.nombre)}</span><span class="s">${esc(DIETA.sub)} · Jour ${diaActual()}</span></span>${ic("ChevronRight", "chev")}</button>`
+  ? `<button class="access-card dieta" onclick="go('#/dieta')"><span class="ic">${ic("Utensils")}</span><span class="mid"><span class="t">${esc(DIETA.nombre)}</span><span class="s">${esc(DIETA.sub)} · Dag ${diaActual()}</span></span>${ic("ChevronRight", "chev")}</button>`
   : bumpVisible() ? `<button class="access-card locked" onclick="abrirBump()"><span class="ic">${ic("Lock")}</span><span class="mid"><span class="t">${esc(DIETA.nombre)}</span><span class="s">${esc(DIETA.sub)} · ${esc(CONFIG.BUMP.precio)}</span></span>${ic("ChevronRight", "chev")}</button>` : "";
 
 /* ---------- JORNADA (21 días) ---------- */
@@ -482,25 +482,25 @@ function viewJornada() {
   const premium = esPremium(); const hoy = diaActual(); const hechos = hoy - 1; const pct = Math.round(hechos / CONFIG.DIAS_PLAN * 100);
   const dias = Array.from({ length: CONFIG.DIAS_PLAN }, (_, i) => i + 1).map(d => {
     const done = d < hoy, today = d === hoy;
-    return `<button class="day ${done ? "done" : ""} ${today ? "today" : ""}" onclick="abrirDia(${d})">${today ? `<span class="hoy">Auj.</span>` : ""}<span class="l">jour</span><span class="n">${d}</span>${done ? `<span class="chk">${ic("Check")}</span>` : ""}</button>`;
+    return `<button class="day ${done ? "done" : ""} ${today ? "today" : ""}" onclick="abrirDia(${d})">${today ? `<span class="hoy">I dag</span>` : ""}<span class="l">dag</span><span class="n">${d}</span>${done ? `<span class="chk">${ic("Check")}</span>` : ""}</button>`;
   }).join("");
   const B = CONFIG.BUMP; const bump = bumpVisible() ? `<div style="margin-bottom:1.5rem"><button class="bump-card" onclick="abrirBump()"><span class="ic">${ic(B.icono || "Salad")}</span><span class="mid"><p class="t">${esc(B.titulo)}</p><p class="s">${esc(B.sub)} · ${esc(B.precio)}</p></span>${ic("ChevronRight", "chev")}</button></div>` : "";
   render(`<div class="screen">
     ${topbarJornada()}
     <div class="jornada-body">
       <div class="jornada-head">
-        <p class="pre">Ton parcours</p>
-        <h1>21 jours pour ton résultat</h1>
+        <p class="pre">Din reise</p>
+        <h1>21 dager for resultatet ditt</h1>
         <div class="progress"><div class="track"><i class="fill" style="width:${pct}%"></i></div><span class="n">${hechos} / ${CONFIG.DIAS_PLAN}</span></div>
       </div>
       ${bump}
-      ${tieneDieta() ? `<button class="plato-hoy" onclick="abrirDietaDia(${hoy})"><span class="ic">${ic("Utensils")}</span><span class="mid"><p class="t">Mon assiette du jour · Jour ${hoy}</p><p class="s">${esc(platoDe(hoy))}</p></span>${ic("ChevronRight", "chev")}</button>` : ""}
+      ${tieneDieta() ? `<button class="plato-hoy" onclick="abrirDietaDia(${hoy})"><span class="ic">${ic("Utensils")}</span><span class="mid"><p class="t">Dagens tallerken · Dag ${hoy}</p><p class="s">${esc(platoDe(hoy))}</p></span>${ic("ChevronRight", "chev")}</button>` : ""}
       <div class="days">${dias}</div>
     </div>
   </div>`);
   bumpAutomatico();
 }
-window.abrirDia = d => abrirHtml(`dias/dia-${pad2(d)}${esPremium() ? "-premium" : ""}.html`, `Jour ${d}`);
+window.abrirDia = d => abrirHtml(`dias/dia-${pad2(d)}${esPremium() ? "-premium" : ""}.html`, `Dag ${d}`);
 
 /* Oferta interna (aparece sola algunas veces, como en la app original) */
 
@@ -534,11 +534,11 @@ function bumpAutomatico() {
 }
 window.abrirBump = () => {
   const B = CONFIG.BUMP;
-  abrirHoja(`<div class="bump-hero"><span class="ic">${ic(B.icono || "Salad")}</span><p class="pre">Offre exclusive pour toi</p><h2>${esc(B.nombre)}</h2><p>${esc(B.lead)}</p></div>
+  abrirHoja(`<div class="bump-hero"><span class="ic">${ic(B.icono || "Salad")}</span><p class="pre">Eksklusivt tilbud til deg</p><h2>${esc(B.nombre)}</h2><p>${esc(B.lead)}</p></div>
     <div class="bump-list">${B.incluye.map(i => `<div class="row">${ic("Check")}<p>${esc(i)}</p></div>`).join("")}</div>
-    <div class="bump-price"><p class="l">Paiement unique</p><p class="p">${esc(B.precio)}</p></div>
-    <button class="btn gold lg full" style="margin-top:1rem" onclick="irBump()">${esc(B.cta || ("Je le veux : " + B.nombre + " – " + B.precio))}</button>
-    <button class="bump-no" onclick="cerrarHoja()">Pas maintenant</button><div style="height:.5rem"></div>`);
+    <div class="bump-price"><p class="l">Engangsbetaling</p><p class="p">${esc(B.precio)}</p></div>
+    <button class="btn gold lg full" style="margin-top:1rem" onclick="irBump()">${esc(B.cta || ("Jeg vil ha det: " + B.nombre + " – " + B.precio))}</button>
+    <button class="bump-no" onclick="cerrarHoja()">Ikke nå</button><div style="height:.5rem"></div>`);
 };
 window.irBump = () => {
   state.bump = { ...(state.bump || {}), cerrada: true }; save();
@@ -548,13 +548,13 @@ window.irBump = () => {
 
 /* ---------- DIETA (#/dieta) ---------- */
 const PLATOS = window.DIETA_PLATOS || {};   // {n: "Almuerzo · Cena"} lo llena dieta-platos.js
-const platoDe = d => PLATOS[d] || "Déjeuner et dîner selon l'ordre de l'assiette";
+const platoDe = d => PLATOS[d] || "Lunsj og middag etter tallerkenrekkefølgen";
 function viewDieta() {
   if (!tieneDieta()) { go("#/"); return; }
   const hoy = diaActual(); const hechos = hoy - 1; const pct = Math.round(hechos / CONFIG.DIAS_PLAN * 100);
   const dias = Array.from({ length: CONFIG.DIAS_PLAN }, (_, i) => i + 1).map(d => {
     const done = d < hoy, today = d === hoy;
-    return `<button class="day ${done ? "done" : ""} ${today ? "today" : ""}" onclick="abrirDietaDia(${d})">${today ? `<span class="hoy">Auj.</span>` : ""}<span class="l">jour</span><span class="n">${d}</span>${done ? `<span class="chk">${ic("Check")}</span>` : ""}</button>`;
+    return `<button class="day ${done ? "done" : ""} ${today ? "today" : ""}" onclick="abrirDietaDia(${d})">${today ? `<span class="hoy">I dag</span>` : ""}<span class="l">dag</span><span class="n">${d}</span>${done ? `<span class="chk">${ic("Check")}</span>` : ""}</button>`;
   }).join("");
   const mats = DIETA.materiales.map((m, i) => `<button class="list-row" onclick="abrirDietaMat(${i})">${ic(m.icono, "lead")}<span class="t">${esc(m.titulo)}<small>${esc(m.sub)}</small></span>${ic("ChevronRight", "chev")}</button>`).join("");
   render(`<div class="screen">
@@ -562,13 +562,13 @@ function viewDieta() {
     <div class="jornada-body">
       <div class="jornada-head">
         <p class="pre">${esc(DIETA.semanas[hoy <= 7 ? 1 : hoy <= 14 ? 2 : 3])}</p>
-        <h1>Tes 21 jours de déjeuners et de dîners</h1>
+        <h1>Dine 21 dager med lunsj og middag</h1>
         <div class="progress"><div class="track"><i class="fill" style="width:${pct}%"></i></div><span class="n">${hechos} / ${CONFIG.DIAS_PLAN}</span></div>
       </div>
-      <div class="regla-box"><p class="t">L'ordre de l'assiette</p><div class="r"><span><b>1</b>Légumes</span><i>›</i><span><b>2</b>Protéines</span><i>›</i><span><b>3</b>Féculents</span></div></div>
-      <button class="plato-hoy" onclick="abrirDietaDia(${hoy})"><span class="ic">${ic("Utensils")}</span><span class="mid"><p class="t">Mon assiette du jour · Jour ${hoy}</p><p class="s">${esc(platoDe(hoy))}</p></span>${ic("ChevronRight", "chev")}</button>
+      <div class="regla-box"><p class="t">Rekkefølgen på tallerkenen</p><div class="r"><span><b>1</b>Grønnsaker</span><i>›</i><span><b>2</b>Proteiner</span><i>›</i><span><b>3</b>Karbohydrater</span></div></div>
+      <button class="plato-hoy" onclick="abrirDietaDia(${hoy})"><span class="ic">${ic("Utensils")}</span><span class="mid"><p class="t">Dagens tallerken · Dag ${hoy}</p><p class="s">${esc(platoDe(hoy))}</p></span>${ic("ChevronRight", "chev")}</button>
       <div class="days">${dias}</div>
-      <p class="sec-eyebrow" style="margin-top:1.5rem">Ressources</p>
+      <p class="sec-eyebrow" style="margin-top:1.5rem">Ressurser</p>
       <div class="list-card">${mats}</div>
     </div>
   </div>`);
@@ -578,19 +578,19 @@ function viewDieta() {
 const NOCHE = window.NOCHE || { audios: [], infusiones: [], focos: [], semanas: [] };
 const tieneNoche = () => tiene(CONFIG.PRODUCTO_NOCHE);
 const nocheCard = () => tieneNoche()
-  ? `<button class="access-card noche" onclick="go('#/noche')"><span class="ic">${LUNA}</span><span class="mid"><span class="t">${esc(NOCHE.nombre)}</span><span class="s">Ce soir · nuit ${diaActual()} sur 21</span></span>${ic("ChevronRight", "chev")}</button>`
-  : CONFIG.NOCHE_URL ? `<button class="access-card locked noche-lock" onclick="go('#/noche')"><span class="ic">${ic("Lock")}</span><span class="mid"><span class="t">${esc(NOCHE.nombre)}</span><span class="s">Dors mieux, moins gonflée · ${esc(CONFIG.NOCHE_PRECIO)}</span></span>${ic("ChevronRight", "chev")}</button>` : "";
+  ? `<button class="access-card noche" onclick="go('#/noche')"><span class="ic">${LUNA}</span><span class="mid"><span class="t">${esc(NOCHE.nombre)}</span><span class="s">I kveld · natt ${diaActual()} av 21</span></span>${ic("ChevronRight", "chev")}</button>`
+  : CONFIG.NOCHE_URL ? `<button class="access-card locked noche-lock" onclick="go('#/noche')"><span class="ic">${ic("Lock")}</span><span class="mid"><span class="t">${esc(NOCHE.nombre)}</span><span class="s">Sov bedre, føl deg lettere · ${esc(CONFIG.NOCHE_PRECIO)}</span></span>${ic("ChevronRight", "chev")}</button>` : "";
 // 22/12 (Max): Antojos y Licuados (upsells post-compra) también en «Mis accesos»; abren su propia página.
-const extrasCards = () => `<button class="access-card" onclick="location.href='antojos/'"><span class="ic" style="font-size:1.6rem">🍫</span><span class="mid"><span class="t">Envies sucrées sans pic</span><span class="s">30 recettes</span></span>${ic("ChevronRight", "chev")}</button><button class="access-card" onclick="location.href='licuados/'"><span class="ic" style="font-size:1.6rem">🥤</span><span class="mid"><span class="t">30 nouveaux smoothies</span><span class="s">Un différent pour chaque jour</span></span>${ic("ChevronRight", "chev")}</button>`;
+const extrasCards = () => `<button class="access-card" onclick="location.href='antojos/'"><span class="ic" style="font-size:1.6rem">🍫</span><span class="mid"><span class="t">Søtt uten topper</span><span class="s">30 oppskrifter</span></span>${ic("ChevronRight", "chev")}</button><button class="access-card" onclick="location.href='licuados/'"><span class="ic" style="font-size:1.6rem">🥤</span><span class="mid"><span class="t">30 nye smoothier</span><span class="s">En ny for hver dag</span></span>${ic("ChevronRight", "chev")}</button>`;
 const LUNA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>`;
-const DIAS_SEMANA = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
+const DIAS_SEMANA = ["Søndag", "Mandag", "Tirsdag", "Onsdag", "Torsdag", "Fredag", "Lørdag"];
 function fechaNoche(n) { const ini = state.cuenta?.inicio ? new Date(state.cuenta.inicio) : new Date(); const d = new Date(ini.getTime()); d.setDate(d.getDate() + n - 1); return d; }
 const infusionDe = n => NOCHE.infusiones.find(x => x.dia === DIAS_SEMANA[fechaNoche(n).getDay()]) || NOCHE.infusiones[0];
 const audioDe = n => NOCHE.audios[(n - 1) % NOCHE.audios.length];
 const nochesHechas = () => (state.noche && state.noche.hechas) || {};
 window.marcarNoche = n => { state.noche = state.noche || { hechas: {} }; state.noche.hechas = state.noche.hechas || {}; if (state.noche.hechas[n]) delete state.noche.hechas[n]; else state.noche.hechas[n] = true; save(); viewNoche(location.hash.slice(8)); };
 function nocheTop(titulo, atras) {
-  return `<header class="noche-top"><button class="wa-back" onclick="${atras || "go('#/noche')"}" aria-label="Retour">${ic("ChevronLeft")}</button><p class="t truncate">${esc(titulo)}</p></header>`;
+  return `<header class="noche-top"><button class="wa-back" onclick="${atras || "go('#/noche')"}" aria-label="Tilbake">${ic("ChevronLeft")}</button><p class="t truncate">${esc(titulo)}</p></header>`;
 }
 function viewNoche(sub) {
   if (!tieneNoche()) { if (CONFIG.NOCHE_URL) nocheLanding(); else go("#/"); return; }
@@ -603,20 +603,20 @@ function viewNoche(sub) {
   if (parte === "plan") return noche21();
   const n = diaActual(); const inf = infusionDe(n); const au = audioDe(n); const hecha = !!nochesHechas()[n];
   const mods = [
-    ["ritual", "Clock", "Le rituel des 20 minutes", "Les 5 étapes avant de te coucher"],
-    ["infusiones", "Coffee", "Les 7 infusions de la nuit", "Une pour chaque jour de la semaine"],
-    ["audios", "Headphones", "Les 7 audios pour dormir", "Appuie sur lecture, ferme les yeux"],
-    ["cena", "Utensils", "Le dîner qui te laisse dormir", "Quoi dîner et à quelle heure"],
-    ["plan", "CalendarDays", "Le plan des 21 nuits", "Une nuit pour chaque jour de ton programme"]
+    ["ritual", "Clock", "20-minuttersritualet", "De 5 stegene før du legger deg"],
+    ["infusiones", "Coffee", "De 7 urteteene for natten", "Én for hver ukedag"],
+    ["audios", "Headphones", "De 7 lydfilene for å sove", "Trykk på play, lukk øynene"],
+    ["cena", "Utensils", "Middagen som lar deg sove", "Hva du bør spise til middag og når"],
+    ["plan", "CalendarDays", "Planen for de 21 nettene", "Én natt for hver dag i programmet ditt"]
   ];
   render(`<div class="screen noche-screen">
     ${nocheTop(NOCHE.nombre, "go('#/')")}
     <div class="noche-body">
-      <div class="noche-hero"><span class="moon">${LUNA}</span><p class="pre">${esc(NOCHE.semanas[n <= 7 ? 0 : n <= 14 ? 1 : 2] || "")}</p><h1>Ce soir · Nuit ${n}</h1><p class="foco">${esc(NOCHE.focos[n - 1] || "")}</p></div>
+      <div class="noche-hero"><span class="moon">${LUNA}</span><p class="pre">${esc(NOCHE.semanas[n <= 7 ? 0 : n <= 14 ? 1 : 2] || "")}</p><h1>I kveld · Natt ${n}</h1><p class="foco">${esc(NOCHE.focos[n - 1] || "")}</p></div>
       <div class="tonight">
-        <button class="tn-row" onclick="go('#/noche/infusiones')"><span class="emo">${inf.emoji}</span><span class="mid"><span class="l">L'infusion du jour · ${esc(inf.dia)}</span><span class="v">${esc(inf.nombre)}</span></span>${ic("ChevronRight", "chev")}</button>
-        <button class="tn-row" onclick="abrirAudio(${au.n})"><span class="emo">🎧</span><span class="mid"><span class="l">L'audio de ce soir</span><span class="v">${au.n} · ${esc(au.titulo)}</span></span>${ic("ChevronRight", "chev")}</button>
-        <button class="tn-check ${hecha ? "on" : ""}" onclick="marcarNoche(${n})">${hecha ? ic("CircleCheck") + " Ce soir, j'ai fait mon rituel" : "Coche : ce soir, j'ai fait mon rituel"}</button>
+        <button class="tn-row" onclick="go('#/noche/infusiones')"><span class="emo">${inf.emoji}</span><span class="mid"><span class="l">Dagens urtete · ${esc(inf.dia)}</span><span class="v">${esc(inf.nombre)}</span></span>${ic("ChevronRight", "chev")}</button>
+        <button class="tn-row" onclick="abrirAudio(${au.n})"><span class="emo">🎧</span><span class="mid"><span class="l">Kveldens lydspor</span><span class="v">${au.n} · ${esc(au.titulo)}</span></span>${ic("ChevronRight", "chev")}</button>
+        <button class="tn-check ${hecha ? "on" : ""}" onclick="marcarNoche(${n})">${hecha ? ic("CircleCheck") + " I kveld har jeg gjort rutinen min" : "Kryss av: i kveld har jeg gjort rutinen min"}</button>
       </div>
       <p class="intro-noche">${esc(NOCHE.intro)}</p>
       <div class="list-card">${mods.map(m => `<button class="list-row" onclick="go('#/noche/${m[0]}')">${ic(m[1], "lead")}<span class="t">${esc(m[2])}<small>${esc(m[3])}</small></span>${ic("ChevronRight", "chev")}</button>`).join("")}</div>
@@ -627,48 +627,48 @@ function viewNoche(sub) {
 function nocheLanding() {
   document.title = NOCHE.nombre;
   const mods = [
-    ["ritual", "Le rituel des 20 minutes", "Ce que tu fais avant de te coucher, étape par étape, pour éteindre le cortisol. Sans appareil, sans dépenser un centime. Et une version de 10 minutes pour les soirs où tu es épuisée."],
-    ["infusiones", "Les 7 infusions de la nuit", "Une pour chaque jour de la semaine : tilleul, camomille et verveine, mélisse, passiflore… Tout se trouve en magasin bio, rien de cher."],
-    ["audios", "Les audios pour dormir", "De courts audios avec la voix de Claudia, à écouter au lit pour calmer la tête qui tourne à mille."],
-    ["cena", "Le dîner qui te laisse dormir", "Quoi dîner et à quelle heure pour que la digestion ne te réveille pas à 3 h du matin. Et quoi faire si tu te réveilles quand même."],
-    ["plan", "Le plan des 21 nuits", "Une nuit pour chaque jour de ton programme, pour que le sommeil accompagne le smoothie du début à la fin."]
+    ["ritual", "20-minuttersritualet", "Det du gjør før du legger deg, steg for steg, for å skru av kortisolet. Uten apparater, uten å bruke en krone. Og en 10-minuttersversjon for de kveldene du er helt utslitt."],
+    ["infusiones", "De 7 urteteene for natten", "Én for hver ukedag: lind, kamille og jernurt, sitronmelisse, pasjonsblomst… Alt finnes i helsekostbutikken, ingenting dyrt."],
+    ["audios", "Lydfilene for å sove", "Korte lydfiler med stemmen til Claudia, som du kan høre på i sengen for å roe ned et hode som spinner."],
+    ["cena", "Middagen som lar deg sove", "Hva du bør spise til middag og når, slik at fordøyelsen ikke vekker deg klokken 3 om natten. Og hva du kan gjøre hvis du likevel våkner."],
+    ["plan", "Planen for de 21 nettene", "Én natt for hver dag i programmet ditt, slik at søvnen følger smoothien fra start til slutt."]
   ];
   render(`<div class="screen noche-screen">
     ${nocheTop(NOCHE.nombre, "go('#/')")}
     <div class="noche-body nl">
-      <p class="nl-kicker">Réservé à celles qui ont déjà commencé L'Astuce Insuline</p>
-      <h1 class="nl-h1">Tu fais tout bien le jour… <span>et tu le perds la nuit</span></h1>
-      <p class="nl-lead">Si tu te lèves gonflée alors que tu as bien mangé, si tu te réveilles à 3 h du matin la tête qui tourne à mille ou si l'après-midi tu mangerais tout ce qui te tombe sous la main, le problème n'est pas ce que tu manges. <b>C'est ta façon de dormir.</b></p>
-      <div class="nl-img"><img src="assets/noche/portada.jpg" alt="Le Secret de la Nuit dans l'application"></div>
+      <p class="nl-kicker">Kun for de som allerede har startet med Insulintrikset</p>
+      <h1 class="nl-h1">Du gjør alt riktig om dagen… <span>og ødelegger det om natten</span></h1>
+      <p class="nl-lead">Hvis du våkner oppblåst selv om du har spist bra, hvis du våkner kl. 3 om natten med tankekjør, eller hvis du på ettermiddagen kunne spist alt du kommer over, er ikke problemet det du spiser. <b>Det er måten du sover på.</b></p>
+      <div class="nl-img"><img src="assets/noche/portada.jpg" alt="Nattens hemmelighet i appen"></div>
 
-      <h2 class="nl-h2">Ce qui se passe pendant que tu dors</h2>
-      <p class="nl-p">Pendant la journée, le smoothie t'aide à faire baisser l'insuline. Mais quand tu dors mal, ton corps libère du <b>cortisol</b>. Et le cortisol ordonne au foie de lâcher du sucre dans le sang.</p>
-      <p class="nl-p">Résultat : tu te lèves avec <b>l'insuline déjà haute avant d'avoir avalé une seule bouchée</b>. C'est comme déboucher l'évier le jour et le reboucher la nuit. Tous les jours.</p>
-      <div class="nl-dato"><b>Près de 20 %</b><span>: c'est ce que peut perdre ta sensibilité à l'insuline après <b>une seule</b> nuit trop courte. Imagine des années de mauvais sommeil.</span></div>
+      <h2 class="nl-h2">Hva som skjer mens du sover</h2>
+      <p class="nl-p">I løpet av dagen hjelper smoothien deg med å senke insulinet. Men når du sover dårlig, skiller kroppen ut <b>kortisol</b>. Og kortisol gir leveren beskjed om å slippe sukker ut i blodet.</p>
+      <p class="nl-p">Resultat: du våkner med <b>allerede høy insulintopp før du har tatt en eneste bit</b>. Det er som å rense sluket om dagen og tette det igjen om natten. Hver dag.</p>
+      <div class="nl-dato"><b>Nesten 20 %</b><span>: det er hva insulinfølsomheten din kan tape seg etter <b>bare én</b> for kort natt. Tenk deg årevis med dårlig søvn.</span></div>
       <div class="nl-msgs">
-        <div class="nl-msg">« Clau, je fais tout bien et je me lève quand même gonflée. »</div>
-        <div class="nl-msg">« Je dors six heures et je me réveille plus fatiguée qu'au coucher. »</div>
+        <div class="nl-msg">«Jeg gjør alt riktig, men våkner likevel oppblåst.»</div>
+        <div class="nl-msg">«Jeg sover i seks timer og våkner mer sliten enn da jeg la meg.»</div>
       </div>
-      <p class="nl-big">Ce n'est pas l'âge. Ce n'est pas un manque de volonté. <span>C'est le cortisol.</span></p>
-      <p class="nl-p">Et ça se règle sans dormir dix heures : en éteignant le cortisol pendant les <b>20 dernières minutes de la journée</b>. Quand le cortisol baisse, ton corps passe en mode réparation : l'insuline baisse, ton corps puise dans ses réserves pour l'énergie et tu te réveilles <b>plus légère</b>.</p>
+      <p class="nl-big">Det er ikke alderen. Det er ikke mangel på viljestyrke. <span>Det er kortisolet.</span></p>
+      <p class="nl-p">Og det løses uten å sove ti timer: ved å skru av kortisolet de <b>siste 20 minuttene av dagen</b>. Når kortisolet synker, går kroppen over i reparasjonsmodus: insulinet synker, kroppen bruker av reservene sine for energi, og du våkner opp og føler deg <b>lettere</b>.</p>
 
-      <h2 class="nl-h2">Ce que tu trouves à l'intérieur</h2>
+      <h2 class="nl-h2">Dette finner du på innsiden</h2>
       ${mods.map((m, i) => `<div class="nl-mod"><img src="assets/noche/${m[0]}.jpg" alt=""><div class="mid"><p class="n">${i + 1}</p><p class="t">${esc(m[1])}</p><p class="d">${esc(m[2])}</p></div></div>`).join("")}
-      <p class="nl-p" style="text-align:center">Tout est dans cette application, <b>à côté de ton programme</b>. Tu l'actives aujourd'hui et dès ce soir tu fais ton premier rituel.</p>
+      <p class="nl-p" style="text-align:center">Alt finnes i denne appen, <b>ved siden av programmet ditt</b>. Du aktiverer den i dag, og allerede i kveld gjør du ditt første ritual.</p>
 
       <div class="nl-precio">
-        <p class="pre">Combien vaut un réveil sans ballonnements, avec l'insuline basse avant le petit-déjeuner ?</p>
-        <p class="ancla">Valeur : <s>${esc(CONFIG.NOCHE_ANCLA)}</s></p>
-        <p class="hoy">Aujourd'hui, dans l'application</p>
+        <p class="pre">Hva er det verdt å våkne uten oppblåsthet, med lavt insulinnivå før frokost?</p>
+        <p class="ancla">Verdi: <s>${esc(CONFIG.NOCHE_ANCLA)}</s></p>
+        <p class="hoy">I dag, i appen</p>
         <p class="precio">${esc(CONFIG.NOCHE_PRECIO)}</p>
-        <p class="once">Paiement unique · sans abonnement · à toi pour toujours</p>
+        <p class="once">Engangsbetaling · uten abonnement · din for alltid</p>
       </div>
-      <div class="nl-gar">${ic("ShieldCheck")}<div><p class="t">Garantie de 30 jours</p><p class="d">Si tu ne dors pas mieux et que tu ne te réveilles pas plus légère, écris-nous et on te rembourse. Sans questions.</p></div></div>
-      <ul class="nl-bullets">${["Accès immédiat, dans cette même application", "Tu te connectes avec le même e-mail", "Sans appareil, avec des ingrédients de magasin bio"].map(b => `<li>${ic("Check")} ${esc(b)}</li>`).join("")}</ul>
-      <p class="nl-final">Tu peux continuer à tout bien faire le jour et le perdre la nuit… ou faire en sorte que <b>ton corps travaille pour toi même pendant que tu dors</b>.</p>
-      <p class="nl-ya">Tu l'as déjà acheté ? <button onclick="accActualizar()">Actualiser mes achats</button></p>
+      <div class="nl-gar">${ic("ShieldCheck")}<div><p class="t">30 dagers garanti</p><p class="d">Hvis du ikke sover bedre og våkner opp og føler deg lettere, skriv til oss, så refunderer vi deg. Uten spørsmål.</p></div></div>
+      <ul class="nl-bullets">${["Umiddelbar tilgang, i denne samme appen", "Du logger inn med samme e-post", "Uten utstyr, med vanlige ingredienser fra matbutikken"].map(b => `<li>${ic("Check")} ${esc(b)}</li>`).join("")}</ul>
+      <p class="nl-final">Du kan fortsette å gjøre alt riktig om dagen og ødelegge det om natten… eller sørge for at <b>kroppen din jobber for deg selv mens du sover</b>.</p>
+      <p class="nl-ya">Har du allerede kjøpt den? <button onclick="accActualizar()">Oppdater kjøpene mine</button></p>
     </div>
-    <div class="cta-bar"><button class="cta-gold" onclick="comprarNoche()">${LUNA}<span>J'AJOUTE LE SECRET DE LA NUIT À MON PROGRAMME · ${esc(CONFIG.NOCHE_PRECIO)}</span></button></div>
+    <div class="cta-bar"><button class="cta-gold" onclick="comprarNoche()">${LUNA}<span>JEG LEGGER TIL NATTENS HEMMELIGHET I PROGRAMMET MITT · ${esc(CONFIG.NOCHE_PRECIO)}</span></button></div>
   </div>`);
 }
 window.comprarNoche = () => {
@@ -688,14 +688,14 @@ function nocheRitual() {
 }
 function nocheInfusiones() {
   const hoy = DIAS_SEMANA[new Date().getDay()];
-  render(`<div class="screen noche-screen">${nocheTop("Les 7 infusions de la nuit")}
+  render(`<div class="screen noche-screen">${nocheTop("Nattens 7 urteteer")}
     <div class="noche-body">
-      <p class="lead-noche">Une pour chaque jour de la semaine. Tout se trouve en magasin bio ou au supermarché. À boire tiède, sans sucre, 30 minutes avant de te coucher.</p>
+      <p class="lead-noche">En for hver ukedag. Alt finnes i helsekostbutikken eller på supermarkedet. Drikkes lunkent, uten sukker, 30 minutter før du legger deg.</p>
       ${NOCHE.infusiones.map(x => `<div class="infu ${x.dia === hoy ? "hoy" : ""}">
-        <div class="head"><span class="emo">${x.emoji}</span><div><p class="dia">${esc(x.dia)}${x.dia === hoy ? ` <b>AUJOURD'HUI</b>` : ""}</p><p class="n">${esc(x.nombre)}</p></div></div>
+        <div class="head"><span class="emo">${x.emoji}</span><div><p class="dia">${esc(x.dia)}${x.dia === hoy ? ` <b>I DAG</b>` : ""}</p><p class="n">${esc(x.nombre)}</p></div></div>
         <p class="para">${esc(x.para)}</p>
-        <p class="lbl">Ingrédients</p><ul>${x.ingredientes.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
-        <p class="lbl">Préparation</p><p class="d">${esc(x.prep)}</p>
+        <p class="lbl">Ingredienser</p><ul>${x.ingredientes.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+        <p class="lbl">Slik gjør du</p><p class="d">${esc(x.prep)}</p>
         <p class="warn">⚠️ ${esc(x.cuidado)}</p><p class="donde">🛒 ${esc(x.donde)}</p>
       </div>`).join("")}
     </div></div>`);
@@ -706,14 +706,14 @@ window.abrirAudio = n => { audioAbierto = n; go("#/noche/audios"); setTimeout(()
 window.verGuion = n => { const el = document.getElementById("gu-" + n); if (el) el.hidden = !el.hidden; };
 function nocheAudios() {
   const src = n => `audios/noche/audio-${pad2(n)}.mp3`;   // HU: carpeta propia (los mp3 de audios/noche/ están en español); si falta el archivo se muestra el texto
-  render(`<div class="screen noche-screen">${nocheTop("Les 7 audios pour dormir")}
+  render(`<div class="screen noche-screen">${nocheTop("De 7 lydfilene for å sove")}
     <div class="noche-body">
-      <p class="lead-noche">De courts audios avec la voix de Claudia pour calmer la tête qui tourne à mille. Allonge-toi, éteins la lumière, appuie sur lecture et ferme les yeux. Si tu t'endors avant la fin, c'est que ça a marché.</p>
+      <p class="lead-noche">Korte lydspor med Claudias stemme for å roe ned hodet som spinner. Legg deg ned, slå av lyset, trykk på play og lukk øynene. Hvis du sovner før det er ferdig, betyr det at det fungerte.</p>
       ${NOCHE.audios.map(a => `<div class="audio-card ${audioAbierto === a.n ? "on" : ""}" id="au-${a.n}">
         <div class="head"><span class="num">${a.n}</span><div class="mid"><p class="t">${esc(a.titulo)}</p><p class="s">${esc(a.para)}</p></div></div>
         <audio controls preload="none" src="${src(a.n)}" data-n="${a.n}"></audio>
-        <p class="sin-audio" hidden>L'audio sera bientôt disponible. En attendant, lis son texte lentement, tranquillement.</p>
-        <button class="ver-guion" onclick="verGuion(${a.n})">Le texte de l'audio</button>
+        <p class="sin-audio" hidden>Lydfilen er snart tilgjengelig. I mellomtiden kan du lese teksten sakte og rolig.</p>
+        <button class="ver-guion" onclick="verGuion(${a.n})">Teksten til lydsporet</button>
         <div class="guion" id="gu-${a.n}" hidden>${esc(a.guion).replace(/\n/g, "<br>")}</div>
       </div>`).join("")}
     </div></div>`);
@@ -731,20 +731,20 @@ function nocheCena() {
     <div class="noche-body">
       <p class="lead-noche">${esc(C.bajada)}</p>
       <div class="cuando">${ic("Clock")} ${esc(C.horario)}</div>
-      <p class="sec-eyebrow">Les 3 erreurs du dîner</p>
+      <p class="sec-eyebrow">De 3 middagsfeilene</p>
       ${C.errores.map((e, i) => `<div class="paso"><span class="num rojo">${i + 1}</span><div class="mid"><p class="t">${esc(e.t)}</p><p class="d">${esc(e.d)}</p></div></div>`).join("")}
-      <div class="regla-box" style="margin:1rem 0"><p class="t">L'ordre de l'assiette compte aussi le soir</p><p class="d" style="font-size:14px;line-height:1.5;margin-top:.4rem">${esc(C.plato)}</p></div>
-      <p class="sec-eyebrow">10 dîners qui aident à dormir</p>
+      <div class="regla-box" style="margin:1rem 0"><p class="t">Rekkefølgen på tallerkenen teller også om kvelden</p><p class="d" style="font-size:14px;line-height:1.5;margin-top:.4rem">${esc(C.plato)}</p></div>
+      <p class="sec-eyebrow">10 middager som hjelper deg å sove</p>
       <div class="cenas">${C.platos.map((x, i) => `<div class="cena"><span class="n">${i + 1}</span><div><p class="t">${esc(x.n)}</p><p class="d">${esc(x.p)}</p></div></div>`).join("")}</div>
       <div class="corto"><p class="t">${esc(C.despertar.titulo)}</p><ol>${C.despertar.pasos.map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>
     </div></div>`);
 }
 function noche21() {
   const hoy = diaActual(); const h = nochesHechas(); const cuantas = Object.keys(h).length;
-  const fila = (s) => Array.from({ length: 7 }, (_, i) => s * 7 + i + 1).map(n => `<button class="moon-day ${h[n] ? "done" : ""} ${n === hoy ? "today" : ""} ${n > hoy ? "futura" : ""}" onclick="detalleNoche(${n})"><span>${n}</span>${n === hoy ? "<i>AUJ.</i>" : ""}</button>`).join("");
-  render(`<div class="screen noche-screen">${nocheTop("Le plan des 21 nuits")}
+  const fila = (s) => Array.from({ length: 7 }, (_, i) => s * 7 + i + 1).map(n => `<button class="moon-day ${h[n] ? "done" : ""} ${n === hoy ? "today" : ""} ${n > hoy ? "futura" : ""}" onclick="detalleNoche(${n})"><span>${n}</span>${n === hoy ? "<i>I DAG</i>" : ""}</button>`).join("");
+  render(`<div class="screen noche-screen">${nocheTop("21-nettersplanen")}
     <div class="noche-body">
-      <p class="lead-noche">Une nuit pour chaque jour de ton programme, pour que le sommeil accompagne le smoothie du début à la fin. Appuie sur une nuit pour voir ce qu'il y a à faire.</p>
+      <p class="lead-noche">En natt for hver dag i programmet ditt, slik at søvnen følger smoothien fra start til slutt. Trykk på en natt for å se hva du skal gjøre.</p>
       <div class="progress" style="margin:.5rem 0 1.25rem"><div class="track"><i class="fill" style="width:${Math.round(cuantas / 21 * 100)}%"></i></div><span class="n">${cuantas} / 21</span></div>
       ${[0, 1, 2].map(s => `<p class="sec-eyebrow">${esc(NOCHE.semanas[s])}</p><div class="moon-row">${fila(s)}</div>`).join("")}
       <div id="det-noche"></div>
@@ -754,9 +754,9 @@ function noche21() {
 window.detalleNoche = n => {
   const el = document.getElementById("det-noche"); if (!el) return;
   const inf = infusionDe(n), au = audioDe(n), hecha = !!nochesHechas()[n];
-  el.innerHTML = `<div class="det"><p class="t">Nuit ${n}${n === diaActual() ? " · Aujourd'hui" : ""}</p><p class="d">${esc(NOCHE.focos[n - 1] || "")}</p>
-    <p class="d">${inf.emoji} ${esc(inf.nombre)} &nbsp;·&nbsp; 🎧 Audio ${au.n} : ${esc(au.titulo)}</p>
-    ${n <= diaActual() ? `<button class="tn-check ${hecha ? "on" : ""}" onclick="marcarNoche(${n})">${hecha ? ic("CircleCheck") + " Fait" : "Marquer comme fait"}</button>` : ""}</div>`;
+  el.innerHTML = `<div class="det"><p class="t">Natt ${n}${n === diaActual() ? " · I dag" : ""}</p><p class="d">${esc(NOCHE.focos[n - 1] || "")}</p>
+    <p class="d">${inf.emoji} ${esc(inf.nombre)} &nbsp;·&nbsp; 🎧 Lydspor ${au.n}: ${esc(au.titulo)}</p>
+    ${n <= diaActual() ? `<button class="tn-check ${hecha ? "on" : ""}" onclick="marcarNoche(${n})">${hecha ? ic("CircleCheck") + " Fullført" : "Marker som fullført"}</button>` : ""}</div>`;
 };
 
 /* ---------- REGALOS ---------- */
@@ -764,21 +764,21 @@ let ui = { matAbierto: false, grupos: {} };
 function viewRegalos() {
   const premium = esPremium();
   const grupo = (id, label, icono, lista) => `<div class="group ${ui.grupos[id] ? "open" : ""}">
-      <button class="group-head" onclick="toggleGrupo('${id}')"><span class="ic">${ic(icono)}</span><span class="mid"><span class="t">${esc(label)}</span><span class="s">${lista.length} ressources · appuie pour ouvrir</span></span>${ic("ChevronDown", "chev")}</button>
+      <button class="group-head" onclick="toggleGrupo('${id}')"><span class="ic">${ic(icono)}</span><span class="mid"><span class="t">${esc(label)}</span><span class="s">${lista.length} ressurser · trykk for å åpne</span></span>${ic("ChevronDown", "chev")}</button>
       ${ui.grupos[id] ? `<div class="group-body">${lista.map(m => `<button class="mat-item" onclick="abrirHtml('${m.archivo}', '${esc(m.titulo).replace(/'/g, "\\'")}')"><span class="dot">${ic("ChevronRight")}</span><span class="t truncate">${esc(m.titulo)}</span>${ic("Download", "end")}</button>`).join("")}</div>` : ""}
     </div>`;
   render(`<div class="screen">
-    ${topbarSimple("Mes cadeaux")}
+    ${topbarSimple("Mine gaver")}
     <div class="regalos-body">
-      <p class="intro">Tes bonus : télécharge-les et utilise-les quand tu veux.</p>
-      <p class="sec-eyebrow">À télécharger</p>
+      <p class="intro">Dine bonus: last dem ned og bruk dem når du vil.</p>
+      <p class="sec-eyebrow">Til nedlasting</p>
       <div class="stack">${REGALOS.map(r => `<a class="gift-card" href="${r.archivo}" target="_blank" rel="noopener"><span class="ic">${ic("FileText")}</span><span class="mid"><span class="t">${esc(r.titulo)}</span><span class="s">${esc(r.desc)}</span></span><span class="end">${ic("Download")}</span></a>`).join("")}</div>
       ${premium ? `
-      <button class="club-mat ${ui.matAbierto ? "open" : ""}" onclick="toggleMat()"><span class="ic">${ic("FolderOpen")}</span><span class="mid"><span class="t">${ic("Sparkles")} Ressources exclusives du Club</span><span class="s">${ui.matAbierto ? "Appuie pour fermer" : "Appuie ici pour ouvrir"}</span></span>${ic("ChevronDown", "chev")}</button>
+      <button class="club-mat ${ui.matAbierto ? "open" : ""}" onclick="toggleMat()"><span class="ic">${ic("FolderOpen")}</span><span class="mid"><span class="t">${ic("Sparkles")} Eksklusive ressurser i klubben</span><span class="s">${ui.matAbierto ? "Trykk for å lukke" : "Trykk her for å åpne"}</span></span>${ic("ChevronDown", "chev")}</button>
       ${ui.matAbierto ? `<div class="stack" style="margin-top:.75rem">
-        ${grupo("prot", "Protocoles pour les imprévus", "Umbrella", PROTOCOLOS)}
-        ${grupo("rec", "Recettes exclusives", "GlassWater", RECETAS)}
-        ${grupo("rit", "Rituels de 7 minutes", "Flower2", RITUALES)}
+        ${grupo("prot", "Protokoller for uforutsette hendelser", "Umbrella", PROTOCOLOS)}
+        ${grupo("rec", "Eksklusive oppskrifter", "GlassWater", RECETAS)}
+        ${grupo("rit", "7-minutters rutiner", "Flower2", RITUALES)}
       </div>` : ""}` : ""}
     </div>
   </div>`);
@@ -789,28 +789,28 @@ window.toggleGrupo = id => { ui.grupos[id] = !ui.grupos[id]; viewRegalos(); };
 /* ---------- CLUB (página de oferta del upsell) ---------- */
 function viewClub() {
   const v = CONFIG.CLUB_VSL_URL; const esMp4 = /\.(mp4|webm|m4v)(\?|$)/i.test(v);
-  const video = !v ? `<div class="placeholder">${ic("Play")}<span>Vidéo de présentation<br>(en cours de mise en ligne)</span></div>`
-    : esMp4 ? `<video src="${esc(v)}" playsinline controls></video>` : `<iframe src="${esc(v)}" title="Vidéo" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  const video = !v ? `<div class="placeholder">${ic("Play")}<span>Presentasjonsvideo<br>(laster opp)</span></div>`
+    : esMp4 ? `<video src="${esc(v)}" playsinline controls></video>` : `<iframe src="${esc(v)}" title="Video" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
   const feats = [
-    { icon: ic("Gauge"), t: "Protocoles pour les imprévus", s: "Fête, voyage, jours difficiles du mois, flemme : prêts à l'emploi." },
-    { icon: WA(""), t: `${CONFIG.DRA} personnelle sur WhatsApp`, s: "Un accompagnement proche, tu n'es jamais seule." },
-    { icon: ic("Scale"), t: "Mon évolution", s: "Photo, poids et ton ressenti, jour après jour." }
+    { icon: ic("Gauge"), t: "Protokoller for uforutsette hendelser", s: "Fest, reise, vanskelige dager i måneden, latskap: klare til bruk." },
+    { icon: WA(""), t: `${CONFIG.DRA} personlig på WhatsApp`, s: "Tett oppfølging, du er aldri alene." },
+    { icon: ic("Scale"), t: "Min utvikling", s: "Bilde, vekt og hvordan du føler deg, dag for dag." }
   ];
   render(`<div class="screen">
     ${topbarSimple(CONFIG.DRA)}
     <div class="club-body">
-      <div class="club-hero"><div class="wa">${WA("")}</div><h1>${esc(CONFIG.DRA)} sur WhatsApp</h1><p>${esc(CONFIG.PROGRAMA)} te montre le chemin ; la ${esc(CONFIG.DRA)} le parcourt avec toi sur WhatsApp.</p></div>
+      <div class="club-hero"><div class="wa">${WA("")}</div><h1>${esc(CONFIG.DRA)} på WhatsApp</h1><p>${esc(CONFIG.PROGRAMA)} viser deg veien; ${esc(CONFIG.DRA)} går den sammen med deg på WhatsApp.</p></div>
       <div class="video-card"><div class="ratio ${CONFIG.CLUB_VSL_VERTICAL ? "vertical" : ""}">${video}</div></div>
-      <p class="video-note">${ic("Play")} Regarde la vidéo avant de décider</p>
+      <p class="video-note">${ic("Play")} Se videoen før du bestemmer deg</p>
       <div class="features">${feats.map(f => `<div class="feature"><span class="ic">${f.icon}</span><div><p class="t">${esc(f.t)}</p><p class="s">${esc(f.s)}</p></div></div>`).join("")}</div>
-      <div class="price-card"><p class="pre">Accès complet</p><p class="price">${esc(CONFIG.CLUB_PRECIO)}</p><p class="once">paiement unique</p><p class="desc">La ${esc(CONFIG.DRA)} pendant les 21 jours + protocoles et ressources pour toujours.</p><p class="gar">${ic("ShieldCheck")} Garantie sans condition de 7 jours</p></div>
-      <ul class="bullets">${["Accès immédiat après le paiement", "Pas d'abonnement, pas de surprise", "Tu te connectes avec le même e-mail"].map(b => `<li>${ic("Check")} ${esc(b)}</li>`).join("")}</ul>
+      <div class="price-card"><p class="pre">Full tilgang</p><p class="price">${esc(CONFIG.CLUB_PRECIO)}</p><p class="once">engangsbetaling</p><p class="desc">${esc(CONFIG.DRA)} i 21 dager + protokoller og ressurser for alltid.</p><p class="gar">${ic("ShieldCheck")} 7 dagers ubetinget garanti</p></div>
+      <ul class="bullets">${["Umiddelbar tilgang etter betaling", "Ingen abonnement, ingen overraskelser", "Du logger inn med samme e-post"].map(b => `<li>${ic("Check")} ${esc(b)}</li>`).join("")}</ul>
     </div>
-    <div class="cta-bar"><button class="cta-gold" onclick="irClub()">${WA("wa")}<span>Je veux la ${esc(CONFIG.DRA)} sur mon WhatsApp</span></button></div>
+    <div class="cta-bar"><button class="cta-gold" onclick="irClub()">${WA("wa")}<span>Jeg vil ha ${esc(CONFIG.DRA)} på min WhatsApp</span></button></div>
   </div>`);
 }
 window.irClub = () => {
-  if (!CONFIG.CLUB_URL) { toast("La page de paiement du Club n'est pas encore configurée.", "info"); return; }
+  if (!CONFIG.CLUB_URL) { toast("Betalingssiden for Klubben er ikke konfigurert ennå.", "info"); return; }
   const email = state.cuenta?.email ? (CONFIG.CLUB_URL.includes("?") ? "&" : "?") + "e=" + encodeURIComponent(state.cuenta.email) : "";
   window.open(conAtrib(CONFIG.CLUB_URL + email), "_blank", "noopener");
 };
@@ -818,37 +818,37 @@ window.irClub = () => {
 /* ---------- MI CUENTA ---------- */
 function viewPerfil() {
   const c = state.cuenta || {}; const premium = esPremium();
-  const nombre = (c.email || "Toi").split("@")[0];
+  const nombre = (c.email || "Du").split("@")[0];
   render(`<div class="screen">
-    ${topbarSimple("Mon compte")}
+    ${topbarSimple("Min konto")}
     <div class="perfil-body">
-      <div class="me-card">${wb(56)}<div class="mid"><p class="name truncate">${esc(nombre)}</p><p class="mail truncate">${esc(c.email || "")}</p><span class="badge ${premium ? "gold" : "verde"}">${premium ? ic("Crown") : ""}${premium ? "Membre du Club" : "Accès de base"}</span></div></div>
+      <div class="me-card">${wb(56)}<div class="mid"><p class="name truncate">${esc(nombre)}</p><p class="mail truncate">${esc(c.email || "")}</p><span class="badge ${premium ? "gold" : "verde"}">${premium ? ic("Crown") : ""}${premium ? "Klubbmedlem" : "Grunntilgang"}</span></div></div>
       <div class="list-card">
-        ${tieneDieta() ? `<button class="list-row" onclick="go('#/dieta')">${ic("Utensils", "lead")}<span class="t">${esc(DIETA.nombre)}<small>Tes 21 jours de déjeuners et de dîners</small></span>${ic("ChevronRight", "chev")}</button>` : ""}
-        ${mostrarInstalar() ? `<button class="list-row" onclick="instalarApp()">${ic("Download", "lead")}<span class="t">Installer l'application sur mon téléphone<small>Son icône sera à côté de tes autres applications</small></span>${ic("ChevronRight", "chev")}</button>` : ""}
-        <button class="list-row" onclick="accActualizar()">${ic("RefreshCw", "lead")}<span class="t">Actualiser mes achats<small>Si tu as fait un nouvel achat, appuie ici</small></span>${ic("ChevronRight", "chev")}</button>
-        ${!premium && CONFIG.CLUB_URL ? `<button class="list-row" onclick="go('#/club')">${ic("Crown", "lead")}<span class="t">Découvrir le Club Premium</span>${ic("ChevronRight", "chev")}</button>` : ""}
+        ${tieneDieta() ? `<button class="list-row" onclick="go('#/dieta')">${ic("Utensils", "lead")}<span class="t">${esc(DIETA.nombre)}<small>Dine 21 dager med lunsj og middag</small></span>${ic("ChevronRight", "chev")}</button>` : ""}
+        ${mostrarInstalar() ? `<button class="list-row" onclick="instalarApp()">${ic("Download", "lead")}<span class="t">Installer appen på telefonen min<small>Ikonet vil ligge ved siden av de andre appene dine</small></span>${ic("ChevronRight", "chev")}</button>` : ""}
+        <button class="list-row" onclick="accActualizar()">${ic("RefreshCw", "lead")}<span class="t">Oppdater kjøpene mine<small>Hvis du har gjort et nytt kjøp, trykk her</small></span>${ic("ChevronRight", "chev")}</button>
+        ${!premium && CONFIG.CLUB_URL ? `<button class="list-row" onclick="go('#/club')">${ic("Crown", "lead")}<span class="t">Oppdag Premiumklubben</span>${ic("ChevronRight", "chev")}</button>` : ""}
       </div>
-      ${c.verificado === false && accesoActivo() ? `<div class="notice">Ton e-mail n'est pas encore vérifié. Si tu as déjà acheté, appuie sur « Actualiser mes achats ».</div>` : ""}
-      ${!accesoActivo() && CONFIG.CLUB_URL ? `<div class="test-box"><p class="t">${ic("FlaskConical")} Mode test – voir en tant que…</p><div class="grid">
-        <button class="opt ${!premium ? "on-verde" : ""}" onclick="pruebaPlan(false)">Accès de base</button>
+      ${c.verificado === false && accesoActivo() ? `<div class="notice">E-posten din er ikke bekreftet ennå. Hvis du allerede har kjøpt, trykk på «Oppdater kjøpene mine».</div>` : ""}
+      ${!accesoActivo() && CONFIG.CLUB_URL ? `<div class="test-box"><p class="t">${ic("FlaskConical")} Testmodus – se som…</p><div class="grid">
+        <button class="opt ${!premium ? "on-verde" : ""}" onclick="pruebaPlan(false)">Grunntilgang</button>
         <button class="opt ${premium ? "on-gold" : ""}" onclick="pruebaPlan(true)">Premium</button>
-        <button class="opt ${state.pruebaDieta ? "on-gold" : ""}" onclick="pruebaDieta()">${state.pruebaDieta ? "Avec Plan Repas ✓" : "Sans Plan Repas"}</button><button class="opt ${state.pruebaNoche ? "on-gold" : ""}" onclick="pruebaNoche()">${state.pruebaNoche ? "Avec Nuit ✓" : "Sans Nuit"}</button></div></div>` : ""}
-      <div style="margin-top:1.5rem"><button class="btn outline lg full" onclick="accSalir()">${ic("LogOut")} Se déconnecter</button></div>
+        <button class="opt ${state.pruebaDieta ? "on-gold" : ""}" onclick="pruebaDieta()">${state.pruebaDieta ? "Med måltidsplan ✓" : "Uten måltidsplan"}</button><button class="opt ${state.pruebaNoche ? "on-gold" : ""}" onclick="pruebaNoche()">${state.pruebaNoche ? "Med natt ✓" : "Uten natt"}</button></div></div>` : ""}
+      <div style="margin-top:1.5rem"><button class="btn outline lg full" onclick="accSalir()">${ic("LogOut")} Logg ut</button></div>
       <p class="version">${esc(CONFIG.MARCA)} · ${esc(CONFIG.VERSION)}</p>
     </div>
   </div>`);
 }
-window.pruebaNoche = () => { state.pruebaNoche = !state.pruebaNoche; save(); toast(state.pruebaNoche ? "Tu as maintenant Le Secret de la Nuit 🌙" : "Tu n'as plus Le Secret de la Nuit"); viewPerfil(); };
-window.pruebaDieta = () => { state.pruebaDieta = !state.pruebaDieta; save(); toast(state.pruebaDieta ? "Tu as maintenant Le Plan Repas Anti-Pics 🍽️" : "Tu n'as plus Le Plan Repas"); viewPerfil(); };
-window.pruebaPlan = (premium) => { state.pruebaPremium = premium; save(); toast(premium ? "Tu es maintenant membre du Club 💛" : "Tu as maintenant l'accès de base"); viewPerfil(); };
+window.pruebaNoche = () => { state.pruebaNoche = !state.pruebaNoche; save(); toast(state.pruebaNoche ? "Du har nå Nattens hemmelighet 🌙" : "Du har ikke lenger Nattens hemmelighet"); viewPerfil(); };
+window.pruebaDieta = () => { state.pruebaDieta = !state.pruebaDieta; save(); toast(state.pruebaDieta ? "Du har nå Måltidsplanen uten topper 🍽️" : "Du har ikke lenger Måltidsplanen"); viewPerfil(); };
+window.pruebaPlan = (premium) => { state.pruebaPremium = premium; save(); toast(premium ? "Du er nå medlem av Klubben 💛" : "Du har nå basistilgang"); viewPerfil(); };
 
 /* ---------- Instalar la app en el celular (ícono en la pantalla de inicio) ---------- */
 // Android/Chrome: botón propio con el aviso nativo (beforeinstallprompt). iPhone: Apple no lo permite, mostramos los 3 pasos de Safari.
 // Dentro de Instagram/Facebook/TikTok/etc. no se puede instalar: avisamos y damos el link para abrirlo en el navegador.
 let avisoInstalar = null;
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); avisoInstalar = e; if (location.hash === "" || location.hash === "#/") { if (state.cuenta) viewHome(); } });
-window.addEventListener("appinstalled", () => { state.instalada = true; save(); avisoInstalar = null; toast("C'est fait ! L'application est sur ton téléphone 💛"); if (state.cuenta && (location.hash === "" || location.hash === "#/")) viewHome(); });
+window.addEventListener("appinstalled", () => { state.instalada = true; save(); avisoInstalar = null; toast("Sånn! Appen er på telefonen din 💛"); if (state.cuenta && (location.hash === "" || location.hash === "#/")) viewHome(); });
 const UA = navigator.userAgent || "";
 const enApp = () => window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
 const esIOS = () => !/Android/i.test(UA) && (/iPhone|iPad|iPod/i.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
@@ -859,8 +859,8 @@ function navegadorInterno() {
   if (/musical_ly|BytedanceWebview|TikTok/i.test(UA)) return "TikTok";
   if (/WhatsApp/i.test(UA)) return "WhatsApp";
   if (/Line\//i.test(UA)) return "Line";
-  if (/GSA\//i.test(UA)) return "l'application Google";
-  if (esAndroid() && /; wv\)/.test(UA)) return "cette application";
+  if (/GSA\//i.test(UA)) return "Google-appen";
+  if (esAndroid() && /; wv\)/.test(UA)) return "denne appen";
   return "";
 }
 const mostrarInstalar = () => !enApp() && !state.instalada;
@@ -872,33 +872,33 @@ function cardInstalar() {
   if (state.instalarOculto && Date.now() - state.instalarOculto < 3 * 864e5) return "";   // "Ahora no": vuelve a aparecer a los 3 días
   return `<div class="install-card">
     <div class="ic">${ic("Download", "", 2)}</div>
-    <div class="mid"><p class="t">Installe l'application sur ton téléphone</p><p class="s">Son icône sera à côté de tes autres applications et tu entreras directement, sans chercher le lien.</p></div>
-    <div class="acciones"><button class="btn gold sm" onclick="instalarApp()">📲 Installer</button><button class="btn ghost sm" onclick="ocultarInstalar()">Pas maintenant</button></div>
+    <div class="mid"><p class="t">Installer appen på telefonen din</p><p class="s">Ikonet vil ligge ved siden av de andre appene dine, og du kommer rett inn uten å måtte lete etter lenken.</p></div>
+    <div class="acciones"><button class="btn gold sm" onclick="instalarApp()">📲 Installer</button><button class="btn ghost sm" onclick="ocultarInstalar()">Ikke nå</button></div>
   </div>`;
 }
 window.ocultarInstalar = () => { state.instalarOculto = Date.now(); save(); viewHome(); };
 const paso = (n, icono, txt) => `<div class="paso"><span class="n">${n}</span><span class="txt">${txt}</span>${icono ? `<span class="pic">${icono}</span>` : ""}</div>`;
 window.instalarApp = async () => {
-  if (enApp()) { toast("Tu utilises déjà l'application 💛"); return; }
+  if (enApp()) { toast("Du bruker allerede appen 💛"); return; }
   const interno = navegadorInterno();
   const link = location.origin + location.pathname + (state.cuenta?.email ? "?e=" + encodeURIComponent(state.cuenta.email) : "");
   if (interno) {
-    const chrome = esAndroid() ? `<a class="btn gold lg full" href="intent://${location.host}${location.pathname}${state.cuenta?.email ? "?e=" + encodeURIComponent(state.cuenta.email) : ""}#Intent;scheme=https;package=com.android.chrome;end">Ouvrir dans Chrome</a>` : "";
+    const chrome = esAndroid() ? `<a class="btn gold lg full" href="intent://${location.host}${location.pathname}${state.cuenta?.email ? "?e=" + encodeURIComponent(state.cuenta.email) : ""}#Intent;scheme=https;package=com.android.chrome;end">Åpne i Chrome</a>` : "";
     abrirHoja(`<div class="install-sheet">
-      <p class="lead">Tu regardes l'application dans <b>${esc(interno)}</b>, et depuis là, on ne peut pas l'installer. Ouvre-la dans ${esIOS() ? "<b>Safari</b>" : "<b>Chrome</b>"} :</p>
+      <p class="lead">Du ser på appen i <b>${esc(interno)}</b>, og derfra kan den ikke installeres. Åpne den i ${esIOS() ? "<b>Safari</b>" : "<b>Chrome</b>"}:</p>
       ${chrome}
-      ${paso(1, SVG_MENU, `Appuie sur les <b>trois petits points</b> (en haut ou en bas, à droite).`)}
-      ${paso(2, "", `Choisis <b>« Ouvrir dans le navigateur »</b>${esIOS() ? " ou <b>« Ouvrir dans Safari »</b>" : " ou <b>« Ouvrir dans Chrome »</b>"}.`)}
-      ${paso(3, "", `Là, appuie à nouveau sur <b>📲 Installer</b>.`)}
-      <p class="o">Tu ne vois pas cette option ? Copie le lien et colle-le dans ${esIOS() ? "Safari" : "Chrome"} :</p>
-      <button class="btn outline lg full" onclick="copiarLinkApp('${esc(link)}')">${ic("FileText")} Copier le lien de l'application</button>
-    </div>`, "Installer l'application");
+      ${paso(1, SVG_MENU, `Trykk på de <b>tre små prikkene</b> (øverst eller nederst til høyre).`)}
+      ${paso(2, "", `Velg <b>«Åpne i nettleser»</b>${esIOS() ? " eller <b>«Åpne i Safari»</b>" : " eller <b>«Åpne i Chrome»</b>"}.`)}
+      ${paso(3, "", `Der trykker du igjen på <b>📲 Installer</b>.`)}
+      <p class="o">Ser du ikke dette alternativet? Kopier lenken og lim den inn i ${esIOS() ? "Safari" : "Chrome"}:</p>
+      <button class="btn outline lg full" onclick="copiarLinkApp('${esc(link)}')">${ic("FileText")} Kopier applenken</button>
+    </div>`, "Installer appen");
     return;
   }
   if (avisoInstalar) {                                   // Android/Chrome: aviso nativo
     avisoInstalar.prompt();
     const r = await avisoInstalar.userChoice.catch(() => null); avisoInstalar = null;
-    if (r && r.outcome === "accepted") { state.instalada = true; save(); toast("C'est fait ! Cherche l'icône « Club de l'Astuce » sur ton téléphone 💛"); viewHome(); }
+    if (r && r.outcome === "accepted") { state.instalada = true; save(); toast("Det er i orden! Se etter «Triksetklubben»-ikonet på telefonen din 💛"); viewHome(); }
     return;
   }
   if (esIOS()) {
@@ -906,28 +906,28 @@ window.instalarApp = async () => {
     if (state.cuenta?.email) history.replaceState(history.state, "", location.pathname + "?e=" + encodeURIComponent(state.cuenta.email) + location.hash);
     const safari = !/CriOS|FxiOS|EdgiOS|OPiOS/i.test(UA);
     abrirHoja(`<div class="install-sheet">
-      ${safari ? "" : `<p class="lead">Sur iPhone, mieux vaut le faire depuis <b>Safari</b>. Si tu ne vois pas l'option, copie le lien et ouvre-le dans Safari.</p>`}
-      ${paso(1, SVG_COMPARTIR, `Appuie sur le bouton <b>Partager</b> (le carré avec la flèche vers le haut), en bas au milieu de l'écran.`)}
-      ${paso(2, SVG_AGREGAR, `Fais défiler vers le bas et appuie sur <b>« Sur l'écran d'accueil »</b>.`)}
-      ${paso(3, "", `En haut à droite, appuie sur <b>« Ajouter »</b>. C'est fait ! L'icône <b>Club de l'Astuce</b> apparaît à côté de tes applications.`)}
-      <img class="install-icono" src="icons/icon-192.png" alt="Icône du Club de l'Astuce">
-      <button class="btn soft lg full" onclick="marcarInstalada()">Je l'ai ajoutée ✓</button>
-      ${safari ? "" : `<button class="btn outline lg full" style="margin-top:.5rem" onclick="copiarLinkApp('${esc(link)}')">${ic("FileText")} Copier le lien</button>`}
-    </div>`, "Installe l'application");
+      ${safari ? "" : `<p class="lead">På iPhone er det best å gjøre det fra <b>Safari</b>. Hvis du ikke ser alternativet, kopier lenken og åpne den i Safari.</p>`}
+      ${paso(1, SVG_COMPARTIR, `Trykk på <b>Del</b>-knappen (firkanten med pilen som peker opp), nederst i midten av skjermen.`)}
+      ${paso(2, SVG_AGREGAR, `Rull ned og trykk på <b>«Legg til på hjemskjerm»</b>.`)}
+      ${paso(3, "", `Øverst til høyre, trykk på <b>«Legg til»</b>. Ferdig! Ikonet for <b>Triksetklubben</b> dukker opp ved siden av appene dine.`)}
+      <img class="install-icono" src="icons/icon-192.png" alt="Ikon for Triksetklubben">
+      <button class="btn soft lg full" onclick="marcarInstalada()">Jeg har lagt den til ✓</button>
+      ${safari ? "" : `<button class="btn outline lg full" style="margin-top:.5rem" onclick="copiarLinkApp('${esc(link)}')">${ic("FileText")} Kopier lenken</button>`}
+    </div>`, "Installer appen");
     return;
   }
   abrirHoja(`<div class="install-sheet">
-    ${paso(1, SVG_MENU, `Appuie sur les <b>trois petits points</b> en haut à droite de Chrome.`)}
-    ${paso(2, SVG_AGREGAR, `Choisis <b>« Installer l'application »</b> ou <b>« Ajouter à l'écran d'accueil »</b>.`)}
-    ${paso(3, "", `Confirme avec <b>« Installer »</b>. L'icône <b>Club de l'Astuce</b> sera à côté de tes applications.`)}
-    <img class="install-icono" src="icons/icon-192.png" alt="Icône du Club de l'Astuce">
-    <button class="btn soft lg full" onclick="marcarInstalada()">Je l'ai installée ✓</button>
-  </div>`, "Installe l'application");
+    ${paso(1, SVG_MENU, `Trykk på de <b>tre små prikkene</b> øverst til høyre i Chrome.`)}
+    ${paso(2, SVG_AGREGAR, `Velg <b>«Installer appen»</b> eller <b>«Legg til på startskjermen»</b>.`)}
+    ${paso(3, "", `Bekreft med <b>«Installer»</b>. Ikonet for <b>Triksetklubben</b> vil være sammen med appene dine.`)}
+    <img class="install-icono" src="icons/icon-192.png" alt="Ikon for Triksetklubben">
+    <button class="btn soft lg full" onclick="marcarInstalada()">Jeg har installert den ✓</button>
+  </div>`, "Installer appen");
 };
-window.marcarInstalada = () => { state.instalada = true; save(); cerrarHoja(); toast("Super ! À partir de maintenant, entre par l'icône 💛"); viewHome(); };
+window.marcarInstalada = () => { state.instalada = true; save(); cerrarHoja(); toast("Super! Fra nå av går du inn via ikonet 💛"); viewHome(); };
 window.copiarLinkApp = async (link) => {
-  try { await navigator.clipboard.writeText(link); toast("Lien copié. Colle-le dans ton navigateur 💛"); }
-  catch (e) { prompt("Copie ce lien et colle-le dans ton navigateur :", link); }
+  try { await navigator.clipboard.writeText(link); toast("Lenke kopiert. Lim den inn i nettleseren din 💛"); }
+  catch (e) { prompt("Kopier denne lenken og lim den inn i nettleseren din:", link); }
 };
 
 /* ---------- Router ---------- */
@@ -949,7 +949,7 @@ window.addEventListener("hashchange", router);
 // Netlify agrega su cartel "Powered by Netlify" abajo a la derecha: si aparece, subimos la barra del chat y los botones fijos para que no queden tapados
 (function vigilarBadge(n) { if (document.getElementById("nl-badge-frame")) { document.body.classList.add("con-badge"); return; } if (n < 20) setTimeout(() => vigilarBadge(n + 1), 500); })(0);
 window.addEventListener("load", () => {
-  render(`<div class="splash"><span class="cs-round">CA</span></div>`);
+  render(`<div class="splash"><span class="cs-round">TK</span></div>`);
   const eLink = new URLSearchParams(location.search).get("e");   // la app instalada en iPhone arranca con ?e=correo (no comparte la memoria de Safari)
   setTimeout(() => { router(); setTimeout(reverificarSilencioso, 1500);
     if (eLink && !state.cuenta && eLink.includes("@")) { acc.email = eLink.trim().toLowerCase(); viewAcceso(); accBuscar(); }

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="nb">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Club de l'Astuce – Mon évolution</title>
+<title>Triksetklubben – Min utvikling</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -150,72 +150,72 @@
   <main class="screen">
 
     <header class="topbar">
-      <button class="iconbtn" type="button" aria-label="Retour" onclick="if(window.sendPrompt){sendPrompt('Volver')}">
+      <button class="iconbtn" type="button" aria-label="Tilbake" onclick="if(window.sendPrompt){sendPrompt('Volver')}">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
       </button>
-      <h1>Mon évolution</h1>
+      <h1>Min utvikling</h1>
     </header>
 
     <div class="body">
       <div class="summary">
-        <div class="cap" id="sumCap">Tu as déjà perdu</div>
+        <div class="cap" id="sumCap">Du har allerede gått ned</div>
         <div class="big" id="sumBig">—</div>
         <div class="from-to" id="sumFromTo"></div>
       </div>
 
       <button class="share-btn" type="button" id="shareBtn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
-        Partager mon évolution
+        Del min utvikling
       </button>
 
-      <div class="list-head"><b>Jour après jour</b><small>Appuie pour enregistrer ou modifier</small></div>
+      <div class="list-head"><b>Dag for dag</b><small>Trykk for å lagre eller endre</small></div>
       <div id="dayList"></div>
     </div>
 
     <!-- POPUP REGISTRO / EDICIÓN -->
     <div class="modal-overlay" id="evoModal" hidden>
       <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="evoTitle">
-        <h2 id="evoTitle">Enregistrer le jour</h2>
-        <p class="modal-sub">Remplis ce que tu veux et appuie sur enregistrer.</p>
+        <h2 id="evoTitle">Lagre dagen</h2>
+        <p class="modal-sub">Fyll ut det du ønsker og trykk på lagre.</p>
 
         <div class="field">
-          <span class="field-label">Poids</span>
+          <span class="field-label">Vekt</span>
           <div class="weight"><input type="number" id="inPeso" inputmode="decimal" placeholder="00,0" step="0.1"><span class="unit">kg</span></div>
         </div>
 
         <div class="field">
-          <span class="field-label">Photo du jour</span>
+          <span class="field-label">Dagens bilde</span>
           <label class="photo-btn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h2.5L8 5.8h8L17.5 8H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.3"/></svg>
-            <span id="photoText">Ajouter une photo</span>
+            <span id="photoText">Legg til et bilde</span>
             <input type="file" id="inFoto" accept="image/*" hidden>
           </label>
-          <img id="fotoPreview" class="foto-preview" alt="Photo du jour" hidden>
+          <img id="fotoPreview" class="foto-preview" alt="Dagens bilde" hidden>
         </div>
 
         <div class="field">
-          <span class="field-label">Comment je me sens</span>
+          <span class="field-label">Hvordan jeg føler meg</span>
           <div class="feelings">
-            <button class="feel" type="button" data-feel="mal"><span>&#128542;</span>Pas bien</button>
-            <button class="feel" type="button" data-feel="normal"><span>&#128528;</span>Normal</button>
-            <button class="feel" type="button" data-feel="bem"><span>&#128516;</span>Bien</button>
+            <button class="feel" type="button" data-feel="mal"><span>&#128542;</span>Ikke bra</button>
+            <button class="feel" type="button" data-feel="normal"><span>&#128528;</span>Normalt</button>
+            <button class="feel" type="button" data-feel="bem"><span>&#128516;</span>Bra</button>
           </div>
         </div>
 
-        <button class="btn-primary" id="btnSalvar" type="button">Enregistrer</button>
-        <button class="btn-ghost" id="btnCancelar" type="button">Annuler</button>
+        <button class="btn-primary" id="btnSalvar" type="button">Lagre</button>
+        <button class="btn-ghost" id="btnCancelar" type="button">Avbryt</button>
       </div>
     </div>
 
     <!-- tarjeta para la captura compartible -->
     <div class="share-card" id="shareCard">
-      <div class="sc-logo">CA</div>
-      <div class="sc-brand">Club de l'Astuce</div>
-      <div class="sc-title">Mon évolution</div>
+      <div class="sc-logo">TK</div>
+      <div class="sc-brand">Triksetklubben</div>
+      <div class="sc-title">Min utvikling</div>
       <div class="sc-big" id="scBig">—</div>
       <div class="sc-label" id="scLabel"></div>
       <div class="sc-sub" id="scSub"></div>
-      <div class="sc-foot">21 jours • Club de l'Astuce</div>
+      <div class="sc-foot">21 dager • Triksetklubben</div>
     </div>
 
   </main>
@@ -224,7 +224,7 @@
     // Todo se guarda en el teléfono de la persona (localStorage). Sin servidor.
     const TOTAL_DAYS = 21;
     const EMO = { mal:'\u{1F61E}', normal:'\u{1F610}', bem:'\u{1F604}' };
-    const MOOD = { mal:'Pas bien', normal:'Normal', bem:'Bien' };
+    const MOOD = { mal:'Ikke bra', normal:'Normal', bem:'Bra' };
     const mem = {};
     const store = {
       get(k){ try { return localStorage.getItem(k); } catch(e){ return (k in mem) ? mem[k] : null; } },
@@ -242,20 +242,20 @@
     function renderSummary(){
       const regs = registeredDays();
       const cap = document.getElementById('sumCap'), big = document.getElementById('sumBig'), ft = document.getElementById('sumFromTo');
-      if (regs.length < 1){ cap.textContent='Commence à enregistrer'; big.textContent='—'; ft.textContent='Appuie sur un jour ci-dessous'; return; }
+      if (regs.length < 1){ cap.textContent='Begynn å registrere'; big.textContent='—'; ft.textContent='Trykk på en dag nedenfor'; return; }
       const ini = entries[regs[0]].peso, atu = entries[regs[regs.length-1]].peso;
       const diff = +(ini - atu).toFixed(1);
-      if (diff > 0){ cap.textContent='Tu as déjà perdu'; big.innerHTML = fmt(diff) + ' <small>kg</small>'; }
-      else { cap.textContent='Ton poids actuel'; big.innerHTML = fmt(atu) + ' <small>kg</small>'; }
+      if (diff > 0){ cap.textContent='Du har allerede gått ned'; big.innerHTML = fmt(diff) + ' <small>kg</small>'; }
+      else { cap.textContent='Din nåværende vekt'; big.innerHTML = fmt(atu) + ' <small>kg</small>'; }
       ft.textContent = fmt(ini) + ' kg → ' + fmt(atu) + ' kg';
     }
     function chgChip(day){
       const p = prevRegistered(day);
-      if (p == null) return '<span class="chg start">début</span>';
+      if (p == null) return '<span class="chg start">start</span>';
       const d = +(entries[day].peso - entries[p].peso).toFixed(1);
       if (d < 0) return '<span class="chg down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>'+fmt(Math.abs(d))+' kg</span>';
       if (d > 0) return '<span class="chg up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>'+fmt(d)+' kg</span>';
-      return '<span class="chg same">stable</span>';
+      return '<span class="chg same">stabil</span>';
     }
     function renderList(){
       const list = document.getElementById('dayList'); list.innerHTML = '';
@@ -263,16 +263,16 @@
         const e = entries[d]; const btn = document.createElement('button'); btn.type = 'button';
         if (e && e.peso != null){
           btn.className = 'day-row';
-          btn.innerHTML = '<span class="dnum"><span class="l">JOUR</span><span class="n">'+d+'</span></span>' +
+          btn.innerHTML = '<span class="dnum"><span class="l">DAG</span><span class="n">'+d+'</span></span>' +
             '<span class="day-info"><span class="day-top"><span class="peso">'+fmt(e.peso)+' kg</span>'+chgChip(d)+'</span>' +
             '<span class="day-bottom"><span class="emo">'+(EMO[e.sentimento]||'')+'</span><span class="mood">'+(MOOD[e.sentimento]||'')+'</span></span></span>' +
             (e.foto ? '<img class="thumb" src="'+e.foto+'" alt="">' : '') +
             '<span class="pencil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>';
         } else {
           btn.className = 'day-row empty';
-          btn.innerHTML = '<span class="dnum"><span class="l">JOUR</span><span class="n">'+d+'</span></span>' +
-            '<span class="empty-mid"><b>Jour '+d+'</b><small>Pas encore enregistré</small></span>' +
-            '<span class="tag-reg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Enregistrer</span>';
+          btn.innerHTML = '<span class="dnum"><span class="l">DAG</span><span class="n">'+d+'</span></span>' +
+            '<span class="empty-mid"><b>Dag '+d+'</b><small>Ikke registrert ennå</small></span>' +
+            '<span class="tag-reg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Registrer</span>';
         }
         btn.addEventListener('click', () => openModal(d)); list.appendChild(btn);
       }
@@ -284,12 +284,12 @@
     let curDay = null, feeling = null, fotoData = null;
     function openModal(day){
       curDay = day; feeling = null; fotoData = null; const e = entries[day];
-      document.getElementById('evoTitle').textContent = (e && e.peso != null ? 'Modifier le jour ' : 'Enregistrer le jour ') + day;
+      document.getElementById('evoTitle').textContent = (e && e.peso != null ? 'Endre dag ' : 'Registrer dag ') + day;
       inPeso.value = e && e.peso != null ? String(e.peso).replace('.', ',') : '';
       document.querySelectorAll('.feel').forEach(x => x.classList.remove('sel'));
       if (e && e.sentimento){ feeling = e.sentimento; const b=document.querySelector('.feel[data-feel="'+feeling+'"]'); if(b) b.classList.add('sel'); }
-      if (e && e.foto){ fotoData = e.foto; fotoPreview.src = e.foto; fotoPreview.hidden = false; photoText.textContent='Changer la photo'; }
-      else { fotoPreview.hidden = true; fotoPreview.removeAttribute('src'); photoText.textContent='Ajouter une photo'; }
+      if (e && e.foto){ fotoData = e.foto; fotoPreview.src = e.foto; fotoPreview.hidden = false; photoText.textContent='Bytt bilde'; }
+      else { fotoPreview.hidden = true; fotoPreview.removeAttribute('src'); photoText.textContent='Legg til et bilde'; }
       modal.hidden = false;
     }
     const closeModal = () => { modal.hidden = true; };
@@ -305,13 +305,13 @@
       r.readAsDataURL(file);
     }
     inFoto.addEventListener('change', function(){ const f = inFoto.files && inFoto.files[0]; if (!f) return;
-      redimensiona(f, (dataUrl) => { fotoData = dataUrl; fotoPreview.src = dataUrl; fotoPreview.hidden = false; photoText.textContent='Changer la photo'; }); });
+      redimensiona(f, (dataUrl) => { fotoData = dataUrl; fotoPreview.src = dataUrl; fotoPreview.hidden = false; photoText.textContent='Bytt bilde'; }); });
     document.querySelectorAll('.feel').forEach(function(b){ b.addEventListener('click', function(){ document.querySelectorAll('.feel').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); feeling = b.dataset.feel; }); });
     document.getElementById('btnSalvar').addEventListener('click', function(){
       const pesoNum = parseFloat((inPeso.value || '').replace(',', '.')); const peso = isNaN(pesoNum) ? null : pesoNum;
       entries[curDay] = { peso, sentimento: feeling, foto: fotoData };
       try { store.set('evo_dia_' + curDay, JSON.stringify(entries[curDay])); }
-      catch(e){ entries[curDay].foto = null; store.set('evo_dia_' + curDay, JSON.stringify(entries[curDay])); alert('La photo était trop lourde et n’a pas pu être enregistrée ; le poids, lui, a bien été enregistré.'); }
+      catch(e){ entries[curDay].foto = null; store.set('evo_dia_' + curDay, JSON.stringify(entries[curDay])); alert('Bildet var for stort og kunne ikke lagres; vekten ble imidlertid lagret.'); }
       closeModal(); renderSummary(); renderList();
     });
 
@@ -320,19 +320,19 @@
       const regs = registeredDays(); const big = document.getElementById('scBig'), label = document.getElementById('scLabel'), sub = document.getElementById('scSub');
       if (regs.length < 1){ big.textContent='—'; label.textContent=''; sub.textContent=''; return; }
       const ini = entries[regs[0]].peso, atu = entries[regs[regs.length-1]].peso; const diff = +(ini - atu).toFixed(1);
-      if (diff > 0){ big.innerHTML = '-'+fmt(diff)+' <small>kg</small>'; label.textContent='perdus jusqu’ici'; }
-      else { big.innerHTML = fmt(atu)+' <small>kg</small>'; label.textContent='poids actuel'; }
-      sub.textContent = fmt(ini) + ' kg → ' + fmt(atu) + ' kg • ' + regs.length + ' jours';
+      if (diff > 0){ big.innerHTML = '-'+fmt(diff)+' <small>kg</small>'; label.textContent='gått ned til nå'; }
+      else { big.innerHTML = fmt(atu)+' <small>kg</small>'; label.textContent='nåværende vekt'; }
+      sub.textContent = fmt(ini) + ' kg → ' + fmt(atu) + ' kg • ' + regs.length + ' dager';
     }
     document.getElementById('shareBtn').addEventListener('click', async function(){
       refreshShareCard(); const card = document.getElementById('shareCard');
-      if (typeof html2canvas !== 'function'){ if (navigator.share) { navigator.share({ title:'Mon évolution', text:'Regarde mon évolution avec le Club de l’Astuce !' }); } return; }
+      if (typeof html2canvas !== 'function'){ if (navigator.share) { navigator.share({ title:'Min utvikling', text:'Se utviklingen min med Triksetklubben!' }); } return; }
       try{
         const canvas = await html2canvas(card, { scale:2, backgroundColor:null, logging:false });
         canvas.toBlob(async (blob) => {
-          const file = new File([blob], 'mon-evolution.png', { type:'image/png' });
-          if (navigator.canShare && navigator.canShare({ files:[file] })){ await navigator.share({ files:[file], title:'Mon évolution', text:'Mon évolution avec le Club de l’Astuce' }); }
-          else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'mon-evolution.png'; a.click(); }
+          const file = new File([blob], 'min-utvikling.png', { type:'image/png' });
+          if (navigator.canShare && navigator.canShare({ files:[file] })){ await navigator.share({ files:[file], title:'Min utvikling', text:'Min utvikling med Triksetklubben' }); }
+          else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'min-utvikling.png'; a.click(); }
         }, 'image/png');
       }catch(err){ console.error(err); }
     });
